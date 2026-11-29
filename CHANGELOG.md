@@ -1,3 +1,15 @@
+# 1.45 · Comparador de produtos
+
+- Preço e estoque viraram o programa "Comparador de produtos", dentro do mesmo monitor desenhado da pesquisa de persona.
+- Barra lateral com o resumo do seu produto (custo, lote, preço e caixa), que acompanha as mudanças.
+- Três abas, cada uma com sua tela:
+  - Concorrentes: tabela lado a lado com você e os rivais (preço, avaliação, vendas por semana e foco), com o mais barato e a melhor nota em destaque.
+  - Comprar: quantidade do lote, tabela de lotes prontos (custo por unidade, total e caixa depois; clicar escolhe o lote), caixas, valor do lote e bolsa de componentes.
+  - Preço: etiqueta, régua com os concorrentes, margem de contribuição e ganho por unidade.
+- Rodapé com uma dica por aba, o botão para a próxima aba e Fabricar e lançar sempre à mão.
+- Os concorrentes saíram do quadro de post-its da parede, porque agora estão no programa.
+- Textos corrigidos: neste modo o custo por unidade segue a bolsa de componentes, sem desconto por lote (a mecânica não mudou).
+
 # 1.44 · Clicável parece papel solto
 
 - Na prancheta, tudo que é clicável (peças, girar, peças 3/3, atributo 3/3, protótipo, casas vazias e concluir) fica preso com fita adesiva, com contorno definido e sombra deslocada, parecendo solto do mural.

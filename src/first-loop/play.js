@@ -191,9 +191,9 @@ setTimeout(()=>{if(typingIn('tray')||typingIn('work-order'))return;if(typingPaus
    {title:'Crie o próximo',text:'Este produto continua vendendo na coluna da esquerda. Você já pode criar outro.',
     art:'<div class="ta-row"><span class="ta-big">🎧</span><span class="ta-arrow">+</span><span class="ta-big">⌨</span><span class="ta-arrow">+</span><span class="ta-big">🖱</span></div>'}]},
  lote:{area:'LOJA',pages:[
-   {title:'1. Compre a matéria-prima',text:'Escolha quantas unidades fabricar. Quanto maior o lote, menor o custo de cada unidade. Mas estoque é dinheiro parado: não exagere antes de validar o produto.',quote:['Produzir apenas o necessário, no momento certo e na quantidade exata.','Taiichi Ohno, Sistema Toyota de Produção'],
-    art:'<div class="ta-tiers"><span>300<b>−2%</b></span><span>1.000<b>−4%</b></span><span>3.000<b>−6%</b></span><span>10.000<b>−10%</b></span></div>'},
-   {title:'2. Olhe os concorrentes',text:'Eles disputam o mesmo cliente. Veja o preço e a nota de cada um: tem quem cobra caro e quem é barato, mas mal avaliado.',
+   {title:'1. Compre a matéria-prima',text:'Escolha quantas unidades fabricar. O custo de cada unidade segue a bolsa de componentes. Estoque é dinheiro parado: não exagere antes de validar o produto.',quote:['Produzir apenas o necessário, no momento certo e na quantidade exata.','Taiichi Ohno, Sistema Toyota de Produção'],
+    art:'<div class="ta-row"><span class="ta-big">📦</span><span class="ta-arrow">➜</span><span class="ta-big">📈</span></div>'},
+   {title:'Comparador de produtos',text:'Na aba Concorrentes, veja preço e nota de quem disputa o mesmo cliente. Em Comprar, escolha o lote. Em Preço, defina quanto cobrar.',
     art:'<div class="ta-lines"><p><b class="g">★★★★☆</b> Zuvi · R$ 149,90</p><p><b class="y">★★★★☆</b> SomMax · R$ 79,90</p><p><b class="r">★★☆☆☆</b> Fonix · R$ 59,90</p></div>'},
    {title:'3. Defina o preço',text:'A margem de contribuição é quanto sobra de cada venda depois do custo. É dela que sai o dinheiro para pagar todo o resto.',
     art:'<div class="ta-split"><span class="cost" style="flex:5">custo</span><span class="mg" style="flex:5">margem 50%</span></div>'},
@@ -1561,7 +1561,7 @@ node.innerHTML='<div class="dice-popup '+kind+'">'+button('×','diceClose','aria
   if(mode==='criar'&&g.phase==='upgradeAttributes'&&g.designKeep&&crKeepDone!==g.id+':'+g.cycle){crKeepDone=g.id+':'+g.cycle;dispatch0({type:'designKeepDone'});return;}
   const top=$('status-bar')?.getBoundingClientRect().bottom||48,nav=$('workshop-nav')?.getBoundingClientRect().top||innerHeight;el.style.top=top+'px';el.style.height=Math.max(300,nav-top)+'px';el.classList.add('nb-on');
   if(mode!==nwLast){nwLast=mode;el.classList.add('nw-anim');clearTimeout(el._nwT);el._nwT=setTimeout(()=>el.classList.remove('nw-anim'),900);}
-  const html=mode==='produto'?crProduto():mode==='persona'?pcPhoto(crNexus()):mode==='criar'?crCriar():pcWrap(crPreco()),key=mode+'|'+html.length+'|'+html;if(key!==crKey){crKey=key;el.innerHTML=html;if(mode==='preco')crPriceHook();}
+  const html=mode==='produto'?crProduto():mode==='persona'?pcPhoto(crNexus()):mode==='criar'?crCriar():pcPhoto(crPreco()),key=mode+'|'+html.length+'|'+html;if(key!==crKey){crKey=key;el.innerHTML=html;if(mode==='preco')crPriceHook();}
   el.hidden=false;document.body.classList.add('creator-on');}
  // ---------- Campanha: as janelas já vêm no tabuleiro ----------
  function nbBoardChrome(){const m=$('board-modal');if(!m||m.hidden||!g.prog)return;m.classList.add('nb-board');}
@@ -1665,6 +1665,45 @@ node.innerHTML='<div class="dice-popup '+kind+'">'+button('×','diceClose','aria
  document.addEventListener('click',e=>{const t=e.target.closest?.('#creator [data-cr="tut"],#creator [data-cr="gaps"]');if(!t||t.disabled)return;e.stopPropagation();
   if(t.dataset.cr==='tut'){try{openTutorial('produto');}catch(_){}return;}
   const cells=[...document.querySelectorAll('#creator .ck-plan .cr-cell:not(.on):not(.dead)')];cells.forEach(c=>{c.classList.remove('ck-flash');void c.offsetWidth;c.classList.add('ck-flash');});setTimeout(()=>cells.forEach(c=>c.classList.remove('ck-flash')),1400);},true);
+ /* ===== 1.45 · loja no Comparador: concorrentes, compra e preço em abas ===== */
+ var cpTab='conc';
+ const CP_TABS=[['conc','▦','Concorrentes'],['buy','🛒','Comprar'],['price','🏷','Preço']];
+ function cpIcon(color){return '<span class="cp-ic" style="--ic:'+color+'">'+productIcon(g.productId,46)+'</span>';}
+ function crPreco(){const camp=g.phase==='recampaignPlan',forLaunch=camp&&g.campaignDraft?.forLaunch,key=g.id+':'+g.cycle+':'+(g.generation||1)+':'+g.phase;if(psFor!==key){psFor=key;psQ=g.batchSize||300;const c=psCost();psP=g.price>c?Math.round(g.price):Math.round(c*2.2);cpTab=camp?'conc':'conc';}
+  const name=esc(g.name||'seu produto');
+  if(forLaunch)return '<div class="cp-app cr-shop"><div class="cp-tb"><span class="cp-logo"><i></i><i></i><i></i><i></i></span><b>Comparador de produtos</b></div><div class="cp-solo"><b>Nova versão: '+name+'</b><button type="button" class="cp-go" data-cr="relaunch">MONTAR CAMPANHA ›</button></div></div>';
+  const cost=camp&&g.stock?(g.inventoryBook/g.stock):psCost(),[lo,hi]=crRange(cost),hasR=g.prog&&C.Prog.RIVALS[g.productId],R=hasR?C.Prog.rivalPrices(g).sort((a,b)=>a.price-b.price):[],K=g.prog?.rivals?.k||{},RV=id=>C.Prog.RIVALS[g.productId].find(y=>y.id===id);
+  const tabs=CP_TABS.filter(t=>!(camp&&t[0]==='buy'));if(!tabs.some(t=>t[0]===cpTab))cpTab='conc';
+  // aba 1 · concorrentes
+  const cheap=R[0],best=R.slice().sort((a,b)=>RV(b.id).rating-RV(a.id).rating)[0];
+  const col=(x,i)=>{const r=RV(x.id);return '<div class="cp-col'+(x.id===cheap?.id?' cheap':'')+'">'+cpIcon(r.color)+'<b class="cp-nm">'+esc(x.name)+'</b></div>';};
+  const cell=(you,f)=>'<div class="cp-cell you">'+you+'</div>'+R.map(f).join('');
+  const conc='<section class="cp-panel'+(cpTab==='conc'?' on':'')+'" data-p="conc"><div class="cp-table" style="--n:'+(R.length+1)+'">'+
+   '<div class="cp-lbl head"></div><div class="cp-col you">'+cpIcon('#7b5cd6')+'<b class="cp-nm">'+name+'</b><small class="cp-tag">VOCÊ</small></div>'+R.map(col).join('')+
+   '<div class="cp-lbl"><i>$</i>Preço</div>'+cell('<b id="cp-you">'+cents(psP)+'</b>',x=>'<div class="cp-cell'+(x.id===cheap?.id?' good':'')+'"><b>'+cents(x.price)+'</b>'+(x.cut?'<small>em promoção</small>':'')+'</div>')+
+   '<div class="cp-lbl"><i>★</i>Avaliação</div>'+cell('<small>sem avaliações</small>',x=>'<div class="cp-cell'+(x.id===best?.id?' good':'')+'">'+crStars(RV(x.id).rating)+'<small>'+String(RV(x.id).rating).replace('.',',')+'</small></div>')+
+   '<div class="cp-lbl"><i>▮</i>Vendas/semana</div>'+cell('<small>ainda não vende</small>',x=>'<div class="cp-cell"><b>~'+RV(x.id).pace+'</b>'+(x.out?'<small>sem estoque</small>':'')+'</div>')+
+   '<div class="cp-lbl"><i>◎</i>Foco</div>'+cell('<small>seu produto</small>',x=>{const r=RV(x.id);return '<div class="cp-cell"><small>'+(r.low?'barato, mas mal avaliado':K[x.id]?.focus?'aposta em '+(C.Prog.AXIS[r.focus]||'').toLowerCase():'ainda desconhecido')+'</small></div>';})+
+   '</div></section>';
+  // aba 2 · comprar
+  const tiers=[100,300,1000,3000,10000],base=C.batchUnitCost({...g,batchSize:100},100),H=(g.prog?.mat?.candles||[]).slice(-18);
+  const buy=camp?'':'<section class="cp-panel'+(cpTab==='buy'?' on':'')+'" data-p="buy"><div class="cp-buy"><div class="cp-bl"><div class="cp-box"><small class="cp-h">QUANTAS UNIDADES FABRICAR</small><div class="cr-qset"><button type="button" data-qq="-">−</button><input id="cr-qty" inputmode="numeric" value="'+psQ+'" aria-label="Unidades"><button type="button" data-qq="+">+</button><button type="button" class="cr-max" data-qq="max">Máximo</button></div></div>'+
+   '<div class="cp-tiers"><div class="cp-tr h"><span>LOTE</span><span>CUSTO/UN.</span><span>TOTAL</span><span>CAIXA DEPOIS</span></div>'+tiers.map(q=>{const u=C.batchUnitCost({...g,batchSize:q},q),d=Math.round((1-u/base)*100);return '<button type="button" class="cp-tr" data-qset="'+q+'"'+(g.cash<u*q?' data-over="1"':'')+'><span>'+q.toLocaleString('pt-BR')+' un.</span><span>'+cents(u)+'</span><span>'+money(u*q)+'</span><span>'+money(g.cash-u*q)+'</span></button>';}).join('')+'</div></div>'+
+   '<div class="cp-br">'+crWarehouse(psQ)+'<div class="cr-lotv"><small>VALOR DO LOTE</small><b id="ps-tot"></b><span>Caixa depois: <b id="ps-after"></b></span></div>'+(H.length>1?'<div class="cr-candles"><small>BOLSA DE COMPONENTES · '+Math.round(C.Prog.matIndex(g)*100)+'% '+crTrend()+'</small>'+pregaoSvg(H,70)+'</div>':'')+'</div></div></section>';
+  // aba 3 · preço
+  const ticks=R.filter(x=>x.price>=lo&&x.price<=hi).map(x=>'<span class="cr-tick" style="left:'+((x.price-lo)/(hi-lo)*100).toFixed(1)+'%">▾<small>'+esc(x.name)+'</small></span>').join('');
+  const price='<section class="cp-panel'+(cpTab==='price'?' on':'')+'" data-p="price"><div class="cp-price"><div class="cp-pl"><div class="cr-tagrow">'+productIcon(g.productId,60)+'<div class="cr-pricetag"><i class="hole"></i><div class="cr-pin"><span>R$</span><input id="cr-price" inputmode="decimal" value="'+psP.toFixed(2).replace('.',',')+'" aria-label="Preço de venda"></div></div></div>'+
+   '<div class="cr-pstep"><button type="button" data-pp="-1">−</button><div class="cr-slider"><input type="range" id="cr-pr" min="'+lo+'" max="'+hi+'" step="1" value="'+Math.round(psP)+'" aria-label="Arraste para mudar o preço">'+ticks+'</div><button type="button" data-pp="1">+</button></div>'+
+   '<div class="cr-duo"><div><small>CUSTO POR UNIDADE</small><b id="ps-cost">'+cents(cost)+'</b></div><div class="win"><small id="cr-wl">VOCÊ GANHA POR UNIDADE</small><b id="cr-win"></b></div></div></div>'+
+   '<div class="cp-pr"><div class="nw-mc" id="cr-mc"><small class="nb-mono">MARGEM DE CONTRIBUIÇÃO</small><b id="cr-mcv"></b><span id="cr-mcs"></span></div><div class="cr-mbar" id="cr-mbar"></div><div class="cr-mleg" id="cr-mleg"></div></div></div></section>';
+  const tip=cpTab==='conc'?(cheap?'💡 '+esc(cheap.name)+' é o mais barato ('+cents(cheap.price)+'); '+esc(best.name)+' tem a melhor nota.':'💡 Sem concorrentes conhecidos nesta categoria.'):cpTab==='buy'?'💡 O custo de cada unidade segue a bolsa de componentes. Estoque parado é dinheiro parado.':'💡 A margem de contribuição é o que sobra de cada venda para pagar todo o resto.';
+  const i=tabs.findIndex(t=>t[0]===cpTab),next=tabs[i+1];
+  const side='<aside class="cp-side"><small class="cp-h">SEU PRODUTO</small><div class="cp-me">'+cpIcon('#7b5cd6')+'<b>'+name+'</b><small>NV '+(g.level||4)+'</small></div><div class="cp-kv"><small>Custo/un.</small><b id="cp-s-cost">'+cents(cost)+'</b></div>'+(camp?'':'<div class="cp-kv"><small>Lote</small><b id="cp-s-q">'+psQ.toLocaleString('pt-BR')+' un.</b></div>')+'<div class="cp-kv"><small>Preço</small><b id="cp-s-p">'+cents(psP)+'</b></div><div class="cp-kv"><small>Caixa</small><b>'+money(g.cash)+'</b></div></aside>';
+  const foot='<div class="cp-foot"><span class="cp-tip">'+tip+'</span><span class="cr-warn" id="cr-warn"></span>'+(next?'<button type="button" class="cp-next" data-cr="cptab" data-id="'+next[0]+'">'+next[2].toUpperCase()+' ›</button>':'')+'<button type="button" class="cp-go'+(next?' ghost':'')+'" data-ps="'+(camp?'camp':'go')+'" id="ps-go">'+(camp?'LANÇAR CAMPANHA ›':'FABRICAR E LANÇAR ›')+'</button></div>';
+  return '<div class="cp-app cr-shop'+(camp?' camp':'')+'"><div class="cp-tb"><span class="cp-logo"><i></i><i></i><i></i><i></i></span><b>Comparador de produtos</b><span class="cp-ctl"><i>_</i><i>□</i><i>✕</i></span></div><div class="cp-main">'+side+'<div class="cp-work"><nav class="cp-tabs">'+tabs.map(t=>'<button type="button" class="cp-tab'+(t[0]===cpTab?' on':'')+'" data-cr="cptab" data-id="'+t[0]+'"><i>'+t[1]+'</i>'+t[2]+'</button>').join('')+'</nav>'+conc+buy+price+'</div></div>'+foot+'</div>';}
+ function cpSide(){const q=$('cp-s-q');if(q)q.textContent=psQ.toLocaleString('pt-BR')+' un.';const p=$('cp-s-p');if(p)p.textContent=cents(psP);const y=$('cp-you');if(y)y.textContent=cents(psP);const c=$('cp-s-cost');if(c&&g.phase==='batchPlanning')c.textContent=cents(psCost());document.querySelectorAll('#creator .cp-tr[data-qset]').forEach(r=>r.classList.toggle('on',+r.dataset.qset===psQ));}
+ ['input','click','keyup'].forEach(ev=>document.addEventListener(ev,()=>setTimeout(cpSide,0),true));
+ document.addEventListener('click',e=>{const t=e.target.closest?.('#creator [data-cr="cptab"],#creator [data-qset]');if(!t)return;e.stopPropagation();if(t.dataset.qset){psQ=+t.dataset.qset;crPriceRefresh();return;}cpTab=t.dataset.id;crKey='';creatorPaint();},true);
  $('lab-nav')?.addEventListener('click',()=>dispatch({type:'labOpen'}));
  lastEventId=g.lastEvent?.id;resize();render();if(loadError)fail(loadError);requestAnimationFrame(frame);
 })();
