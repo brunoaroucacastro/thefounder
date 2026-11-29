@@ -1,3 +1,12 @@
+# 1.34 · O mural é o quadro do quarto
+
+- A tela de produto agora é o quadro de cortiça que fica atrás do computador no quarto:
+  - Parede bege com faixa verde-acinzentada embaixo e varal de luzinhas no alto, como no quarto.
+  - Quadro de cortiça com moldura de madeira e tachinhas vermelhas e verdes de pixel.
+  - Papéis nas cores dos bilhetes do quarto: persona em amarelo, ficha em azul e custo em verde; título num cartão branco preso no quadro.
+  - Mesa de madeira clara com pilha de livros e luminária laranja.
+- Saíram a caneca, o vaso, a caneta, o bloco de post-its, o notebook e a janela com a cidade.
+
 # 1.33 · Prancheta como mural
 
 - A tela de produto virou um quadro branco na parede, sobre uma mesa de trabalho, seguindo a referência enviada:

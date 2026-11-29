@@ -3154,3 +3154,33 @@ body.creator-on #tray,body.creator-on #left-rail,body.creator-on #buffs,body.cre
 @media (max-height:760px){#creator .mu-ficha .cr-radar{width:96px;height:96px}#creator .mu-head{padding-bottom:4px}#creator .mu-costnote em{display:none}}
 #creator .mu-plant{left:-52px;bottom:14px;height:132px}
 #creator .mu-mug{left:96px;bottom:4px;height:76px}
+/* 1.34 · o mural é o quadro de cortiça atrás do computador do quarto */
+#creator .mu-wrap{background:linear-gradient(to bottom,transparent calc(100% - 150px),#4a5c51 calc(100% - 150px),#4a5c51 calc(100% - 144px),#5f7568 calc(100% - 144px)),linear-gradient(#cdb7a6,#c2aa98)!important}
+#creator .mu-wrap::before{content:none}
+#creator .mu-lights{position:absolute;left:0;right:0;top:0;height:24px;z-index:2;display:flex;justify-content:space-between;padding:0 14px;background:linear-gradient(#3a2f3a,#3a2f3a) 0 7px/100% 2px no-repeat;pointer-events:none}
+#creator .mu-lights i{width:6px;height:9px;margin-top:calc(7px + var(--y));background:var(--b);box-shadow:0 0 8px 1px var(--b)}
+#creator .mu-board{top:28px;bottom:44px;left:34px;right:34px;padding:10px 22px 26px;border:12px solid #8a5a3a;border-radius:0!important;background:radial-gradient(#c38a50 1px,transparent 1.6px) 0 0/9px 9px,radial-gradient(#ebbd83 1px,transparent 1.6px) 4px 5px/12px 12px,#d9a46a;box-shadow:0 0 0 2px #5a3a22,7px 8px 0 #00000030,inset 0 0 0 2px #6e4524,inset 0 8px 14px #00000026}
+#creator .mu-pin{width:12px!important;height:12px!important;border-radius:0!important;background:#e46d6d!important;box-shadow:inset -3px -3px 0 #a8433f,inset 2px 2px 0 #ffa3a3,1px 2px 0 #00000055!important}
+#creator .mu-pin.g{background:#4fbf8a!important;box-shadow:inset -3px -3px 0 #2f8a5f,inset 2px 2px 0 #9be8c2,1px 2px 0 #00000055!important}
+#creator .mu-paper>.mu-pin{top:-5px;left:calc(50% - 6px)}#creator .mu-ficha>.mu-pin{left:calc(50% - 6px);right:auto}
+#creator .mu-paper{border:0;box-shadow:3px 4px 0 #0000002a}
+#creator .mu-head.mu-paper{align-self:flex-start;flex:none;margin-bottom:10px;padding:8px 18px 8px 10px;background:#fffdf6;transform:rotate(-.8deg)}
+#creator .mu-persona{background:#fff1b8}
+#creator .mu-ficha{background:#e3f1fb}
+#creator .mu-costnote{background:#e2f3d4;border:0;box-shadow:3px 4px 0 #0000002a}
+#creator .mu-card{border:0;background:#fffdf8;box-shadow:3px 4px 0 #0000002e}
+#creator .mu-card:hover:not(:disabled){box-shadow:4px 7px 0 #00000030}
+#creator .mu-postit{background:#bfe3ff;box-shadow:3px 4px 0 #0000002a}
+#creator .mu-tape{background:#f4ead1d9}
+#creator .mu-hand{color:#2b2a33}#creator .mu-status.warn{color:#6e2a00}
+#creator .cr-plan.mu-plan{box-shadow:4px 5px 0 #0000003a!important}
+#creator .mu-desk{height:60px;background:linear-gradient(#ecc996 0 12px,#c9965f 12px 100%);border-top:3px solid #a8744c;box-shadow:0 -4px 0 #0000001a}
+#creator .mu-books{position:absolute;left:-12px;bottom:28px;height:46px;width:auto}
+#creator .mu-lamp{position:absolute;right:-16px;bottom:30px;height:100px;width:auto}
+@media (max-height:760px){#creator .mu-head.mu-paper{margin-bottom:6px;padding:5px 14px 5px 8px}}
+#creator .mu-grid{grid-template-rows:auto minmax(0,1fr) auto;row-gap:0}
+#creator .mu-head.mu-paper{grid-column:1/3;grid-row:1;justify-self:start}
+#creator .mu-persona{grid-row:2}#creator .mu-center{grid-row:2}#creator .mu-row{grid-row:3}#creator .mu-right{grid-row:1/4;padding-top:6px}
+#creator .mu-books{left:-2px;bottom:30px;height:52px}
+#creator .mu-lamp{right:-2px;bottom:32px;height:104px}
+#creator .mu-ficha .cr-radar{width:140px;height:140px}@media (max-height:760px){#creator .mu-ficha .cr-radar{width:118px;height:118px}}@media (min-height:880px){#creator .mu-ficha .cr-radar{width:180px;height:180px}}
