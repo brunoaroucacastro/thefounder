@@ -1,3 +1,11 @@
+# 1.44 · Clicável parece papel solto
+
+- Na prancheta, tudo que é clicável (peças, girar, peças 3/3, atributo 3/3, protótipo, casas vazias e concluir) fica preso com fita adesiva, com contorno definido e sombra deslocada, parecendo solto do mural.
+- No hover o papel sobe, a sombra cresce e a borda ganha a cor do elemento; no clique ele afunda rápido, como um objeto físico.
+- O que é só informação (persona, planta, custo por unidade e ficha técnica) fica plano, preso com tachinha.
+- O post-it do protótipo reabre o tutorial da prancheta; o de casas vazias faz as casas vazias piscarem na planta.
+- Desabilitado fica plano, com borda tracejada.
+
 # 1.43 · Prancheta no quadro de cortiça desenhado
 
 - A prancheta usa a arte do quadro de cortiça enviada (janela, parede, moldura e faixa verde); o quadro se estende até a borda direita da tela repetindo a própria cortiça e fechando com a moldura espelhada.
