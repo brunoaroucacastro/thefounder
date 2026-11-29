@@ -1,3 +1,13 @@
+# 1.33 · Prancheta como mural
+
+- A tela de produto virou um quadro branco na parede, sobre uma mesa de trabalho, seguindo a referência enviada:
+  - Bilhete da persona preso com alfinete e fita, com as falas grifadas.
+  - Planta azul levemente inclinada, com a etiqueta PLANTA, a anotação à mão da versão do protótipo, as casas vazias e um post-it.
+  - Peças e ferramentas (girar, peças, atributo) em cartões de papel na bancada, com o custo da troca escrito à mão.
+  - Ficha técnica presa à direita, com o radar e os atributos, o bilhete do custo por unidade e o botão de concluir.
+  - Mesa de madeira com planta, caneca, caneta, bloco de post-its e notebook; janela com a cidade ao fundo.
+- O resto (escolher produto, pesquisa, loja, campanha e vendas) continua igual à 1.32.
+
 # Protótipo · janelas com cara mais adulta
 
 - Três estilos para as janelas da 1.32, aplicados nas telas reais do jogo, com um seletor para comparar:
