@@ -1,3 +1,10 @@
+# 1.38 · Escolher o produto num moleskine
+
+- A escolha do produto virou um moleskine aberto sobre a mesa, com "Meus projetos" escrito à mão.
+- Cada categoria liberada tem um desenho a lápis, o nome à mão e o preço da pesquisa circulado; clicar começa a pesquisa.
+- As categorias bloqueadas aparecem apagadas, incompletas e rabiscadas, com "ainda não sei fazer… libere no P&D"; clicar abre o P&D.
+- Elástico do caderno, lápis e borracha na mesa.
+
 # 1.37 · Um computador de verdade
 
 - O monitor da loja deixou de esticar pela tela toda: agora tem proporção 16:10, fica no centro e tem pé com base.
