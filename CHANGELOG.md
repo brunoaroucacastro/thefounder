@@ -1,3 +1,10 @@
+# 1.35 · Loja dentro do PC do quarto
+
+- Preço e estoque saem do quadro e vão para dentro do computador do personagem:
+  - As 3 janelas (matéria-prima, concorrentes, seu preço) aparecem na tela de um monitor, sobre a área de trabalho roxa do PC.
+  - Em volta, o mesmo quarto da tela de produto: parede, varal de luzinhas, a ponta do quadro de cortiça atrás do monitor e a mesa com teclado, mouse, livros e luminária.
+- Dentro do monitor, as janelas ficaram mais compactas para caber sem rolar em 1280, 1366 e 1920.
+
 # 1.34 · O mural é o quadro do quarto
 
 - A tela de produto agora é o quadro de cortiça que fica atrás do computador no quarto:
