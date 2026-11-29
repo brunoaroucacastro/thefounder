@@ -1,3 +1,10 @@
+# 1.39 · Concorrentes na parede, em post-its
+
+- O monitor foi para o canto esquerdo e mostra só matéria-prima e seu preço, lado a lado, com a bolsa de componentes de volta.
+- À direita, um quadro de cortiça na parede com os concorrentes em post-its (nome, nota, preço e o que se sabe deles), do mais barato ao mais caro.
+- Um post-it laranja com o seu produto mostra o seu preço, que muda junto quando você mexe no preço dentro do monitor.
+- Fora do monitor tudo vira post-it escrito à mão; dentro, continua com cara de sistema.
+
 # 1.38 · Escolher o produto num moleskine
 
 - A escolha do produto virou um moleskine aberto sobre a mesa, com "Meus projetos" escrito à mão.

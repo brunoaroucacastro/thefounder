@@ -3335,3 +3335,34 @@ body.creator-on #tray,body.creator-on #left-rail,body.creator-on #buffs,body.cre
 @media (max-height:760px){#creator .mk-title{font-size:42px!important}#creator .mk-name{font-size:32px!important}#creator .mk-price{font-size:23px!important;padding:4px 16px}#creator .mk-hint{font-size:23px!important;margin-bottom:4px}#creator .mk-page{padding:16px 32px 12px}#creator .mk-lock{font-size:22px!important}}
 @media (max-width:1400px){#creator .mk-book{width:calc(100% - 110px)}#creator .mk-pencil{right:4px;width:160px}#creator .mk-eraser{left:6px}}
 #creator .mk-title{text-transform:none!important;letter-spacing:0!important}#creator .mk-price{padding:8px 28px!important}
+
+/* 1.39 · monitor à esquerda, concorrentes em post-its na parede */
+#creator .pc-room .pc-set{left:40px;transform:none}
+#creator .pc-room .pc-tower,#creator .pc-room .mu-lamp{display:none}
+#creator .pc-desk .pc-keys{left:calc(40px + (var(--sw) + 32px) / 2)}
+#creator .pc-desk .pc-pad{left:calc(40px + (var(--sw) + 32px) / 2 + 190px)}
+#creator .pw-board{position:absolute;left:calc(var(--monr) + 36px);right:30px;top:36px;bottom:calc(var(--desk) + 20px);z-index:1;display:flex;flex-direction:column;gap:14px;padding:14px 18px 18px;border:8px solid #8a5a3a;box-shadow:inset 0 0 0 4px #6e4524,6px 7px 0 #00000030;background:repeating-conic-gradient(#d9a46a 0 25%,#cf9a5f 0 50%) 0 0/8px 8px}
+#creator .pw-head{position:relative;align-self:flex-start;padding:4px 18px 2px;background:#fffdf6;font:700 30px/1 Caveat,'Comic Sans MS',cursive;color:#2b2a33;transform:rotate(-2deg);box-shadow:3px 4px 0 #0000002a}
+#creator .pw-grid{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:18px 16px;align-content:center}
+#creator .pw-note{position:relative;display:grid;gap:1px;padding:16px 12px 10px;background:var(--pn);color:#2b2a33;transform:rotate(var(--r));box-shadow:3px 4px 0 #0000002e,inset 0 -14px 14px -12px #0000002a;font-family:Caveat,'Comic Sans MS',cursive}
+#creator .pw-note .pw-nm{font:700 26px/1 Caveat,'Comic Sans MS',cursive}
+#creator .pw-note .pw-st{font-size:15px;color:#7a4a00;letter-spacing:1px}
+#creator .pw-note .pw-pr{font:700 34px/1 Caveat,'Comic Sans MS',cursive}
+#creator .pw-note small{font:700 17px/1.05 Caveat,'Comic Sans MS',cursive;color:#4a4752}
+#creator .pw-you{grid-column:1/-1;grid-template-columns:auto 1fr auto;grid-template-rows:auto auto;align-items:center;column-gap:12px}
+#creator .pw-you .pw-ic{grid-row:1/3}#creator .pw-you .pw-nm{grid-column:2}#creator .pw-you small{grid-column:2;grid-row:2}#creator .pw-you .pw-pr{grid-column:3;grid-row:1/3;font-size:40px}
+#creator .pw-pin{position:absolute;top:-5px;left:calc(50% - 6px);width:12px;height:12px;background:#e46d6d;box-shadow:inset -3px -3px 0 #a8433f,inset 2px 2px 0 #ffa3a3,1px 2px 0 #00000055}
+#creator .pw-pin.g{background:#4fbf8a;box-shadow:inset -3px -3px 0 #2f8a5f,inset 2px 2px 0 #9be8c2,1px 2px 0 #00000055}
+/* dentro do monitor: só matéria-prima e preço, lado a lado */
+#creator .pc-virt .nw-loja3{grid-template-columns:1fr 1fr!important;grid-template-rows:minmax(0,1fr)!important}
+#creator .pc-virt .nw-loja3>.nw{grid-column:auto!important;grid-row:auto!important}
+#creator .pc-virt .nw-loja3>.nw-rivals{display:none!important}
+#creator .pc-virt .nw-loja3.camp{grid-template-columns:minmax(0,520px)!important;justify-content:center}
+#creator .pc-virt .nw-mat .cr-scol{display:flex!important;flex-direction:column;gap:8px}
+#creator .pc-virt .nw-mat .cr-scol>small.nb-mono,#creator .pc-virt .nw-mat .cr-scol>.cr-candles{display:block}
+#creator .pc-virt .nw-mat .cr-candles svg{display:block;width:100%}
+#creator .pc-virt .nw-mat .cr-candles{flex:1 1 0;min-height:0;overflow:hidden}
+#creator .pc-virt .nw-mat .nw-pile{width:216px;height:90px;transform:none}
+#creator .pc-virt .nw-mat .cr-wh.nw-boxes{padding:10px!important}
+@media (max-height:760px){#creator .pw-note .pw-nm{font-size:22px}#creator .pw-note .pw-pr{font-size:28px}#creator .pw-note small{font-size:15px}#creator .pw-grid{gap:12px}#creator .pw-head{font-size:26px}}
+#creator .pw-board :is(.pw-head,.pw-nm,.pw-pr,small,.pw-note){font-family:Caveat,"Comic Sans MS",cursive!important;font-weight:700!important}
