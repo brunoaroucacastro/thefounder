@@ -1,3 +1,10 @@
+# 1.46 · Campanha com o tabuleiro grande, como no modelo antigo
+
+- A campanha usa o mesmo quadro de cortiça desenhado da prancheta, aproximado para a cortiça ocupar quase a tela toda.
+- Tabuleiro grande e quadrado à esquerda, ocupando a altura do quadro.
+- À direita: ficha da campanha compacta (objetivo, alcance, energia e personas na mesma linha), a mensagem da jogada, as cartas em grade de 3 colunas com girar e trocar ao lado, e o mural embaixo.
+- Cartas compactadas em telas baixas para caber sem cortar.
+
 # 1.45 · Comparador de produtos
 
 - Preço e estoque viraram o programa "Comparador de produtos", dentro do mesmo monitor desenhado da pesquisa de persona.
