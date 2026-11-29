@@ -1,3 +1,11 @@
+# 1.41 · Todas as etapas no mesmo quarto
+
+- Vendas viraram a página da loja virtual do produto: barra de endereço, nome da empresa, foto, nota, preço, estoque e vendidos; embaixo, como a página está indo (viram, entraram, compraram, conversão, faturou, campanha, pagou o produto, estoque) e o painel do vendedor com os botões. O fim das vendas usa a mesma página.
+- A campanha saiu da área de trabalho roxa e foi para o mesmo quadro de cortiça da prancheta: papéis presos com tachinha, tabuleiro azul direto na cortiça e as cartas como post-its.
+- No quarto em pixel art: o quadro da parede virou dois (prancheta e concorrentes), há um moleskine aberto na mesa e o monitor mostra uma miniatura da tela aberta (perfis na pesquisa, janelas da loja, página da loja virtual nas vendas).
+- Linguagem visual por tipo de tarefa: ideias no moleskine, planejamento no quadro de cortiça, pesquisa e mercado no computador.
+- Tutoriais ajustados para caderno e loja virtual.
+
 # 1.40 · Pesquisa de persona dentro do PC
 
 - A pesquisa de persona aparece no monitor do personagem, centralizado na mesa, com gabinete, teclado, mouse, livros e luminária.
