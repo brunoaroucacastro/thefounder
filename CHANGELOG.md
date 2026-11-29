@@ -1,3 +1,12 @@
+# Protótipo · janelas com cara mais adulta
+
+- Três estilos para as janelas da 1.32, aplicados nas telas reais do jogo, com um seletor para comparar:
+  - A · Escritório: claro, cantos suaves, sombra leve, barra de título clara com um ponto de cor.
+  - B · Dossiê: papel, linha de tinta preta, faixa de título escura e títulos com serifa.
+  - C · Corporativo: cores fechadas e chapadas, sem contorno grosso, fundo cinza.
+- Em todos: fonte IBM Plex no lugar da fonte pixelada, botões sem sombra dura, post-its menos inclinados.
+- Estilos em amostras-ux/estilos/janelas-adultas.css; páginas em dist/prototipo-adulto-*.html.
+
 # 1.32 · Telas conversando entre si
 
 - Escolher o produto agora é uma tela de janelas, igual à pesquisa: uma janela por categoria, com botão de pesquisar ou de abrir o P&D.
