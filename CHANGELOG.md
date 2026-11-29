@@ -1,3 +1,10 @@
+# 1.42 · Pesquisa de persona no nexus
+
+- A pesquisa de persona usa a arte do monitor enviada como cenário (quadros, faixa verde, mesa, caderno e porta-lápis) e a área jogável fica encaixada na tela do monitor.
+- Na tela, o app nexus: barra de título azul, abas com ícones e busca, um cartão por pessoa (rosto, nome, idade, frase, três comentários com curtidas e o botão CRIAR PARA) e o painel "Encontrar novas pessoas?" com a pesquisa de R$ 1.000.
+- O cenário mantém a proporção da arte em qualquer tamanho de tela; as sobras laterais usam a própria arte desfocada.
+- A mecânica não mudou.
+
 # 1.41 · Todas as etapas no mesmo quarto
 
 - Vendas viraram a página da loja virtual do produto: barra de endereço, nome da empresa, foto, nota, preço, estoque e vendidos; embaixo, como a página está indo (viram, entraram, compraram, conversão, faturou, campanha, pagou o produto, estoque) e o painel do vendedor com os botões. O fim das vendas usa a mesma página.
