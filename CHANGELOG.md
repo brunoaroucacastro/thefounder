@@ -1,3 +1,9 @@
+# 1.36 · Monitor em pixel art
+
+- O monitor da loja foi redesenhado em pixel art, nas cores do PC do quarto: moldura roxo-escura com cantos em degrau, luz e sombra em blocos, tela azul-marinho com a barrinha no topo e o detalhe laranja, luz verde de ligado e pé com base.
+- Teclado, mouse, livros e luminária redesenhados em pixels grossos (4 px por pixel), iguais aos do quarto; também valem na tela de produto.
+- Mesa de madeira em pixel, com tampo, borda e tábuas; varal de luzinhas e ponta do quadro de cortiça também em pixel.
+
 # 1.35 · Loja dentro do PC do quarto
 
 - Preço e estoque saem do quadro e vão para dentro do computador do personagem:
