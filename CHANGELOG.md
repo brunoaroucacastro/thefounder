@@ -1,3 +1,12 @@
+# 1.48 · Moleskine de verdade
+
+- O caderno agora tem páginas retangulares em pé, como um moleskine aberto.
+- Desenhos menores, com traço cinza de grafite, como feitos a lápis.
+- Ao escolher um produto, uma caneta vermelha circula o item à mão e só então a pesquisa começa; saiu o realce de seleção.
+- Os produtos bloqueados são rabiscados com a caneta vermelha.
+- A mesa deixou de ter tábuas: agora é um tampo de madeira lisa com veio suave.
+- Ao lado do caderno, um lápis e o pilot vermelho; a borracha fica do outro lado.
+
 # 1.47 · Comparador passo a passo e confirmação antes de fabricar
 
 - Nova ordem das abas: 1. Comprar, 2. Preço, 3. Concorrentes (numa nova campanha: 1. Preço, 2. Concorrentes).
