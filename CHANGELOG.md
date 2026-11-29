@@ -1,3 +1,10 @@
+# 1.43 · Prancheta no quadro de cortiça desenhado
+
+- A prancheta usa a arte do quadro de cortiça enviada (janela, parede, moldura e faixa verde); o quadro se estende até a borda direita da tela repetindo a própria cortiça e fechando com a moldura espelhada.
+- Preenchido como na referência: ficha da persona, planta azul, quatro post-its (versão do protótipo, casas vazias, custo por unidade e Concluir projeto), ficha técnica com radar à direita e, embaixo, as três peças e as ferramentas girar, peças e atributo.
+- Tudo preso com tachinhas quadradas coloridas; papéis retos com sombra em pixel.
+- Concluir projeto virou um post-it verde clicável.
+
 # 1.42 · Pesquisa de persona no nexus
 
 - A pesquisa de persona usa a arte do monitor enviada como cenário (quadros, faixa verde, mesa, caderno e porta-lápis) e a área jogável fica encaixada na tela do monitor.
