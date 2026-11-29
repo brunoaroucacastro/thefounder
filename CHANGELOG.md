@@ -1,3 +1,8 @@
+# 1.40 · Pesquisa de persona dentro do PC
+
+- A pesquisa de persona aparece no monitor do personagem, centralizado na mesa, com gabinete, teclado, mouse, livros e luminária.
+- Os perfis e a janela de nova pesquisa são as mesmas janelas do jogo, ajustadas à tela do PC; a mecânica não mudou.
+
 # 1.39 · Concorrentes na parede, em post-its
 
 - O monitor foi para o canto esquerdo e mostra só matéria-prima e seu preço, lado a lado, com a bolsa de componentes de volta.

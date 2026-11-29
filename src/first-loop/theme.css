@@ -3366,3 +3366,23 @@ body.creator-on #tray,body.creator-on #left-rail,body.creator-on #buffs,body.cre
 #creator .pc-virt .nw-mat .cr-wh.nw-boxes{padding:10px!important}
 @media (max-height:760px){#creator .pw-note .pw-nm{font-size:22px}#creator .pw-note .pw-pr{font-size:28px}#creator .pw-note small{font-size:15px}#creator .pw-grid{gap:12px}#creator .pw-head{font-size:26px}}
 #creator .pw-board :is(.pw-head,.pw-nm,.pw-pr,small,.pw-note){font-family:Caveat,"Comic Sans MS",cursive!important;font-weight:700!important}
+/* 1.40 · pesquisa de persona dentro do monitor */
+#creator .pc-room.pc-center .pc-set{left:50%;transform:translateX(-50%)}
+#creator .pc-room.pc-center .pc-desk .pc-keys{left:50%}
+#creator .pc-room.pc-center .pc-desk .pc-pad{left:calc(50% + 190px)}
+#creator .pc-room.pc-center .pc-tower{display:block;left:calc(50% - var(--sw) / 2 - 150px)}
+#creator .pc-room.pc-center .mu-lamp{display:block}
+#creator .pc-virt .nw-pers{grid-template-columns:repeat(var(--n),minmax(0,1fr)) 190px;gap:12px}
+#creator .pc-virt .nw-pers .nb-cover{height:58px}
+#creator .pc-virt .nw-pers .nb-phead{margin-top:-38px;padding:0 14px;gap:12px}
+#creator .pc-virt .nw-pers .nb-avatar{width:76px;height:76px}
+#creator .pc-virt .nw-pers .nb-avatar .client-face{width:68px;height:68px}
+#creator .pc-virt .nw-pers .nb-pname{padding-top:40px}#creator .pc-virt .nw-pers .nb-pname b{font-size:26px}
+#creator .pc-virt .nw-pers .nb-bio{margin:8px 14px 0;font-size:16px;padding-bottom:8px}
+#creator .pc-virt .nw-pers .nb-posts{padding:8px 14px;gap:6px}
+#creator .pc-virt .nw-pers .nb-post{font-size:13px;padding:7px 10px;gap:8px}
+#creator .pc-virt .nw-pers .nw-act{padding:0 14px 12px}
+#creator .pc-virt .nw-pers .nw-act .nb-btn{font-size:14px;padding:9px 12px}
+#creator .pc-virt .nw-pers .nb-bio{font-size:15px}#creator .pc-virt .nw-pers .nb-pname small{font-size:11px!important}
+#creator .pc-virt .nw-pers .nb-cover{height:70px}#creator .pc-virt .nw-pers .nb-avatar{width:90px;height:90px}#creator .pc-virt .nw-pers .nb-avatar .client-face{width:82px;height:82px}#creator .pc-virt .nw-pers .nb-pname{padding-top:46px}#creator .pc-virt .nw-pers .nb-pname b{font-size:32px}#creator .pc-virt .nw-pers .nb-pname small{font-size:13px!important}#creator .pc-virt .nw-pers .nb-bio{font-size:19px;margin-top:12px;padding-bottom:12px}#creator .pc-virt .nw-pers .nb-posts{gap:9px;padding-top:12px}#creator .pc-virt .nw-pers .nb-post{font-size:15.5px;padding:10px 12px}#creator .pc-virt .nw-pers .nw-act .nb-btn{font-size:16px;padding:11px 12px}#creator .pc-virt .nw-search b{font-size:17px}#creator .pc-virt .nw-search .nb-btn{font-size:16px}
+#creator .pc-virt .nw-pers .nb-cover{height:60px}#creator .pc-virt .nw-pers .nb-avatar{width:82px;height:82px}#creator .pc-virt .nw-pers .nb-avatar .client-face{width:74px;height:74px}#creator .pc-virt .nw-pers .nb-pname{padding-top:42px}#creator .pc-virt .nw-pers .nb-pname b{font-size:29px}#creator .pc-virt .nw-pers .nb-bio{font-size:17px;margin-top:10px;padding-bottom:10px}#creator .pc-virt .nw-pers .nb-posts{gap:7px;padding-top:10px}#creator .pc-virt .nw-pers .nb-post{font-size:14px;padding:8px 10px}
