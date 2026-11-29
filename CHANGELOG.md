@@ -1,3 +1,9 @@
+# 1.37 · Um computador de verdade
+
+- O monitor da loja deixou de esticar pela tela toda: agora tem proporção 16:10, fica no centro e tem pé com base.
+- Dentro dele, a área de trabalho tem tamanho fixo e é ajustada à tela, como um PC mostrando a imagem dele: matéria-prima e concorrentes à esquerda, seu preço à direita, com o botão de fabricar sempre visível.
+- Na mesa, em pixel art: teclado grande com teclas, mousepad com mouse e fio, gabinete ao lado do monitor, livros e luminária.
+
 # 1.36 · Monitor em pixel art
 
 - O monitor da loja foi redesenhado em pixel art, nas cores do PC do quarto: moldura roxo-escura com cantos em degrau, luz e sombra em blocos, tela azul-marinho com a barrinha no topo e o detalhe laranja, luz verde de ligado e pé com base.
