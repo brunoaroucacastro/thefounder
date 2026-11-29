@@ -3704,3 +3704,22 @@ body.creator-on #tray,body.creator-on #left-rail,body.creator-on #buffs,body.cre
 #board-modal.bk .bpanel.ag.mk2.nwc .mk-score{grid-template-columns:repeat(3,auto)!important;gap:6px!important}
 #board-modal.bk .bpanel.ag.mk2.nwc .mk-score small{font-size:10px!important}
 @media (max-height:760px){#board-modal.nb-board.bk .bpanel.ag.mk2.nwc .pk-paper{padding:9px 6px 5px!important;gap:2px!important}#board-modal.nb-board.bk .bpanel.ag.mk2.nwc .pk-nm{font-size:15px!important}#board-modal.nb-board.bk .bpanel.ag.mk2.nwc .pk-box b{font-size:14px!important}#board-modal.nb-board.bk .bpanel.ag.mk2.nwc .pk-pg{grid-template-columns:repeat(5,5px)!important}#board-modal.nb-board.bk .bpanel.ag.mk2.nwc .pk-pg i{width:5px!important;height:5px!important}}
+
+/* 1.47 · comparador página a página e confirmação antes de fabricar */
+#creator .cp-tab:disabled{opacity:.45;cursor:not-allowed}
+#creator .cp-tab:disabled:hover{transform:none;background:#e2d9c9}
+#creator .cp-back{all:unset;box-sizing:border-box;cursor:pointer;padding:9px 14px;font:600 15px Oswald,'Arial Narrow',sans-serif;letter-spacing:.05em;color:#3d3650;background:#fff;border:2px solid #241d33;box-shadow:0 3px 0 #241d33}
+#creator .cp-back:hover{transform:translateY(-2px)}#creator .cp-back:active{transform:translateY(2px);box-shadow:0 1px 0 #241d33}
+#creator .cp-app{position:relative}
+#creator .cp-modal{position:absolute;inset:0;z-index:30;display:grid;place-items:center;background:#142338a6}
+#creator .cp-dlg{width:520px;background:#f3ecdf;border:3px solid #142338;box-shadow:8px 8px 0 #00000055}
+#creator .cp-dtb{padding:8px 14px;background:linear-gradient(#2a4566,#1f3550);color:#fff;font:600 18px Oswald,'Arial Narrow',sans-serif;letter-spacing:.03em}
+#creator .cp-dbd{padding:16px 18px;display:grid;gap:12px}
+#creator .cp-dq{font:600 24px Oswald,'Arial Narrow',sans-serif!important}
+#creator .cp-sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:8px}
+#creator .cp-sum>div{display:grid;gap:2px;padding:8px 10px;background:#fff;border:2px solid #c9bda8}
+#creator .cp-sum small{font:11px 'Share Tech Mono',Consolas,monospace!important;color:#8a7f70;letter-spacing:.06em}
+#creator .cp-sum b{font:600 20px Oswald,'Arial Narrow',sans-serif!important}#creator .cp-sum b.neg{color:#8a3a00}
+#creator .cp-dn{font-size:13px;font-weight:700;color:#6d6378}
+#creator .cp-dft{display:flex;justify-content:flex-end;gap:10px;padding:0 18px 16px}
+#board-modal[hidden],#board-modal.nb-board.bk[hidden]{display:none!important}

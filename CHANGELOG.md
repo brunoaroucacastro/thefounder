@@ -1,3 +1,10 @@
+# 1.47 · Comparador passo a passo e confirmação antes de fabricar
+
+- Nova ordem das abas: 1. Comprar, 2. Preço, 3. Concorrentes (numa nova campanha: 1. Preço, 2. Concorrentes).
+- O comparador avança página a página pelo botão Próximo no rodapé, com Voltar para revisar; abas ainda não visitadas ficam bloqueadas.
+- Fabricar e lançar só aparece na última aba e abre uma janela "Tem certeza?" com lote, valor do lote, caixa depois, preço e margem, e os botões Revisar e Sim, fabricar.
+- Corrigido: depois de encerrar a campanha a tela ficava toda marrom, porque o quadro da campanha continuava visível por cima do quarto.
+
 # 1.46 · Campanha com o tabuleiro grande, como no modelo antigo
 
 - A campanha usa o mesmo quadro de cortiça desenhado da prancheta, aproximado para a cortiça ocupar quase a tela toda.
