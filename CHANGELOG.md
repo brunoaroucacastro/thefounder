@@ -1,3 +1,20 @@
+# 1.50 · Decisões do playtest
+
+- Primeiro produto jogado com um mentor: dicas curtas no canto (1/6 a 6/6) no lugar das janelas de tutorial; os tutoriais em janela só aparecem a partir do segundo produto.
+- Estágio: o primeiro produto sempre oferece as mesmas peças (quadrado, linha de 3 e dominó), que completam a planta.
+- Os níveis exibidos começam em 1 (o antigo NV 4 é o NV 1); evoluir do NV 1 para o 2 custa R$ 2.500 e ficou bem mais fácil.
+- Caixa inicial de R$ 40.000.
+- A primeira troca de peças e a primeira troca de atributo de cada versão são grátis.
+- Até o primeiro produto, a semana passa direto, sem tela de fim de semana.
+- Preço sugerido calculado pelo que dá mais lucro com aquela pessoa, no lugar de 2,2 vezes o custo (que não vendia).
+- Concorrentes com preços mais baixos e o barato ainda mais barato.
+- Conversão da loja virtual acumulada, sem pular de uma janela para outra.
+- Caixa abaixo de R$ 3.000 libera crédito e o gerente do banco liga oferecendo empréstimo.
+- Fim das vendas: "Evoluir p/ NV x" vai direto para a evolução e "Refazer no mesmo nível" substitui "Redistribuir"; durante as vendas, Evoluir explica que é preciso encerrar.
+- Desistir do produto antes de fabricar, recuperando metade do que já foi gasto nele.
+- Colocar peça por cima: a peça nova substitui as que estavam embaixo (a sombra mostra em laranja tracejado).
+- Testes atualizados para as regras novas (primeira troca grátis e colocar por cima).
+
 # 1.49 · Ajustes do primeiro playtest
 
 - Voltar ao quarto a partir das telas de criação ("‹ quarto") e voltar ao projeto ("↩ continuar o projeto").
