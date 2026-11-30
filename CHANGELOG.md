@@ -1,3 +1,12 @@
+# 1.51 · Estágio no escritório
+
+- Todo jogo novo começa com um estágio obrigatório na Atlas Material de Escritório: um escritório tradicional em pixel art (persiana, relógio, quadro de avisos, arquivo, bebedouro e carpete) com o chefe, Otávio, ao lado.
+- O chefe manda e você faz exatamente o que ele pede: só o elemento indicado (com contorno laranja e seta) responde; clicar em outra coisa faz ele chamar sua atenção.
+- Você desenvolve uma caneta em 8 etapas obrigatórias: circular a ideia no caderno, conhecer a cliente Júlia, montar a planta 2x2 com duas peças (inclusive girar), escolher o lote, ver os concorrentes, definir o preço e confirmar, fazer a campanha com o influenciador e acompanhar as vendas.
+- As vendas da caneta são roteirizadas: sempre sai a primeira venda ("Pingou!") e as 300 canetas são vendidas.
+- No fim, o chefe te libera para abrir a sua empresa e o jogo segue no quarto.
+- Saíram o mentor e as peças fixas da 1.50, substituídos pelo estágio.
+
 # 1.50 · Decisões do playtest
 
 - Primeiro produto jogado com um mentor: dicas curtas no canto (1/6 a 6/6) no lugar das janelas de tutorial; os tutoriais em janela só aparecem a partir do segundo produto.

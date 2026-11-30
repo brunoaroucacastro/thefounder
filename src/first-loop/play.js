@@ -1750,7 +1750,7 @@ node.innerHTML='<div class="dice-popup '+kind+'">'+button('×','diceClose','aria
   try{dispatch({type:'upgradeOpen'});if(k==='redoGo')dispatch({type:'upgradeMode',mode:'redistribute'});dispatch({type:'upgradeStart'});}catch(err){notify(err.message||String(err));}},true);
  function crAbandonAsk(){const back=Math.round((g.projectCost||0)*.5/10)*10;document.getElementById('ab-pop')?.remove();const d=document.createElement('div');d.id='ab-pop';d.innerHTML='<div class="ab-dlg"><b>Desistir deste produto?</b><span>Você volta para a escolha de produto e recupera '+money(back)+' (metade do que já gastou nele).</span><div><button type="button" data-ab="no">Continuar o produto</button><button type="button" data-ab="yes" class="go">Desistir</button></div></div>';d.onclick=ev=>{const t=ev.target.closest('[data-ab]');if(!t)return;d.remove();if(t.dataset.ab==='yes'){crAway=false;try{dispatch({type:'abandon'});}catch(err){notify(err.message||String(err));}}};document.body.appendChild(d);}
  // mentor: o primeiro produto é jogado com dicas curtas, sem janelas de tutorial
- function coachMsg(){if(!g?.prog||(g.history||[]).length)return '';const ph=g.phase,bm=$('board-modal');if(bm&&!bm.hidden)return '5/6 · Escolha um post-it e clique no tabuleiro. Clique numa casa para saber o que ela é.';
+ function coachMsg(){return ''; /* 1.51: o estágio substitui o mentor */const ph=g.phase,bm=$('board-modal');if(bm&&!bm.hidden)return '5/6 · Escolha um post-it e clique no tabuleiro. Clique numa casa para saber o que ela é.';
   if(ph==='catalog')return '1/6 · Escolha o que criar: clique num produto do caderno.';
   if(ph==='customer')return '2/6 · Leia os perfis e clique em CRIAR PARA quem mais combina com o produto.';
   if(ph==='design'){if(crNamePop)return '3/6 · Dê um nome ao seu produto.';const n=(g.designPieces||[]).length,free=C.G.U.gridScore(g.level,g.designPieces||[]).free;if(crSel!=null)return '3/6 · Agora clique na planta azul para encaixar a peça.';if(!n)return '3/6 · Clique numa peça embaixo da planta.';if(free)return '3/6 · Continue encaixando. Planta cheia dá bônus.';return '3/6 · Planta cheia! Clique em ✓ Terminar produto.';}
@@ -1764,6 +1764,117 @@ node.innerHTML='<div class="dice-popup '+kind+'">'+button('×','diceClose','aria
  // ligação do gerente quando o caixa aperta
  var bankCallWeek=-1;function bankCall(){if(!g?.prog||!g.prog.ach?.credit||(g.cash||0)>=3000||$('bank-call')||document.getElementById('tut-pop'))return;const w=g.weekly?.reports?.length||0;if(w===bankCallWeek)return;bankCallWeek=w;const d=document.createElement('div');d.id='bank-call';d.innerHTML='<span class="bc-ring">📞</span><div><b>Gerente do Banco do Bairro</b><span>Vi que o caixa está apertado. Quer conversar sobre um empréstimo?</span></div><button type="button" data-bk="yes">Atender</button><button type="button" data-bk="no">Agora não</button>';d.onclick=ev=>{const t=ev.target.closest('[data-bk]');if(!t)return;d.remove();if(t.dataset.bk==='yes'){try{$('ledger')?.click();setTimeout(()=>{try{dispatch({type:'bankOpen'});}catch(e){}},250);}catch(e){}}};document.body.appendChild(d);try{Sfx.play('place');}catch(_){}}
  setInterval(()=>{try{coachPaint();weekSkip();bankCall();}catch(e){}},300);
+ /* ===== 1.51 · estágio: o primeiro produto é uma caneta, no escritório, com o chefe mandando ===== */
+ const ES_PX=(rows,pal,cls)=>{let o='';rows.forEach((r,y)=>{let x=0;while(x<r.length){const c=r[x];if(c==='.'||!pal[c]){x++;continue;}let w=1;while(r[x+w]===c)w++;o+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="1" fill="'+pal[c]+'"/>';x+=w;}});return '<svg class="'+cls+'" viewBox="0 0 '+rows[0].length+' '+rows.length+'" shape-rendering="crispEdges" aria-hidden="true">'+o+'</svg>';};
+ // chefe: terno azul, gravata vermelha, óculos e bigode, apontando
+ const ES_BOSS=ES_PX([
+ '............gggggggg..........',
+ '..........gggggggggggg........',
+ '.........gggggggggggggg.......',
+ '.........gssssssssssssg.......',
+ '.........ssssssssssssss.......',
+ '........sskkkkksskkkkkss......',
+ '........sskwwwkkkkwwwkss......',
+ '........sskkkkksskkkkkss......',
+ '........ssssssssssssssss......',
+ '.........sssssshhsssssss......',
+ '.........ssmmmmmmmmmmsss......',
+ '.........ssssmmmmmmssss.......',
+ '..........ssssssssssss........',
+ '............ssssssss..........',
+ '.........nnnnwwwwwwnnnn.......',
+ '.......nnnnnnwwrrwwnnnnnn.....',
+ '......nnnnnnnnwrrwnnnnnnnnssss',
+ '.....nnnnnnnnnwrrwnnnnnnnnnnss',
+ '.....nnnnnnnnnwrrwnnnnnnnnnn..',
+ '.....nnnnnnnnnnrrnnnnnnnnnn...',
+ '.....nnnnnnnnnnrrnnnnnnnnn....',
+ '.....nnnnnnnnnnrrnnnnnnnnn....',
+ '.....nnnnnnnnnnnnnnnnnnnnn....',
+ '.....nnnnnnnnnnnnnnnnnnnnn....',
+ '.....ssnnnnnnnnnnnnnnnnnnn....',
+ '.....ssnnnnnnnnnnnnnnnnnnn....',
+ '.......nnnnnnnnnnnnnnnnnn.....',
+ '.......ccccccccccccccccccc....',
+ '.......ccccccccc.ccccccccc....',
+ '.......ccccccccc.ccccccccc....',
+ '.......ccccccccc.ccccccccc....',
+ '.......ccccccccc.ccccccccc....',
+ '.......ccccccccc.ccccccccc....',
+ '.......ccccccccc.ccccccccc....',
+ '......bbbbbbbbbb.bbbbbbbbbb...',
+ '......bbbbbbbbbb.bbbbbbbbbb...'],{g:'#9a9aa2',s:'#e8b894',h:'#d39a72',k:'#241d33',w:'#ffffff',m:'#6b6b72',n:'#2d3a5c',r:'#c8323a',c:'#3b3f4a',b:'#15171d'},'es-boss');
+ // escritório tradicional: parede, persiana, quadro de avisos, arquivo, relógio, bebedouro, carpete
+ const ES_OFFICE='<svg class="es-scene" viewBox="0 0 160 90" preserveAspectRatio="xMidYMid slice" shape-rendering="crispEdges" aria-hidden="true">'+
+  '<rect width="160" height="90" fill="#dcd6c6"/><rect y="0" width="160" height="3" fill="#c9c2b0"/><rect y="56" width="160" height="2" fill="#8a6a4a"/><rect y="58" width="160" height="32" fill="#5f6b68"/>'+Array.from({length:16},(_,i)=>'<rect x="'+(i*10)+'" y="58" width="1" height="32" fill="#56615e"/>').join('')+
+  '<rect x="6" y="10" width="34" height="30" fill="#8a8f99"/><rect x="8" y="12" width="30" height="26" fill="#a9c7d9"/>'+Array.from({length:9},(_,i)=>'<rect x="8" y="'+(12+i*3)+'" width="30" height="2" fill="#ece7da"/>').join('')+'<rect x="22" y="12" width="1" height="26" fill="#8a8f99"/>'+
+  '<rect x="48" y="9" width="10" height="10" fill="#f6f2e6"/><rect x="48" y="9" width="10" height="1" fill="#3b3f4a"/><rect x="48" y="18" width="10" height="1" fill="#3b3f4a"/><rect x="48" y="9" width="1" height="10" fill="#3b3f4a"/><rect x="57" y="9" width="1" height="10" fill="#3b3f4a"/><rect x="52" y="11" width="1" height="4" fill="#241d33"/><rect x="52" y="14" width="3" height="1" fill="#241d33"/>'+
+  '<rect x="66" y="8" width="40" height="24" fill="#8a5a3a"/><rect x="67" y="9" width="38" height="22" fill="#c9965f"/><rect x="70" y="11" width="8" height="8" fill="#fff1b8"/><rect x="80" y="12" width="9" height="7" fill="#ffffff"/><rect x="91" y="11" width="10" height="6" fill="#9cc6e0"/><rect x="72" y="21" width="12" height="7" fill="#ffffff"/><rect x="87" y="20" width="8" height="8" fill="#e98fae"/><rect x="73" y="10" width="2" height="2" fill="#c8323a"/><rect x="84" y="11" width="2" height="2" fill="#2c9a8a"/><rect x="95" y="10" width="2" height="2" fill="#c8323a"/>'+
+  '<rect x="114" y="10" width="14" height="10" fill="#c9a24a"/><rect x="115" y="11" width="12" height="8" fill="#f6f2e6"/><rect x="117" y="13" width="8" height="1" fill="#8a7f70"/><rect x="117" y="15" width="6" height="1" fill="#8a7f70"/>'+
+  '<rect x="134" y="26" width="18" height="32" fill="#9aa0a8"/>'+[0,1,2].map(i=>'<rect x="135" y="'+(27+i*10)+'" width="16" height="9" fill="#b3b9c1"/><rect x="141" y="'+(30+i*10)+'" width="4" height="1" fill="#5b6068"/>').join('')+
+  '<rect x="118" y="38" width="8" height="20" fill="#e6e6ea"/><rect x="118" y="30" width="8" height="9" fill="#8fd4ff"/><rect x="119" y="31" width="6" height="2" fill="#bfe8ff"/>'+
+  '<rect x="0" y="62" width="160" height="28" fill="#00000010"/></svg>';
+ const ES_PEN='<svg viewBox="0 0 120 40" class="es-pensk" aria-hidden="true"><g fill="none" stroke="#5d5e66" stroke-width="2" stroke-linecap="round"><path d="M10 26l70-14 18 2-16 8-72 8z"/><path d="M80 12l2 12"/><path d="M98 14l14 2-14 4"/><path d="M30 20l20-4"/><path d="M20 30l-6 6"/></g></svg>';
+ const ES_PENCIL='<svg viewBox="0 0 120 40" class="es-pensk off" aria-hidden="true"><g fill="none" stroke="#5d5e66" stroke-width="2" stroke-dasharray="14 8"><path d="M10 26l80-12 14 4-14 6-80 8z"/></g><path d="M20 10l40 22-30-22 50 24-40-26 60 24" fill="none" stroke="#c8323a" stroke-width="3"/></svg>';
+ var es=null;
+ function esShould(){return !!g&&(g.cycle||1)===1&&!(g.history||[]).length&&['intro','catalog'].includes(g.phase)&&!/sem-estagio/.test(location.hash)&&!window.__esDone;}
+ function esStart(){es={i:0,placed:[],sel:null,rot:1,q:0,price:2.9,card:null,camp:false,confirm:false,sales:{seen:0,ent:0,buy:0},wrong:0,paused:false};if(!g.paused){try{dispatch({type:'pause'});es.paused=true;}catch(e){}}let o=$('estagio');if(!o){o=document.createElement('section');o.id='estagio';o.setAttribute('role','dialog');o.setAttribute('aria-label','Estágio');document.body.appendChild(o);o.addEventListener('click',esClick);}o.hidden=false;esRender();}
+ function esEnd(){window.__esDone=true;const o=$('estagio');if(o){o.hidden=true;o.innerHTML='';}clearInterval(es?.timer);if(es?.paused&&g.paused){try{dispatch({type:'pause'});}catch(e){}}es=null;render();}
+ // roteiro: cada passo tem a fala do chefe, a tela e o único alvo que aceita clique
+ const ES_STEPS=[
+  {st:'office',say:'Bem-vindo à Atlas Material de Escritório! Eu sou o Otávio, gerente de produto. Hoje você vai criar uma caneta do começo ao fim. Aqui é assim: faça exatamente o que eu mandar.',btn:'Sim, chefe!'},
+  {st:'idea',n:1,say:'Primeiro, a ideia. Neste caderno ficam os projetos da equipe. Circule a caneta. O lápis a gente já riscou.',t:'pen',go:()=>{es.circle=true;es.lock=true;setTimeout(()=>{es.lock=false;esNext();},800);}},
+  {st:'persona',n:2,say:'Agora a pesquisa. Esta é a Júlia, a cliente que a gente quer atender. O que está grifado é o que mais importa para ela.',btn:'Li, chefe'},
+  {st:'persona',n:2,say:'Ela não aceita caneta que falha e quer escrever rápido. Clique em CRIAR PARA JÚLIA.',t:'pick'},
+  {st:'plan',n:3,say:'Esta é a prancheta. A planta da caneta é pequena: 2 por 2. Cada peça melhora um atributo. Clique na peça de DURABILIDADE.',t:'p0',go:()=>{es.sel=0;}},
+  {st:'plan',n:3,say:'Agora clique na casa de cima, à esquerda, da planta azul.',t:'c00',go:()=>{es.placed.push({a:'dur',cells:['0,0','1,0']});es.sel=null;}},
+  {st:'plan',n:3,say:'Boa. A outra peça, de DESEMPENHO, está em pé. Clique em GIRAR para deitar ela.',t:'rot',go:()=>{es.rot=0;}},
+  {st:'plan',n:3,say:'Agora clique na peça de DESEMPENHO.',t:'p1',go:()=>{es.sel=1;}},
+  {st:'plan',n:3,say:'E clique na casa de baixo, à esquerda.',t:'c01',go:()=>{es.placed.push({a:'per',cells:['0,1','1,1']});es.sel=null;}},
+  {st:'plan',n:3,say:'Planta cheia! Veja a ficha: Durabilidade 2 e Desempenho 1, exatamente o que a Júlia pediu. Clique em TERMINAR PRODUTO.',t:'done'},
+  {st:'buy',n:4,say:'Hora de fabricar. Vamos começar pequeno: clique no lote de 300 canetas.',t:'q300',go:()=>{es.q=300;}},
+  {st:'buy',n:4,say:'R$ 1,80 cada, R$ 540 no total. Clique em PRÓXIMO.',t:'next'},
+  {st:'conc',n:5,say:'Estes são os concorrentes. A Risca é barata, mas tem nota ruim. A Pena é ótima, mas cara. Clique em PRÓXIMO.',t:'next'},
+  {st:'price',n:6,say:'Agora o preço. Coloque R$ 5,90: clique no + três vezes.',t:'plus',go:()=>{es.price=Math.round((es.price+1)*100)/100;return es.price>=5.9;}},
+  {st:'price',n:6,say:'Veja a margem de contribuição: 69%. De cada caneta vendida sobram R$ 4,10. Clique em FABRICAR E LANÇAR.',t:'go',go:()=>{es.confirm=true;}},
+  {st:'price',n:6,say:'Sempre confira antes de gastar. Clique em SIM, FABRICAR.',t:'yes',go:()=>{es.confirm=false;}},
+  {st:'camp',n:7,say:'Agora a campanha. Cada post-it é um canal para falar com a cliente. Escolha o do INFLUENCIADOR.',t:'inf',go:()=>{es.card='inf';}},
+  {st:'camp',n:7,say:'Ele alcança uma área 3 por 3. Clique na casa marcada, ao lado da Júlia.',t:'b11',go:()=>{es.camp=true;es.card=null;}},
+  {st:'camp',n:7,say:'Alcançou a Júlia! Quanto mais gente parecida com ela você alcança, mais vende. Clique em ENCERRAR CAMPANHA.',t:'endc'},
+  {st:'sales',n:8,say:'A loja abriu. Agora é esperar o cliente chegar...',wait:'first'},
+  {st:'sales',n:8,say:'Pingou! A primeira venda. O funil mostra quantos viram a caneta, quantos entraram na página e quantos compraram.',btn:'Entendi'},
+  {st:'sales',n:8,say:'Vamos ver até o fim...',wait:'all'},
+  {st:'sales',n:8,say:'Vendemos as 300! Faturamos R$ 1.770 e sobraram R$ 1.230 de margem. Você tem jeito para isso.',btn:'Obrigado, chefe!'},
+  {st:'office',say:'Seu estágio acabou. Que tal abrir a sua própria empresa? Use tudo o que aprendeu aqui. E lembre: escute o cliente.',btn:'Abrir minha empresa',end:true}];
+ function esNext(){es.i++;es.wrong=0;const s=ES_STEPS[es.i];if(s?.wait)esSales(s.wait);esRender();}
+ function esSales(kind){clearInterval(es.timer);es.timer=setInterval(()=>{const S=es.sales;if(kind==='first'){S.seen+=37;S.ent+=9;if(S.ent>20&&!S.buy){S.buy=1;try{Sfx.play('crit');}catch(e){}clearInterval(es.timer);es.ping=true;setTimeout(()=>{es.ping=false;esNext();},1400);}}else{S.seen+=120;S.ent+=26;S.buy=Math.min(300,S.buy+11);if(S.buy%33===0)try{Sfx.play('coin',{gap:200});}catch(e){}if(S.buy>=300){clearInterval(es.timer);setTimeout(esNext,600);}}esRender();},260);}
+ function esClick(e){if(!es)return;const b=e.target.closest('[data-es]');if(!b){return;}const s=ES_STEPS[es.i];if(es.lock)return;const id=b.dataset.es;
+  if(id==='btn'&&s.btn){if(s.end){esEnd();return;}esNext();return;}
+  if(s.t&&id===s.t){try{Sfx.play('place');}catch(_){}const r=s.go?s.go():undefined;if(s.go&&r===false){esRender();return;}if(!es.lock)esNext();else esRender();return;}
+  es.wrong++;const lines=['Não, não. Faça exatamente o que eu pedi.','Calma! Siga o que eu falei.','Estagiário, presta atenção no que eu mandei.'];es.scold=lines[(es.wrong-1)%3];try{Sfx.play('bad');}catch(_){}esRender();clearTimeout(es.st);es.st=setTimeout(()=>{if(es){es.scold=null;esRender();}},1800);}
+ const T=(id,cur)=>id===cur?' es-t':'';
+ function esPanel(s){const cur=s.t;
+  if(s.st==='office')return '';
+  if(s.st==='idea')return '<div class="es-frame es-book"><div class="es-page"><h3>Projetos da Atlas</h3><button type="button" class="es-slot'+T('pen',cur)+(es.circle?' circ':'')+'" data-es="pen">'+ES_PEN+'<b>Caneta</b><svg class="es-circ" viewBox="0 0 400 200" preserveAspectRatio="none"><path d="M214 16C120 6 26 34 16 98c-8 58 88 94 198 90 112-4 176-44 170-96C378 36 300 8 182 20"/></svg></button></div><div class="es-page"><div class="es-slot off" data-es="pencil">'+ES_PENCIL+'<b>Lápis</b><small>já riscado</small></div></div></div>';
+  if(s.st==='persona')return '<div class="es-frame es-mon"><div class="es-screen"><div class="es-app"><div class="es-tb">◍ nexus · pesquisa</div><div class="es-pcard"><div class="es-phead"><span class="es-av">'+ES_PX(['..kkkkkk..','.kkkkkkkk.','kkssssssk.','ksskssksk.','kssssssss.','.ssshhsss.','..ssrrss..','...ssss...','.pppppppp.','pppppppppp'],{k:'#5a3a22',s:'#f0c8a0',h:'#d9a57a',r:'#c8323a',p:'#6b4fd8'},'es-face')+'</span><span><b>Júlia</b><small>22 anos · estudante</small></span></div><p class="es-q">“Minha caneta sempre falha no meio da prova.”</p><p class="es-c">“<b>Não aceito caneta que falha.</b> Já perdi uma questão por isso.”</p><p class="es-c">“Gosto de <b>escrever rápido</b>, sem borrar.”</p><p class="es-c">“<b>Tanto faz a cor</b>, uso a que tiver.”</p><button type="button" class="es-btn'+T('pick',cur)+'" data-es="pick">CRIAR PARA JÚLIA ›</button></div></div></div></div>';
+  if(s.st==='plan'){const occ={};es.placed.forEach(p=>p.cells.forEach(c=>occ[c]=p.a));const COL={dur:'#3a86c8',per:'#d55e00'},cell=(x,y)=>{const k=x+','+y,id='c'+x+y,o=occ[k];return '<div class="es-cell'+(o?' on':'')+T(id,cur)+'" data-es="'+id+'" style="'+(o?'background:'+COL[o]:'')+'">'+(o?(o==='dur'?'⛨':'⚡'):'')+'</div>';};
+   const piece=(i,a,nm,v,vert)=>{const used=es.placed.some(p=>p.a===a);return '<button type="button" class="es-piece'+(es.sel===i?' sel':'')+(used?' used':'')+T('p'+i,cur)+'" data-es="p'+i+'" style="--ax:'+COL[a]+'"><span class="es-shape'+(vert?' v':'')+'"><i></i><i></i></span><span class="es-ax">'+nm+' <b>+'+v+'</b></span></button>';};
+   const dur=es.placed.some(p=>p.a==='dur')?2:0,per=es.placed.some(p=>p.a==='per')?1:0;
+   return '<div class="es-frame es-cork"><div class="es-plan-l"><div class="es-note">“Não aceito caneta que falha.”<small>Júlia</small></div></div><div class="es-plan-c"><div class="es-grid">'+cell(0,0)+cell(1,0)+cell(0,1)+cell(1,1)+'</div><div class="es-bench">'+piece(0,'dur','Durabilidade',2,false)+piece(1,'per','Desempenho',1,es.rot===1)+'<button type="button" class="es-tool'+T('rot',cur)+'" data-es="rot">↻<small>GIRAR</small></button></div></div><div class="es-plan-r"><div class="es-sheet"><b>Ficha · caneta</b><div><span style="--ax:#3a86c8">Durabilidade</span><b>'+dur+'</b></div><div><span style="--ax:#d55e00">Desempenho</span><b>'+per+'</b></div><div><span style="--ax:#8a8f99">Praticidade</span><b>0</b></div></div><button type="button" class="es-btn green'+T('done',cur)+'" data-es="done">✓ TERMINAR PRODUTO</button></div></div>';}
+  if(['buy','conc','price'].includes(s.st)){const tab=(k,l)=>'<span class="es-tab'+(s.st===k?' on':'')+'">'+l+'</span>';let body='';
+   if(s.st==='buy')body='<div class="es-lots">'+[100,300,1000].map(q=>'<button type="button" class="es-lot'+(es.q===q?' on':'')+T('q'+q,cur)+'" data-es="q'+q+'"><b>'+q+' un.</b><span>R$ 1,80 cada</span><span>'+money(q*1.8)+'</span></button>').join('')+'</div><div class="es-boxes">'+'<i></i>'.repeat(es.q===300?6:1)+'</div>';
+   if(s.st==='conc')body='<div class="es-ctab"><div class="h"><span></span><b>Atlas (você)</b><b>Risca</b><b>Traço Fino</b><b>Pena</b></div><div><span>Preço</span><b>?</b><b class="good">R$ 2,90</b><b>R$ 6,90</b><b>R$ 14,90</b></div><div><span>Nota</span><b>nova</b><b>★★☆☆☆</b><b>★★★★☆</b><b class="good">★★★★★</b></div><div><span>Foco</span><small>durável e rápida</small><small>barata</small><small>macia</small><small>luxo</small></div></div>';
+   if(s.st==='price'){const m=es.price-1.8,pct=Math.round(m/es.price*100);body='<div class="es-price"><div class="es-tag">R$ '+es.price.toFixed(2).replace('.',',')+'</div><div class="es-pm"><button type="button" class="es-pmb" data-es="minus">−</button><button type="button" class="es-pmb'+T('plus',cur)+'" data-es="plus">+</button></div><div class="es-mc"><small>MARGEM DE CONTRIBUIÇÃO</small><b>'+pct+'%</b><span>sobram '+cents(m)+' de cada caneta</span></div></div>'+(es.confirm?'<div class="es-conf"><b>Tem certeza que quer fabricar?</b><span>300 canetas · R$ 540 · preço R$ 5,90 · margem 69%</span><button type="button" class="es-btn'+T('yes',cur)+'" data-es="yes">SIM, FABRICAR ›</button></div>':'');}
+   const foot=s.st==='price'?'<button type="button" class="es-btn'+T('go',cur)+'" data-es="go">FABRICAR E LANÇAR ›</button>':'<button type="button" class="es-btn teal'+T('next',cur)+'" data-es="next">PRÓXIMO ›</button>';
+   return '<div class="es-frame es-mon"><div class="es-screen"><div class="es-app"><div class="es-tb">▦ comparador de produtos</div><div class="es-tabs">'+tab('buy','1. Comprar')+tab('conc','2. Concorrentes')+tab('price','3. Preço')+'</div><div class="es-body">'+body+'</div><div class="es-foot">'+foot+'</div></div></div></div>';}
+  if(s.st==='camp'){const star='2,1',hit=new Set(es.camp?['0,0','1,0','2,0','0,1','1,1','2,1','0,2','1,2','2,2']:[]);let cells='';for(let y=0;y<4;y++)for(let x=0;x<4;x++){const k=x+','+y,id='b'+x+y;cells+='<div class="es-bc'+(k===star?' star':'')+(hit.has(k)?' hit':'')+T(id,cur)+'" data-es="'+id+'">'+(k===star?'★':'')+'</div>';}
+   return '<div class="es-frame es-cork"><div class="es-camp-l"><div class="es-board">'+cells+'</div></div><div class="es-camp-r"><div class="es-note">Alcance a <b>Júlia ★</b><small>'+(es.camp?'alcance 56% · 1 de 1 persona':'alcance 0%')+'</small></div><div class="es-hand">'+(es.camp?'':'<button type="button" class="es-post'+(es.card==='inf'?' on':'')+T('inf',cur)+'" data-es="inf" style="--pn:#ff9ccb"><b>Influenciador</b><small>área 3×3</small></button><button type="button" class="es-post" data-es="fly" style="--pn:#b9f09a"><b>Panfleto</b><small>1 casa</small></button>')+'</div>'+(es.camp?'<button type="button" class="es-btn'+T('endc',cur)+'" data-es="endc">ENCERRAR CAMPANHA ›</button>':'')+'</div></div>';}
+  if(s.st==='sales'){const S=es.sales,conv=S.ent?Math.round(S.buy/S.ent*100):0;return '<div class="es-frame es-mon"><div class="es-screen"><div class="es-app es-shop"><div class="es-tb">$ loja virtual · atlas pro</div><div class="es-url">🔒 loja.atlas.com/<b>atlas-pro</b></div><div class="es-hero">'+ES_PEN+'<div><small>CANETA</small><b>ATLAS PRO</b><span class="es-pr">R$ 5,90</span><span>● '+(300-S.buy)+' em estoque</span></div></div><div class="es-fun"><div><b>'+S.seen+'</b><small>viram</small></div>›<div><b>'+S.ent+'</b><small>entraram</small></div>›<div class="buy"><b>'+S.buy+'</b><small>compraram</small></div><div><b>'+conv+'%</b><small>conversão</small></div></div><div class="es-kpi"><span>FATUROU <b>'+money(S.buy*5.9)+'</b></span><span>MARGEM <b>'+money(S.buy*4.1)+'</b></span></div>'+(es.ping?'<div class="es-ping">💸 Pingou!</div>':'')+'</div></div></div>';}
+  return '';}
+ function esRender(){const o=$('estagio');if(!o||!es)return;const s=ES_STEPS[es.i],say=es.scold||s.say;
+  o.innerHTML=ES_OFFICE+'<header class="es-top"><b>ESTÁGIO · Atlas Material de Escritório</b>'+(s.n?'<span>etapa '+s.n+' de 8</span>':'')+'<span class="es-dots">'+Array.from({length:8},(_,k)=>'<i class="'+(s.n>k?'on':'')+'"></i>').join('')+'</span></header>'+
+   '<div class="es-chief'+(s.st==='office'?' big':'')+'">'+ES_BOSS+'<div class="es-bubble'+(es.scold?' scold':'')+'"><small>OTÁVIO · SEU CHEFE</small><p>'+say+'</p>'+(s.btn&&!es.scold?'<button type="button" class="es-btn" data-es="btn">'+s.btn+'</button>':'')+'</div></div><div class="es-work">'+esPanel(s)+'</div>';}
+ setTimeout(()=>{try{if(esShould())esStart();}catch(e){console.error(e);}},400);
  $('lab-nav')?.addEventListener('click',()=>dispatch({type:'labOpen'}));
  lastEventId=g.lastEvent?.id;resize();render();if(loadError)fail(loadError);requestAnimationFrame(frame);
 })();
