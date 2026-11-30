@@ -1,3 +1,16 @@
+# 1.52 · Estágio com todas as funcionalidades
+
+- O estágio agora tem 10 etapas e passa por tudo o que o jogo usa:
+  - Prancheta 2x2: a segunda peça vem com Versatilidade, você troca o atributo para Desempenho e gira a peça antes de encaixar.
+  - Lote de teste: compra só 50 canetas ("estoque parado é dinheiro parado").
+  - Preço alto: lança a R$ 12,90, sugestão do financeiro.
+  - Campanha 5x5 com ★ (a Júlia), ✶ espalha e ✕ cancelamento; o chefe manda evitar o ✕ e dá bronca se você clicar nele; o influenciador pega a Júlia e o ✶, que viraliza para os vizinhos.
+  - Vendas sem venda: muita gente vê e entra, ninguém compra, e os clientes dizem "Achei caro demais".
+  - Reajuste: você baixa o preço para R$ 6,90 na própria loja e as 50 vendem.
+  - Avaliações reclamam que a caneta vaza na mochila: falta Praticidade.
+  - Evoluir: a planta cresce de 2x2 para 2x3 e você encaixa a peça de Praticidade.
+  - Versão 2: fabrica 300, vendem todas com avaliações boas.
+
 # 1.51 · Estágio no escritório
 
 - Todo jogo novo começa com um estágio obrigatório na Atlas Material de Escritório: um escritório tradicional em pixel art (persiana, relógio, quadro de avisos, arquivo, bebedouro e carpete) com o chefe, Otávio, ao lado.
