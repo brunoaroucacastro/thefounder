@@ -1,3 +1,18 @@
+# 1.49 · Ajustes do primeiro playtest
+
+- Voltar ao quarto a partir das telas de criação ("‹ quarto") e voltar ao projeto ("↩ continuar o projeto").
+- Hover estável na borda dos papéis e botões que sobem.
+- O ? de cada atributo explica o que ele significa.
+- Trocar peças e trocar atributo mostram custo e quantas trocas restam; todo gasto aparece em vermelho embaixo do caixa, com som.
+- Com uma peça escolhida, a planta pisca com "clique na planta para encaixar"; peças que não cabem ficam cinzas.
+- "Terminar produto" no lugar de "Concluir projeto", em destaque.
+- Pausa e velocidade no padrão do The Sims (❚❚, ▶, ▶▶, ▶▶▶).
+- Menos tutoriais automáticos e sem menções aos 4Ps.
+- Comparador: Comprar, Concorrentes e Preço; slider do preço funcionando, nomes dos concorrentes legíveis e só números nos campos.
+- Tabuleiro: clicar numa casa explica o que ela é; a legenda abre na primeira campanha.
+- Loja virtual mostra a fala de quem não comprou; a primeira venda comemora ("Pingou!").
+- Triagem completa do playtest em docs/playtest-2026-11-29.md.
+
 # 1.48 · Moleskine de verdade
 
 - O caderno agora tem páginas retangulares em pé, como um moleskine aberto.
