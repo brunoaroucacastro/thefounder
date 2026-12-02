@@ -1,3 +1,12 @@
+# 1.53 · A cidade nova do fim de semana
+
+- O bairro virou uma cidade de verdade, no mesmo pixel art do quarto: morro com parque e escadas, igreja de frente para a praça, prédio de escritórios, escola com quadra, canal com pontes, avenida, galeria com estacionamento e uma orla com calçadão, coqueiros, quiosques e mar.
+- Você sai de casa (o sobrado azul da rua de baixo, ao lado da Farmácia e da Padaria) e anda pela cidade inteira clicando no chão.
+- O Bar da Praça agora é um prédio de tijolo na praça, com mesinhas na frente e varal de luzinhas. A porta leva para dentro do bar como antes.
+- A quadra de vôlei foi para a areia da praia: as crianças e a Duda jogam lá, e o convite da Duda agora é "vôlei na praia".
+- Lojinhas: Farmácia, Padaria (café com pão de queijo, R$ 8), Sorveteria na beira do canal (R$ 10), Banca na praça, pipoca do Seu Bené ao lado do coreto e a Galeria do Bairro, que continua fechando às 20h.
+- À noite as janelas dos prédios acendem e os postes iluminam as ruas.
+
 # 1.52 · Estágio com todas as funcionalidades
 
 - O estágio agora tem 10 etapas e passa por tudo o que o jogo usa:
