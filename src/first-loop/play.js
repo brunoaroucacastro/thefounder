@@ -1917,7 +1917,7 @@ node.innerHTML='<div class="dice-popup '+kind+'">'+button('×','diceClose','aria
   {st:'sales',n:10,say:'Vendemos as 300, e as avaliações agora são boas! Você usou tudo: trocou atributo, girou, testou com pouco, reajustou o preço e melhorou com o que os clientes disseram.',btn:'Obrigado, chefe!'},
   {st:'office',say:'Seu estágio acabou. Que tal abrir a sua própria empresa? Use tudo o que aprendeu aqui. E lembre: escute o cliente.',btn:'Abrir minha empresa',end:true}];
  /* 1.54 · estágio em cena: você num aquário do escritório, o Otávio em pé ao lado e setas no que ele pede */
- const ES_ST={idea:'caderno',persona:'caderno',plan:'prancheta',buy:'monitor',conc:'monitor',price:'monitor',sales:'monitor',camp:'quadro'};
+ const ES_ST={idea:'caderno',persona:'monitor',plan:'prancheta',buy:'monitor',conc:'monitor',price:'monitor',sales:'monitor',camp:'quadro'};
  const ES_GO={caderno:'Pegue o caderno de projetos aí na sua mesa.',prancheta:'Agora vá até a prancheta, aí do lado.',monitor:'Agora no computador. Clique no monitor.',quadro:'A campanha a gente monta no quadro de cortiça. Clique nele.'};
  const esNeed=()=>{const s=es&&ES2[es.i];return s?ES_ST[s.st]||null:null;};
  function esAsk(){if(document.getElementById('es-ask'))return;const d=document.createElement('div');d.id='es-ask';d.setAttribute('role','dialog');d.setAttribute('aria-label','Tutorial');
@@ -1927,13 +1927,22 @@ node.innerHTML='<div class="dice-popup '+kind+'">'+button('×','diceClose','aria
   $('estagio')?.remove();const o=document.createElement('section');o.id='estagio';o.setAttribute('role','dialog');o.setAttribute('aria-label','Estágio');document.body.appendChild(o);
   o.innerHTML='<header class="es-top"></header><canvas class="es-cv" width="'+PilotWorld.width+'" height="'+PilotWorld.height+'"></canvas><div class="es-bubble"></div><div class="es-work"></div>';
   o.addEventListener('click',esClick);const cv=o.querySelector('.es-cv');cv.addEventListener('click',esScene);cv.addEventListener('pointermove',e=>{cv.style.cursor=esSpot(e)?'pointer':'';});
-  esRender();cancelAnimationFrame(esRaf);esRaf=requestAnimationFrame(esLoop);}
+  for(const [k,v] of Object.entries(esTex()))o.style.setProperty('--tx-'+k,v);esRender();cancelAnimationFrame(esRaf);esRaf=requestAnimationFrame(esLoop);}
+ function esTex(){if(esTex.d)return esTex.d;const hs=(i,j,k)=>{let h=(i*374761393+j*668265263+k*1442695041)|0;h=Math.imul(h^(h>>>13),1274126177);return((h^(h>>>16))>>>0)/4294967296;};
+  const T=(w,h,f)=>{const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');f((a,b,ww,hh,col)=>{x.fillStyle=col;x.fillRect(a,b,ww,hh);});return 'url('+c.toDataURL()+')';};
+  return esTex.d={cork:T(16,16,R=>{R(0,0,16,16,'#c79a73');for(let k=0;k<30;k++)R(Math.floor(hs(k,1,3)*16),Math.floor(hs(k,2,3)*16),1,1,k%3?'#ad977c':'#dbb48b');}),
+   wood:T(16,16,R=>{R(0,0,16,16,'#9a6a45');for(let y=0;y<16;y+=4){R(0,y,16,1,'#b97a55');R(0,y+3,16,1,'#6b4430');R((y*5+3)%16,y,1,3,'#6b4430');}}),
+   paper:T(8,8,R=>{R(0,0,8,8,'#f3ead6');R(3,3,1,1,'#d8cbb0');}),
+   blue:T(8,8,R=>{R(0,0,8,8,'#2c5282');R(0,0,8,1,'#3a6ea8');R(0,0,1,8,'#3a6ea8');}),
+   screen:T(4,4,R=>{R(0,0,4,4,'#173049');R(0,0,4,1,'#1c3a58');}),
+   cover:T(8,8,R=>{R(0,0,8,8,'#3a2f4a');R(2,5,1,1,'#45395a');R(6,1,1,1,'#45395a');}),
+   arrow:T(13,13,R=>{const D='#241d33',C='#e8933a';R(3,0,7,7,D);R(4,1,5,6,C);for(let i=0;i<6;i++)R(i,6+i,13-i*2,1,D);for(let i=0;i<5;i++)R(i+2,6+i,9-i*2,1,C);})};}
  let esRaf=0;
  function esLoop(){if(!es)return;const o=$('estagio');if(!o)return;const cv=o.querySelector('.es-cv'),bub=o.querySelector('.es-bubble'),need=esNeed(),open=!!need&&es.open===need;
   const W=o.clientWidth,H=o.clientHeight,top=44,ch=H-top,cw=ch*PilotWorld.width/PilotWorld.height,head=PilotWorld.estagioHead(),fx=head[0]/PilotWorld.width;
   const left=open?W*.8-fx*cw:(W-cw)/2,bx=left+fx*cw,by=top+head[1]/PilotWorld.height*ch,side=!open,bw=side?Math.max(240,Math.min(420,W-bx-40)):Math.min(W*.36,W-24),bl=side?Math.min(bx+28,W-bw-12):Math.max(W*.6+12,Math.min(W-bw-12,bx-bw/2));bub.classList.toggle('side',side);
   Object.assign(cv.style,{left:left+'px',top:top+'px',width:cw+'px',height:ch+'px'});Object.assign(bub.style,side?{left:bl+'px',width:bw+'px',top:Math.max(top+8,by-18)+'px',bottom:'auto'}:{left:bl+'px',width:bw+'px',top:'auto',bottom:(H-by+12)+'px'});bub.style.setProperty('--tail',Math.max(20,Math.min(bw-20,bx-bl))+'px');
-  const t=performance.now()/1000;PilotWorld.estagio(cv.getContext('2d'),g,t,{target:need&&!open?need:null,open:open?need:null,talk:t-es.talkT<2.2});esRaf=requestAnimationFrame(esLoop);}
+  const t=performance.now()/1000;esRaf=requestAnimationFrame(esLoop);try{const ctx=cv.getContext('2d');if(!ctx||(ctx.isContextLost&&ctx.isContextLost())){const n=cv.cloneNode();n.addEventListener('click',esScene);n.addEventListener('pointermove',e=>{n.style.cursor=esSpot(e)?'pointer':'';});cv.replaceWith(n);return;}PilotWorld.estagio(ctx,g,t,{target:need&&!open?need:null,open:open?need:null,talk:t-es.talkT<2.2});}catch(err){if(!es.drawErr){es.drawErr=1;console.error(err);}}}
  function esSpot(e){if(!es||es.lock)return false;const need=esNeed();if(!need||es.open===need)return false;const cv=e.currentTarget,r=cv.getBoundingClientRect();return PilotWorld.estagioHit((e.clientX-r.left)*cv.width/r.width,(e.clientY-r.top)*cv.height/r.height)===need;}
  function esScene(e){if(!esSpot(e))return;es.open=esNeed();try{Sfx.play('place');}catch(_){}const s=ES2[es.i];if(s.wait)esSales(s.wait);esRender();}
  function esNext(){es.i++;es.wrong=0;const s=ES2[es.i];if(!s)return;if((ES_ST[s.st]||null)!==es.open)es.open=null;if(s.wait&&es.open)esSales(s.wait);esRender();}

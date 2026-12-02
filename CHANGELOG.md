@@ -1,3 +1,10 @@
+# 1.55 · Estágio inteiro na arte do jogo
+
+- Balão do chefe, popup do tutorial, barra do estágio e todas as telas (caderno, pesquisa, prancheta, computador, quadro da campanha e loja) agora usam a mesma arte do jogo: molduras em pixel, a fonte pixelada da barra do jogo nos títulos e botões, e texturas de cortiça, madeira, papel e planta azul desenhadas como a cena.
+- As setas que apontam o que fazer viraram setas em pixel, iguais à que aparece na cena, e ficam um pouco acima do alvo para não tampar o texto.
+- A pesquisa da Júlia agora abre pelo monitor, como a tela mostra (antes o chefe mandava pegar o caderno).
+- O desenho da cena ficou protegido: se um quadro der erro ou o navegador perder o desenho, a cena volta sozinha em vez de sumir.
+
 # 1.54 · Estágio no aquário do escritório
 
 - Ao começar um jogo novo, um popup pergunta se você quer jogar o tutorial ou pular.
