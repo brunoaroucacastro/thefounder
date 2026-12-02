@@ -1874,7 +1874,7 @@ node.innerHTML='<div class="dice-popup '+kind+'">'+button('×','diceClose','aria
  function esRender(){const o=$('estagio');if(!o||!es)return;const s=ES_STEPS[es.i],say=es.scold||s.say;
   o.innerHTML=ES_OFFICE+'<header class="es-top"><b>ESTÁGIO · Atlas Material de Escritório</b>'+(s.n?'<span>etapa '+s.n+' de 8</span>':'')+'<span class="es-dots">'+Array.from({length:8},(_,k)=>'<i class="'+(s.n>k?'on':'')+'"></i>').join('')+'</span></header>'+
    '<div class="es-chief'+(s.st==='office'?' big':'')+'">'+ES_BOSS+'<div class="es-bubble'+(es.scold?' scold':'')+'"><small>OTÁVIO · SEU CHEFE</small><p>'+say+'</p>'+(s.btn&&!es.scold?'<button type="button" class="es-btn" data-es="btn">'+s.btn+'</button>':'')+'</div></div><div class="es-work">'+esPanel(s)+'</div>';}
- setTimeout(()=>{try{if(esShould())esStart();}catch(e){console.error(e);}},400);
+ setTimeout(()=>{try{if(esShould())esAsk();}catch(e){console.error(e);}},400);
  /* ===== 1.52 · estágio completo: trocar atributo, girar, testar com pouco, reajustar preço, feedback e melhorar ===== */
  const ES_AX={dur:['Durabilidade','#3a86c8','⛨'],per:['Desempenho','#d55e00','⚡'],ver:['Versatilidade','#cc79a7','⇄'],pra:['Praticidade','#009e73','◎']};
  const ES2=[
@@ -1916,8 +1916,30 @@ node.innerHTML='<div class="dice-popup '+kind+'">'+button('×','diceClose','aria
   {st:'sales',n:10,say:'Versão 2 na loja. Vamos ver...',wait:'v2'},
   {st:'sales',n:10,say:'Vendemos as 300, e as avaliações agora são boas! Você usou tudo: trocou atributo, girou, testou com pouco, reajustou o preço e melhorou com o que os clientes disseram.',btn:'Obrigado, chefe!'},
   {st:'office',say:'Seu estágio acabou. Que tal abrir a sua própria empresa? Use tudo o que aprendeu aqui. E lembre: escute o cliente.',btn:'Abrir minha empresa',end:true}];
- function esStart(){es={i:0,placed:[],sel:null,rot:1,p1a:'ver',q:0,price:12.9,card:null,hit:false,spread:false,confirm:false,shopPanel:false,v:1,sales:{seen:0,ent:0,buy:0,caro:0},reviews:[],wrong:0,paused:false};if(!g.paused){try{dispatch({type:'pause'});es.paused=true;}catch(e){}}let o=$('estagio');if(!o){o=document.createElement('section');o.id='estagio';o.setAttribute('role','dialog');o.setAttribute('aria-label','Estágio');document.body.appendChild(o);o.addEventListener('click',e=>esClick(e));}o.hidden=false;esRender();}
- function esNext(){es.i++;es.wrong=0;const s=ES2[es.i];if(s?.wait)esSales(s.wait);esRender();}
+ /* 1.54 · estágio em cena: você num aquário do escritório, o Otávio em pé ao lado e setas no que ele pede */
+ const ES_ST={idea:'caderno',persona:'caderno',plan:'prancheta',buy:'monitor',conc:'monitor',price:'monitor',sales:'monitor',camp:'quadro'};
+ const ES_GO={caderno:'Pegue o caderno de projetos aí na sua mesa.',prancheta:'Agora vá até a prancheta, aí do lado.',monitor:'Agora no computador. Clique no monitor.',quadro:'A campanha a gente monta no quadro de cortiça. Clique nele.'};
+ const esNeed=()=>{const s=es&&ES2[es.i];return s?ES_ST[s.st]||null:null;};
+ function esAsk(){if(document.getElementById('es-ask'))return;const d=document.createElement('div');d.id='es-ask';d.setAttribute('role','dialog');d.setAttribute('aria-label','Tutorial');
+  d.innerHTML='<div class="es-ask"><b>Quer jogar o tutorial?</b><p>Um estágio rápido na Atlas: o chefe mostra como criar e vender uma caneta.</p><div><button type="button" data-a="yes">Jogar o tutorial</button><button type="button" class="ghost" data-a="no">Pular</button></div></div>';
+  document.body.appendChild(d);d.addEventListener('click',e=>{const a=e.target.closest('[data-a]')?.dataset.a;if(!a)return;d.remove();if(a==='yes')esStart();else{window.__esDone=true;render();}});}
+ function esStart(){es={i:0,placed:[],sel:null,rot:1,p1a:'ver',q:0,price:12.9,card:null,hit:false,spread:false,confirm:false,shopPanel:false,v:1,sales:{seen:0,ent:0,buy:0,caro:0},reviews:[],wrong:0,paused:false,open:null,talkT:0};if(!g.paused){try{dispatch({type:'pause'});es.paused=true;}catch(e){}}
+  $('estagio')?.remove();const o=document.createElement('section');o.id='estagio';o.setAttribute('role','dialog');o.setAttribute('aria-label','Estágio');document.body.appendChild(o);
+  o.innerHTML='<header class="es-top"></header><canvas class="es-cv" width="'+PilotWorld.width+'" height="'+PilotWorld.height+'"></canvas><div class="es-bubble"></div><div class="es-work"></div>';
+  o.addEventListener('click',esClick);const cv=o.querySelector('.es-cv');cv.addEventListener('click',esScene);cv.addEventListener('pointermove',e=>{cv.style.cursor=esSpot(e)?'pointer':'';});
+  esRender();cancelAnimationFrame(esRaf);esRaf=requestAnimationFrame(esLoop);}
+ let esRaf=0;
+ function esLoop(){if(!es)return;const o=$('estagio');if(!o)return;const cv=o.querySelector('.es-cv'),bub=o.querySelector('.es-bubble'),need=esNeed(),open=!!need&&es.open===need;
+  const W=o.clientWidth,H=o.clientHeight,top=44,ch=H-top,cw=ch*PilotWorld.width/PilotWorld.height,head=PilotWorld.estagioHead(),fx=head[0]/PilotWorld.width;
+  const left=open?W*.8-fx*cw:(W-cw)/2,bx=left+fx*cw,by=top+head[1]/PilotWorld.height*ch,side=!open,bw=side?Math.max(240,Math.min(420,W-bx-40)):Math.min(W*.36,W-24),bl=side?Math.min(bx+28,W-bw-12):Math.max(W*.6+12,Math.min(W-bw-12,bx-bw/2));bub.classList.toggle('side',side);
+  Object.assign(cv.style,{left:left+'px',top:top+'px',width:cw+'px',height:ch+'px'});Object.assign(bub.style,side?{left:bl+'px',width:bw+'px',top:Math.max(top+8,by-18)+'px',bottom:'auto'}:{left:bl+'px',width:bw+'px',top:'auto',bottom:(H-by+12)+'px'});bub.style.setProperty('--tail',Math.max(20,Math.min(bw-20,bx-bl))+'px');
+  const t=performance.now()/1000;PilotWorld.estagio(cv.getContext('2d'),g,t,{target:need&&!open?need:null,open:open?need:null,talk:t-es.talkT<2.2});esRaf=requestAnimationFrame(esLoop);}
+ function esSpot(e){if(!es||es.lock)return false;const need=esNeed();if(!need||es.open===need)return false;const cv=e.currentTarget,r=cv.getBoundingClientRect();return PilotWorld.estagioHit((e.clientX-r.left)*cv.width/r.width,(e.clientY-r.top)*cv.height/r.height)===need;}
+ function esScene(e){if(!esSpot(e))return;es.open=esNeed();try{Sfx.play('place');}catch(_){}const s=ES2[es.i];if(s.wait)esSales(s.wait);esRender();}
+ function esNext(){es.i++;es.wrong=0;const s=ES2[es.i];if(!s)return;if((ES_ST[s.st]||null)!==es.open)es.open=null;if(s.wait&&es.open)esSales(s.wait);esRender();}
+ function esClick(e){if(!es||es.lock)return;const b=e.target.closest('[data-es]');if(!b)return;const s=ES2[es.i],id=b.dataset.es,need=ES_ST[s.st]||null;if(need&&es.open!==need)return;
+  if(id==='btn'&&s.btn){if(s.end){cancelAnimationFrame(esRaf);esEnd();return;}esNext();return;}
+  if(s.t&&id===s.t){try{Sfx.play('place');}catch(_){}const r=s.go?s.go():undefined;if(s.go&&r===false){esRender();return;}if(!es.lock){if(s.st==='buy'&&s.t==='next'&&es.skipConc){es.skipConc=false;es.i++;}esNext();}else esRender();}}
  function esSales(kind){clearInterval(es.timer);const S=es.sales,stock=kind==='v2'?300:50;es.timer=setInterval(()=>{
    if(kind==='nosale'){S.seen+=41;S.ent+=12;S.caro+=12;if(S.ent>=120){clearInterval(es.timer);setTimeout(esNext,500);}}
    else{S.seen+=kind==='v2'?110:38;S.ent+=kind==='v2'?24:9;const add=kind==='v2'?12:3;if(!S.buy){S.buy=1;es.ping=true;try{Sfx.play('crit');}catch(_){}setTimeout(()=>{es.ping=false;},1300);}else S.buy=Math.min(stock,S.buy+add);
@@ -1925,10 +1947,6 @@ node.innerHTML='<div class="dice-popup '+kind+'">'+button('×','diceClose','aria
     if(kind==='v2'&&S.buy>=60&&!es.reviews.length)es.reviews=[[5,'Agora não vaza mais! Perfeita para a prova.'],[5,'Escreve rápido e não falha.']];
     if(S.buy%30===0)try{Sfx.play('coin',{gap:200});}catch(_){}if(S.buy>=stock){clearInterval(es.timer);setTimeout(esNext,700);}}
    esRender();},260);}
- function esClick(e){if(!es)return;const b=e.target.closest('[data-es]');if(!b)return;const s=ES2[es.i];if(es.lock)return;const id=b.dataset.es;
-  if(id==='btn'&&s.btn){if(s.end){esEnd();return;}esNext();return;}
-  if(s.t&&id===s.t){try{Sfx.play('place');}catch(_){}const r=s.go?s.go():undefined;if(s.go&&r===false){esRender();return;}if(!es.lock){if(s.st==='buy'&&s.t==='next'&&es.skipConc){es.skipConc=false;es.i++;}esNext();}else esRender();return;}
-  es.wrong++;const lines=['Não, não. Faça exatamente o que eu pedi.','Calma! Siga o que eu falei.','Estagiário, presta atenção no que eu mandei.'];es.scold=id==='b43'?'Cuidado! Isso é cancelamento. Evite o ✕.':lines[(es.wrong-1)%3];try{Sfx.play('bad');}catch(_){}esRender();clearTimeout(es.st);es.st=setTimeout(()=>{if(es){es.scold=null;esRender();}},1800);}
  function esPanel(s){const cur=s.t;
   if(s.st==='office')return '';
   if(s.st==='idea'||s.st==='persona')return esPanel0(s);
@@ -1954,9 +1972,11 @@ node.innerHTML='<div class="dice-popup '+kind+'">'+button('×','diceClose','aria
    return '<div class="es-frame es-mon"><div class="es-screen"><div class="es-app es-shop"><div class="es-tb">$ loja virtual · '+nm.toLowerCase()+'</div><div class="es-url">🔒 loja.atlas.com/<b>'+nm.toLowerCase().replace(/ /g,'-')+'</b></div><div class="es-hero">'+ES_PEN+'<div><small>CANETA</small><b>'+nm+'</b><span class="es-pr">'+cents(es.price)+'</span><span>● '+(stock-S.buy)+' em estoque</span></div><div class="es-admin"><button type="button" class="es-btn'+T('shopprice',cur)+'" data-es="shopprice">🏷 PREÇO</button><button type="button" class="es-btn teal'+T('evolve',cur)+'" data-es="evolve">⚒ EVOLUIR</button></div></div><div class="es-fun"><div><b>'+S.seen+'</b><small>viram</small></div>›<div><b>'+S.ent+'</b><small>entraram</small></div>›<div class="buy"><b>'+S.buy+'</b><small>compraram</small></div><div><b>'+conv+'%</b><small>conversão</small></div></div>'+
     (S.caro&&!S.buy?'<div class="es-voice">💬 “Achei caro demais.” <b>'+S.caro+' pessoas</b></div>':'')+(es.reviews.length?'<div class="es-revs">'+es.reviews.map(([n,t])=>'<p><span>'+'★'.repeat(n)+'☆'.repeat(5-n)+'</span> “'+t+'”</p>').join('')+'</div>':'')+'<div class="es-kpi"><span>FATUROU <b>'+money(S.buy*es.price)+'</b></span><span>MARGEM <b>'+money(S.buy*(es.price-1.8))+'</b></span></div>'+(es.ping?'<div class="es-ping">💸 Pingou!</div>':'')+panel+'</div></div></div>';}
   return '';}
- function esRender(){const o=$('estagio');if(!o||!es)return;const s=ES2[es.i],say=es.scold||s.say;
-  o.innerHTML=ES_OFFICE+'<header class="es-top"><b>ESTÁGIO · Atlas Material de Escritório</b>'+(s.n?'<span>etapa '+s.n+' de 10</span>':'')+'<span class="es-dots">'+Array.from({length:10},(_,k)=>'<i class="'+(s.n>k?'on':'')+'"></i>').join('')+'</span></header>'+
-   '<div class="es-chief'+(s.st==='office'?' big':'')+'">'+ES_BOSS+'<div class="es-bubble'+(es.scold?' scold':'')+'"><small>OTÁVIO · SEU CHEFE</small><p>'+say+'</p>'+(s.btn&&!es.scold?'<button type="button" class="es-btn" data-es="btn">'+s.btn+'</button>':'')+'</div></div><div class="es-work">'+esPanel(s)+'</div>';}
+ function esRender(){const o=$('estagio');if(!o||!es)return;const s=ES2[es.i],need=ES_ST[s.st]||null,open=!!need&&es.open===need,say=need&&!open?ES_GO[need]:s.say;
+  o.querySelector('.es-top').innerHTML='<b>ESTÁGIO · Atlas Material de Escritório</b>'+(s.n?'<span>etapa '+s.n+' de 10</span>':'')+'<span class="es-dots">'+Array.from({length:10},(_,k)=>'<i class="'+(s.n>k?'on':'')+'"></i>').join('')+'</span>';
+  if(say!==es.lastSay){es.lastSay=say;es.talkT=performance.now()/1000;}
+  o.querySelector('.es-bubble').innerHTML='<small>OTÁVIO · SEU CHEFE</small><p>'+say+'</p>'+(s.btn&&(!need||open)?'<button type="button" class="es-btn es-t" data-es="btn">'+s.btn+'</button>':'');
+  o.querySelector('.es-work').innerHTML=open?esPanel(s):'';o.classList.toggle('open',open);}
  $('lab-nav')?.addEventListener('click',()=>dispatch({type:'labOpen'}));
  lastEventId=g.lastEvent?.id;resize();render();if(loadError)fail(loadError);requestAnimationFrame(frame);
 })();

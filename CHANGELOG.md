@@ -1,3 +1,11 @@
+# 1.54 · Estágio no aquário do escritório
+
+- Ao começar um jogo novo, um popup pergunta se você quer jogar o tutorial ou pular.
+- O estágio agora é uma cena em pixel art, igual ao quarto: você está sentado no seu aquário de vidro, no meio do escritório da Atlas, com os colegas trabalhando do lado de fora.
+- O Otávio é um boneco na mesma arte do jogador, em pé ao lado da sua mesa, e fala por um balão.
+- Cada parte do trabalho fica num objeto da cena: o caderno de projetos e o monitor na mesa, a prancheta de desenho ao lado e o quadro de cortiça no cavalete. O chefe pede, uma seta aponta o objeto e você clica nele para abrir.
+- Dentro de cada tela, a seta e a moldura laranja mostram o que ele quer. Clicar em outra coisa não faz nada, e o chefe não briga mais.
+
 # 1.53 · A cidade nova do fim de semana
 
 - O bairro virou uma cidade de verdade, no mesmo pixel art do quarto: morro com parque e escadas, igreja de frente para a praça, prédio de escritórios, escola com quadra, canal com pontes, avenida, galeria com estacionamento e uma orla com calçadão, coqueiros, quiosques e mar.

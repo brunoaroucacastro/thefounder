@@ -3931,3 +3931,23 @@ body.creator-on #tray,body.creator-on #left-rail,body.creator-on #buffs,body.cre
 #estagio .es-revs{margin:8px 20px 0;display:grid;gap:4px}#estagio .es-revs p{margin:0;padding:6px 10px;background:#faf6ef;border-left:4px solid #e8933a;font-size:14px}#estagio .es-revs span{color:#c96f1f;margin-right:6px}
 #estagio .es-price.mini{width:auto;grid-template-columns:auto auto auto}#estagio .es-price.mini .es-tag{font-size:30px;padding:8px 16px}#estagio .es-price.mini .es-mc b{font-size:32px}#estagio .es-conf .es-mc{color:#241d33}
 @media (max-height:760px){#estagio{--es-cell:64px}#estagio .es-board.b5{grid-template-columns:repeat(5,54px);grid-template-rows:repeat(5,54px)}#estagio .es-hero{padding:8px 16px}#estagio .es-fun{padding:8px}}
+/* 1.54 · estágio em cena: aquário no escritório, chefe em pixel art e setas */
+#estagio{background:#cfd1d4}
+#estagio .es-cv{position:absolute;z-index:0;image-rendering:pixelated}
+#estagio .es-bubble{position:absolute;z-index:4;top:auto;right:auto;max-height:calc(100% - 60px);overflow:auto}
+#estagio .es-bubble::after{left:calc(var(--tail,50%) - 11px)}
+#estagio .es-bubble p{font-size:16px}
+#estagio .es-bubble .es-t::before{top:auto;bottom:-30px;content:'▲'}
+#estagio .es-work{display:none;left:1.5vw;right:39vw;top:58px;bottom:16px;z-index:2}
+#estagio.open .es-work{display:grid}
+#estagio .es-work [data-es]:not(.es-t){pointer-events:none}
+#es-ask{position:fixed;inset:0;z-index:1500;display:grid;place-items:center;background:rgba(20,16,32,.55);font-family:var(--q-font)}
+#es-ask .es-ask{width:min(420px,90vw);display:grid;gap:12px;padding:20px 22px;background:#fffaf2;color:#241d33;border:3px solid #241d33;box-shadow:6px 6px 0 #0005}
+#es-ask b{font:600 24px Oswald,'Arial Narrow',sans-serif}
+#es-ask p{margin:0;font-size:16px;line-height:1.4}
+#es-ask div{display:flex;gap:10px;flex-wrap:wrap}
+#es-ask button{all:unset;box-sizing:border-box;cursor:pointer;padding:9px 18px;background:#e8933a;color:#241d33;font:600 17px Oswald,'Arial Narrow',sans-serif;letter-spacing:.05em;border:2px solid #241d33;box-shadow:0 3px 0 #241d33}
+#es-ask button.ghost{background:#fffaf2}
+#es-ask button:active{transform:translateY(2px);box-shadow:0 1px 0 #241d33}
+#estagio .es-work .es-t,#estagio .es-bubble .es-t{position:relative}
+#estagio .es-bubble.side::after{left:-17px;top:20px;bottom:auto;width:17px;height:20px;clip-path:polygon(100% 0,0 50%,100% 100%);filter:drop-shadow(-3px 0 0 #241d33)}
