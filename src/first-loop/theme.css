@@ -4029,3 +4029,32 @@ body.creator-on #tray,body.creator-on #left-rail,body.creator-on #buffs,body.cre
 #estagio .es-page{gap:40px}#estagio .es-pcard .es-btn{margin-top:22px}#estagio .es-hand{margin-top:26px}#estagio .es-conf .es-price.mini{margin-top:26px}#estagio .es-admin{gap:14px;padding-top:22px}
 #estagio .es-post{font-size:15px}
 #estagio .es-mc span{font:700 13px var(--q-font)}
+/* 1.56 · pausa: a tela escurece e qualquer clique continua o jogo */
+body.pz-on::after{content:'⏸ PAUSADO · clique para continuar';position:fixed;inset:0;z-index:1300;display:grid;place-items:center;background:rgba(29,23,41,.28);color:#fffaf2;font:28px Oficina,var(--q-font);letter-spacing:2px;text-shadow:3px 3px 0 #241d33;pointer-events:none}
+/* 1.56 · Comparador: cada concorrente com a sua cor; no preço só o triângulo da cor */
+#creator .cp-col[style*="--rc"]{box-shadow:inset 0 6px 0 var(--rc)}
+#creator .cp-col[style*="--rc"] .cp-nm{display:inline-flex;align-items:center;gap:6px}
+#creator .cp-col[style*="--rc"] .cp-nm::before{content:'';width:12px;height:12px;flex:none;background:var(--rc);box-shadow:0 0 0 2px #241d33}
+#creator .cr-tick{font-size:22px;text-shadow:-1px -1px 0 #241d33,1px -1px 0 #241d33,-1px 1px 0 #241d33,1px 1px 0 #241d33}
+/* 1.56 · estágio no jogo de verdade: coluna do Otávio à direita, setas e marcações nas peças reais */
+body.ot-on{--ot-w:clamp(260px,21vw,340px)}
+body.ot-on #world,body.ot-on #workshop-nav{margin-right:var(--ot-w)!important}
+body.ot-on #tray{translate:calc(-1 * var(--ot-w)) 0}
+body.ot-on #creator,body.ot-on #board-modal{right:var(--ot-w)!important}
+body.ot-on #cr-back,body.ot-on #cr-quit,body.ot-on #cr-return{display:none!important}
+#otavio{--ink:#241d33;position:fixed;top:48px;right:0;bottom:0;z-index:1350;width:var(--ot-w);display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch;padding:0 14px;background:#2a2733;box-shadow:inset 4px 0 0 var(--ink);font-family:var(--q-font);color:var(--ink)}
+#otavio[hidden]{display:none}
+#otavio .ot-bubble{position:relative;margin-bottom:22px;padding:12px 14px 14px;background:#fffaf2;box-shadow:0 -4px 0 var(--ink),0 4px 0 var(--ink),-4px 0 0 var(--ink),4px 0 0 var(--ink);filter:drop-shadow(4px 4px 0 rgba(0,0,0,.35));display:grid;gap:8px}
+#otavio .ot-bubble::after{content:'';position:absolute;left:46%;bottom:-20px;width:16px;height:16px;background:#fffaf2;clip-path:polygon(0 0,100% 0,100% 25%,75% 25%,75% 50%,50% 50%,50% 75%,25% 75%,25% 100%,0 100%)}
+#otavio .ot-bubble small{font:15px Oficina;letter-spacing:1px;color:#b86a20}
+#otavio .ot-bubble p{margin:0;font:700 16px/1.4 var(--q-font)}
+#otavio .ot-btn{justify-self:start;font:18px Oficina;letter-spacing:1px;padding:10px 16px;border:0;background:#e8933a;color:var(--ink);cursor:pointer;box-shadow:0 -4px 0 var(--ink),0 4px 0 var(--ink),-4px 0 0 var(--ink),4px 0 0 var(--ink),inset 0 -4px 0 #b86a20}
+#otavio .ot-btn:active{transform:translateY(3px)}
+#otavio .ot-boss{width:100%;height:auto;max-height:42vh;object-fit:contain;image-rendering:pixelated;display:block}
+#otavio .ot-floor{display:block;height:44px;margin:0 -14px;background:var(--ot-wood) 0 0/48px 48px;image-rendering:pixelated;box-shadow:inset 0 4px 0 var(--ink)}
+.ot-t{outline:4px dashed #e8933a!important;outline-offset:4px;animation:otPulse .5s steps(1) infinite}
+@keyframes otPulse{50%{outline-color:#fff1b8}}
+#ot-arrow{position:fixed;z-index:1360;width:33px;height:33px;margin-left:-16px;background:var(--ot-arrow) center/33px 33px no-repeat;image-rendering:pixelated;pointer-events:none;animation:otBounce .5s steps(2) infinite alternate}
+#ot-arrow.up{transform:rotate(180deg);animation-name:otBounceUp}
+#ot-arrow[hidden]{display:none}
+@keyframes otBounce{to{translate:0 6px}}@keyframes otBounceUp{to{translate:0 -6px}}

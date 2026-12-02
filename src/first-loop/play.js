@@ -1343,7 +1343,7 @@ node.innerHTML='<div class="dice-popup '+kind+'">'+button('×','diceClose','aria
  function crWarehouse(q){const slots=24,filled=Math.max(1,Math.min(slots,Math.ceil(q/50)));let racks='';for(let r=0;r<3;r++){racks+='<div class="cr-rack">';for(let k=0;k<8;k++){const i=(2-r)*8+k;racks+='<i class="'+(i<filled?'on':'')+'" style="--d:'+(i*.02)+'s"></i>';}racks+='</div>';}return '<div class="cr-wh" id="cr-wh"><div class="cr-roof"><span>GALPÃO</span></div><div class="cr-whbody">'+racks+'</div></div>';}
  function crRivalCards(){if(!g.prog||!C.Prog.RIVALS[g.productId])return '';const K=g.prog.rivals?.k||{};return '<div class="cr-rivals">'+C.Prog.rivalPrices(g).map(x=>{const r=C.Prog.RIVALS[g.productId].find(y=>y.id===x.id);return '<div class="cr-rival" style="--rv:'+r.color+'"><div class="cr-rimg">'+productIcon(g.productId,44)+'</div><div class="cr-rinfo"><b>'+esc(x.name)+'</b>'+crStars(r.rating)+'<small>'+(K[x.id]?.focus?'aposta em '+(C.Prog.AXIS[r.focus]||'').toLowerCase():'foco ainda desconhecido')+'</small></div><div class="cr-rprice">'+cents(x.price)+(x.cut?'<small>↓ em promoção</small>':'')+(x.out?'<small>sem estoque</small>':'')+'</div></div>';}).join('')+'</div>';}
  function crPreco(){const camp=g.phase==='recampaignPlan',forLaunch=camp&&g.campaignDraft?.forLaunch,key=g.id+':'+g.cycle+':'+(g.generation||1)+':'+g.phase;if(psFor!==key){psFor=key;psQ=g.batchSize||300;const c=psCost();psP=g.price>c?Math.round(g.price):Math.round(c*2.2);}
-  const cost=camp&&g.stock?(g.inventoryBook/g.stock):psCost(),name=esc(g.name||'seu produto'),[lo,hi]=crRange(cost),hasR=g.prog&&C.Prog.RIVALS[g.productId],ticks=hasR?C.Prog.rivalPrices(g).filter(x=>x.price>=lo&&x.price<=hi).map(x=>'<span class="cr-tick" style="left:'+((x.price-lo)/(hi-lo)*100).toFixed(1)+'%">▾<small>'+esc(x.name)+'</small></span>').join(''):'';
+  const cost=camp&&g.stock?(g.inventoryBook/g.stock):psCost(),name=esc(g.name||'seu produto'),[lo,hi]=crRange(cost),hasR=g.prog&&C.Prog.RIVALS[g.productId],ticks=hasR?C.Prog.rivalPrices(g).filter(x=>x.price>=lo&&x.price<=hi).map(x=>'<span class="cr-tick" style="left:'+((x.price-lo)/(hi-lo)*100).toFixed(1)+'%;color:'+RV(x.id).color+'" title="'+esc(x.name)+'">▾</span>').join(''):'';
   if(forLaunch)return '<div class="cr-screen"><h2>Nova versão: '+name+'</h2><div class="cr-center"><button type="button" class="cr-btn big" data-cr="relaunch">Montar campanha →</button></div></div>';
   const H=(g.prog?.mat?.candles||[]).slice(-18);
   return '<div class="cr-screen cr-shop"><div class="cr-top"><div>'+crPill(camp?'NOVA CAMPANHA':'PREÇO E ESTOQUE')+'<h2>Quanto vai custar o '+name+'?</h2></div></div><div class="cr-pricebox'+(camp?' camp':'')+'">'+
@@ -1677,14 +1677,13 @@ node.innerHTML='<div class="dice-popup '+kind+'">'+button('×','diceClose','aria
   const tabs=CP_TABS.filter(t=>!(camp&&t[0]==='buy'));if(!tabs.some(t=>t[0]===cpTab))cpTab=tabs[0][0];cpSeen.add(cpTab);
   // aba 1 · concorrentes
   const cheap=R[0],best=R.slice().sort((a,b)=>RV(b.id).rating-RV(a.id).rating)[0];
-  const col=(x,i)=>{const r=RV(x.id);return '<div class="cp-col'+(x.id===cheap?.id?' cheap':'')+'">'+cpIcon(r.color)+'<b class="cp-nm">'+esc(x.name)+'</b></div>';};
+  const col=(x,i)=>{const r=RV(x.id);return '<div class="cp-col'+(x.id===cheap?.id?' cheap':'')+'" style="--rc:'+r.color+'">'+cpIcon(r.color)+'<b class="cp-nm">'+esc(x.name)+'</b></div>';};
   const cell=(you,f)=>'<div class="cp-cell you">'+you+'</div>'+R.map(f).join('');
   const conc='<section class="cp-panel'+(cpTab==='conc'?' on':'')+'" data-p="conc"><div class="cp-table" style="--n:'+(R.length+1)+'">'+
    '<div class="cp-lbl head"></div><div class="cp-col you">'+cpIcon('#7b5cd6')+'<b class="cp-nm">'+name+'</b><small class="cp-tag">VOCÊ</small></div>'+R.map(col).join('')+
-   '<div class="cp-lbl"><i>$</i>Preço</div>'+cell('<b id="cp-you">'+cents(psP)+'</b>',x=>'<div class="cp-cell'+(x.id===cheap?.id?' good':'')+'"><b>'+cents(x.price)+'</b>'+(x.cut?'<small>em promoção</small>':'')+'</div>')+
+   '<div class="cp-lbl"><i>$</i>Preço</div>'+cell('<small>a definir</small>',x=>'<div class="cp-cell'+(x.id===cheap?.id?' good':'')+'"><b>'+cents(x.price)+'</b>'+(x.cut?'<small>em promoção</small>':'')+'</div>')+
    '<div class="cp-lbl"><i>★</i>Avaliação</div>'+cell('<small>sem avaliações</small>',x=>'<div class="cp-cell'+(x.id===best?.id?' good':'')+'">'+crStars(RV(x.id).rating)+'<small>'+String(RV(x.id).rating).replace('.',',')+'</small></div>')+
    '<div class="cp-lbl"><i>▮</i>Vendas/semana</div>'+cell('<small>ainda não vende</small>',x=>'<div class="cp-cell"><b>~'+RV(x.id).pace+'</b>'+(x.out?'<small>sem estoque</small>':'')+'</div>')+
-   '<div class="cp-lbl"><i>◎</i>Foco</div>'+cell('<small>seu produto</small>',x=>{const r=RV(x.id);return '<div class="cp-cell"><small>'+(r.low?'barato, mas mal avaliado':K[x.id]?.focus?'aposta em '+(C.Prog.AXIS[r.focus]||'').toLowerCase():'ainda desconhecido')+'</small></div>';})+
    '</div></section>';
   // aba 2 · comprar
   const tiers=[100,300,1000,3000,10000],base=C.batchUnitCost({...g,batchSize:100},100),H=(g.prog?.mat?.candles||[]).slice(-18);
@@ -1701,7 +1700,7 @@ node.innerHTML='<div class="dice-popup '+kind+'">'+button('×','diceClose','aria
   const i=tabs.findIndex(t=>t[0]===cpTab),next=tabs[i+1];
   const side='<aside class="cp-side"><small class="cp-h">SEU PRODUTO</small><div class="cp-me">'+cpIcon('#7b5cd6')+'<b>'+name+'</b><small>NV '+nv(g.level||4)+'</small></div><div class="cp-kv"><small>Custo/un.</small><b id="cp-s-cost">'+cents(cost)+'</b></div>'+(camp?'':'<div class="cp-kv"><small>Lote</small><b id="cp-s-q">'+psQ.toLocaleString('pt-BR')+' un.</b></div>')+'<div class="cp-kv"><small>Preço</small><b id="cp-s-p">'+cents(psP)+'</b></div><div class="cp-kv"><small>Caixa</small><b>'+money(g.cash)+'</b></div></aside>';
   const foot='<div class="cp-foot"><span class="cp-tip">'+tip+'</span><span class="cr-warn" id="cr-warn"></span>'+(i>0?'<button type="button" class="cp-back" data-cr="cptab" data-id="'+tabs[i-1][0]+'">‹ VOLTAR</button>':'')+(next?'<button type="button" class="cp-next" data-cr="cptab" data-id="'+next[0]+'">PRÓXIMO: '+next[2].toUpperCase()+' ›</button>':'<button type="button" class="cp-go" data-cr="cpconfirm">'+(camp?'LANÇAR CAMPANHA ›':'FABRICAR E LANÇAR ›')+'</button>')+'</div>';
-  return '<div class="cp-app cr-shop'+(camp?' camp':'')+'"><div class="cp-tb"><span class="cp-logo"><i></i><i></i><i></i><i></i></span><b>Comparador de produtos</b><span class="cp-ctl"><i>_</i><i>□</i><i>✕</i></span></div><div class="cp-main">'+side+'<div class="cp-work"><nav class="cp-tabs">'+tabs.map((t,k)=>'<button type="button" class="cp-tab'+(t[0]===cpTab?' on':'')+'" data-cr="cptab" data-id="'+t[0]+'"'+(cpSeen.has(t[0])?'':' disabled')+'><i>'+t[1]+'</i>'+(k+1)+'. '+t[2]+'</button>').join('')+'</nav>'+conc+buy+price+'</div></div>'+foot+(cpConfirm?cpConfirmHtml(camp,cost):'')+'</div>';}
+  return '<div class="cp-app cr-shop'+(camp?' camp':'')+'"><div class="cp-tb"><span class="cp-logo"><i></i><i></i><i></i><i></i></span><b>Comparador de produtos</b><span class="cp-ctl"><i>_</i><i>□</i><i>✕</i></span></div><div class="cp-main">'+side+'<div class="cp-work"><nav class="cp-tabs">'+tabs.map((t,k)=>'<button type="button" class="cp-tab'+(t[0]===cpTab?' on':'')+'" data-cr="cptab" data-id="'+t[0]+'"'+''+'><i>'+t[1]+'</i>'+(k+1)+'. '+t[2]+'</button>').join('')+'</nav>'+conc+buy+price+'</div></div>'+foot+(cpConfirm?cpConfirmHtml(camp,cost):'')+'</div>';}
  function cpConfirmHtml(camp,cost){const fee=psFee(psP),m=psP-fee-cost,pct=Math.round(m/Math.max(psP,.01)*100),total=Math.round(psQ*cost),after=g.cash-total;
   return '<div class="cp-modal"><div class="cp-dlg"><div class="cp-dtb">⚠ Confirmar'+'</div><div class="cp-dbd"><b class="cp-dq">'+(camp?'Lançar a nova campanha?':'Tem certeza que quer fabricar?')+'</b><div class="cp-sum">'+(camp?'':'<div><small>Lote</small><b>'+psQ.toLocaleString('pt-BR')+' un.</b></div><div><small>Valor do lote</small><b>'+money(total)+'</b></div><div><small>Caixa depois</small><b class="'+(after<0?'neg':'')+'">'+money(after)+'</b></div>')+'<div><small>Preço</small><b>'+cents(psP)+'</b></div><div><small>Margem</small><b>'+pct+'%</b></div></div><small class="cp-dn">'+(camp?'A campanha começa em seguida.':after<0?'Falta caixa: volte e diminua o lote.':'O valor do lote sai do caixa agora.')+'</small></div><div class="cp-dft"><button type="button" class="cp-back" data-cr="cpcancel">‹ REVISAR</button><button type="button" class="cp-go" data-ps="'+(camp?'camp':'go')+'" id="ps-go" '+(!camp&&after<0?'disabled':'')+'>'+(camp?'SIM, LANÇAR ›':'SIM, FABRICAR ›')+'</button></div></div></div>';}
  function cpSide(){const q=$('cp-s-q');if(q)q.textContent=psQ.toLocaleString('pt-BR')+' un.';const p=$('cp-s-p');if(p)p.textContent=cents(psP);const y=$('cp-you');if(y)y.textContent=cents(psP);const c=$('cp-s-cost');if(c&&g.phase==='batchPlanning')c.textContent=cents(psCost());document.querySelectorAll('#creator .cp-tr[data-qset]').forEach(r=>r.classList.toggle('on',+r.dataset.qset===psQ));}
@@ -1709,7 +1708,7 @@ node.innerHTML='<div class="dice-popup '+kind+'">'+button('×','diceClose','aria
  document.addEventListener('click',e=>{const t=e.target.closest?.('#creator [data-cr="cptab"],#creator [data-qset]');if(!t)return;e.stopPropagation();if(t.dataset.qset){psQ=+t.dataset.qset;crPriceRefresh();return;}if(t.disabled)return;cpTab=t.dataset.id;cpConfirm=false;crKey='';creatorPaint();},true);
  document.addEventListener('click',e=>{const t=e.target.closest?.('#creator [data-cr="cpconfirm"],#creator [data-cr="cpcancel"]');if(!t)return;e.stopPropagation();cpConfirm=t.dataset.cr==='cpconfirm';crKey='';creatorPaint();},true);
  /* ===== 1.46 · campanha no quadro de cortiça desenhado ===== */
- function nbBoardChrome(){const m=$('board-modal');if(!m||m.hidden||!g.prog)return;m.classList.add('nb-board','bk');const bp=m.querySelector(':scope > .bpanel');if(!bp)return;const W=innerWidth,H=innerHeight,k=W+'x'+H;if(m.dataset.bk===k&&m.querySelector(':scope > .bk-scene'))return;m.dataset.bk=k;
+ function nbBoardChrome(){const m=$('board-modal');if(!m||m.hidden||!g.prog)return;m.classList.add('nb-board','bk');const bp=m.querySelector(':scope > .bpanel');if(!bp)return;const W=m.clientWidth||innerWidth,H=m.clientHeight||innerHeight,k=W+'x'+H;if(m.dataset.bk===k&&m.querySelector(':scope > .bk-scene'))return;m.dataset.bk=k;
   const s=H/372,oy=(-24*s).toFixed(1),Rr=Math.round(W-44*s);let t='<i style="left:0;width:'+(500*s+1).toFixed(1)+'px;background-position:0 '+oy+'px"></i>';
   for(let x=500*s;x<Rr;x+=330*s)t+='<i style="left:'+x.toFixed(1)+'px;width:'+Math.min(330*s,Rr-x+1).toFixed(1)+'px;background-position:'+(-500*s).toFixed(1)+'px '+oy+'px"></i>';
   for(let x=Rr+22*s;x<W+20*s;x+=18*s)t+='<i style="left:'+x.toFixed(1)+'px;width:'+(18*s+1).toFixed(1)+'px;background-position:'+(-99*s).toFixed(1)+'px '+oy+'px"></i>';
@@ -1986,6 +1985,78 @@ node.innerHTML='<div class="dice-popup '+kind+'">'+button('×','diceClose','aria
   if(say!==es.lastSay){es.lastSay=say;es.talkT=performance.now()/1000;}
   o.querySelector('.es-bubble').innerHTML='<small>OTÁVIO · SEU CHEFE</small><p>'+say+'</p>'+(s.btn&&(!need||open)?'<button type="button" class="es-btn es-t" data-es="btn">'+s.btn+'</button>':'');
   o.querySelector('.es-work').innerHTML=open?esPanel(s):'';o.classList.toggle('open',open);}
+ try{Object.defineProperty(window,'__g',{get:()=>g,configurable:true});}catch(_){}
+ /* ===== 1.56 · estágio dentro do jogo de verdade: mesmas telas, mesmo dinheiro, mesmas fases; o Otávio fica ao lado guiando ===== */
+ var ot=null;
+ function esAsk(){if(document.getElementById('es-ask'))return;const d=document.createElement('div');d.id='es-ask';d.setAttribute('role','dialog');d.setAttribute('aria-label','Tutorial');
+  d.innerHTML='<div class="es-ask"><b>Quer jogar o tutorial?</b><p>Um estágio na Atlas: o chefe acompanha você no seu primeiro produto, do começo às vendas.</p><div><button type="button" data-a="yes">Jogar o tutorial</button><button type="button" class="ghost" data-a="no">Pular</button></div></div>';
+  document.body.appendChild(d);d.addEventListener('click',e=>{const a=e.target.closest('[data-a]')?.dataset.a;if(!a)return;d.remove();window.__esDone=true;if(a==='yes')otStart();else render();});}
+ const otVis=sel=>[...document.querySelectorAll(sel)].find(e=>e.getClientRects().length&&getComputedStyle(e).visibility!=='hidden');
+ const OT_TIME=['#pause','#speed','#speed-one','#speed-two','#speed-three','#sound'];
+ function otStep(){const P=g.phase,open=id=>{const e=$(id);return !!e&&!e.hidden&&e.getClientRects().length>0;};
+  if(ot.i===0)return {say:'Bem-vindo à Atlas! Eu sou o Otávio, gerente de produto. Hoje você cria um produto do começo ao fim. Aqui é tudo de verdade: o dinheiro, as telas e as vendas.',btn:'Sim, chefe!',go:()=>{ot.i=1;}};
+  if(document.getElementById('tut-pop'))return {say:'Uma novidade. Leia e feche quando terminar.',t:'#tut-pop button:last-of-type',allow:['#tut-pop']};
+  if(open('weekly-modal'))return {say:'Fim de semana: aqui está o resumo. Leia e siga.',allow:['#weekly-modal']};
+  if(open('dice-modal'))return {say:'Hora do teste. Role o dado.',allow:['#dice-modal']};
+  if(P==='intro')return {say:'Comece pelo caderno de projetos, aí na sua mesa. Clique nele.',scene:'caderno'};
+  if(P==='catalog')return {say:'Aqui ficam os projetos que a gente sabe fazer. Os riscados ainda não dá. Escolha um.',t:'#creator .mk-slot:not(.off)',all:true};
+  if(P==='personaResearch')return {say:'A pesquisa está rodando. Já já aparecem as pessoas.'};
+  if(P==='customer'){if(!ot.nx)return {say:'Estas são pessoas da pesquisa. O que está grifado é o que mais importa para cada uma.',btn:'Li, chefe',go:()=>{ot.nx=1;}};
+   return {say:'Escolha para quem vamos criar. Quanto melhor você entender a pessoa, melhor o produto.',t:'#creator .nx-go',all:true};}
+  if(P==='design'||P==='upgradeAttributes'){
+   if(otVis('#creator [data-cr=nameok]'))return {say:'Dê um nome ao produto e clique em CONCLUIR.',t:'#creator [data-cr=nameok]',allow:['#creator [data-cr=namecancel]','#creator input']};
+   if(!ot.pl)return {say:'Esta é a prancheta. Na planta azul você encaixa peças, e cada peça melhora um atributo do produto.',btn:'Entendi',go:()=>{ot.pl=1;}};
+   const A=['#creator .ck-piece','#creator .cr-cell','#creator [data-cr=rot]','#creator [data-cr=swap]','#creator [data-cr=attrpick]','#creator [data-cr=attrset]','#creator .ck-done'];
+   const on=document.querySelectorAll('#creator .ck-plan .cr-cell.on').length,all=document.querySelectorAll('#creator .ck-plan .cr-cell:not(.dead)').length,fits=document.querySelectorAll('#creator .ck-piece:not([disabled])').length;
+   if(otVis('#creator .ck-piece.sel'))return {say:'Agora clique na planta para encaixar. Se não couber, clique em GIRAR.',t:'#creator .ck-planwrap',allow:A};
+   if(on&&(on>=all*.6||!fits))return {say:'Quanto mais cheia a planta, melhor o produto vende. Quando quiser, clique em TERMINAR PRODUTO.',t:'#creator .ck-done',allow:A};
+   return {say:on?'Boa. Escolha a próxima peça.':'Escolha uma peça. Prefira as que melhoram o que a pessoa pediu.',t:'#creator .ck-piece:not([disabled])',all:true,allow:A};}
+  if(P==='building'||P==='blueprint')return {say:'O produto foi para o desenvolvimento. Se quiser, acelere o tempo ali em cima.',t:'#speed-two'};
+  if(P==='batchPlanning'){const tab=document.querySelector('#creator .cp-tab.on')?.dataset.id,A=['#creator .cp-app'];
+   if(otVis('#ps-go'))return {say:'Sempre confira antes de gastar. Clique em SIM, FABRICAR.',t:'#ps-go',allow:A};
+   if(tab==='buy'&&!ot.q)return {say:'Quanto fabricar? Comece com pouco: estoque parado é dinheiro parado. Escolha 100 unidades.',t:'#creator .cp-tr[data-qset="100"]',allow:A};
+   if(tab==='buy')return {say:'Boa. Clique em PRÓXIMO.',t:'#creator .cp-next',allow:A};
+   if(tab==='conc')return {say:'Estes são os concorrentes. Compare o preço e a avaliação de cada um. Depois clique em PRÓXIMO.',t:'#creator .cp-next',allow:A};
+   return {say:'Agora o preço. A margem é o que sobra de cada venda para pagar o resto. Ajuste e clique em FABRICAR E LANÇAR.',t:'#creator [data-cr=cpconfirm]',allow:A};}
+  if(open('board-modal')){const A=['#board-modal'];
+   if(otVis('#bgo'))return {say:'Campanha feita. Clique em ABRIR AS VENDAS.',t:'#bgo',allow:A};
+   if(otVis('#blegend.on'))return {say:'Esta é a campanha. Cada casa é uma pessoa. Leia o que é cada uma e clique em FECHAR.',t:'#blegend-x',allow:A};
+   if(otVis('#bhand .pk-card.on'))return {say:'Agora clique no tabuleiro. Tente alcançar o ★: é a pessoa que você quer.',t:'#bboard',allow:A};
+   return {say:'Escolha um post-it. Cada um alcança um formato diferente e gasta energia.',t:'#bhand .pk-card:not([disabled])',all:true,allow:A};}
+  if(P==='launching')return {say:'O lote está sendo fabricado. Logo a loja abre.'};
+  if(P==='selling'&&!(g.sold>0))return {say:'A loja abriu! Acompanhe ali: quem viu, quem entrou e quem comprou.'};
+  if(P==='selling'||P==='recap')return {say:'Pingou! Primeira venda. É assim: escutar o cliente, montar bem, testar com pouco e ajustar o preço. Seu estágio acabou. Que tal abrir a sua própria empresa?',btn:'Abrir minha empresa',go:otEnd};
+  return {say:'Siga em frente, estou de olho.'};}
+ function otStart(){ot={i:0,base:JSON.stringify(g),last:'',talkT:0};try{g={...g,company:'Atlas'};}catch(_){}
+  let o=$('otavio');if(!o){o=document.createElement('aside');o.id='otavio';o.setAttribute('aria-label','Otávio, seu chefe');document.body.appendChild(o);}
+  o.style.top=(($('status-bar')?.getBoundingClientRect().bottom)||48)+'px';o.innerHTML='<div class="ot-bubble" aria-live="polite"></div><canvas class="ot-boss" width="160" height="240"></canvas><i class="ot-floor"></i>';o.hidden=false;
+  let a=$('ot-arrow');if(!a){a=document.createElement('i');a.id='ot-arrow';document.body.appendChild(a);}
+  const tx=esTex();document.body.style.setProperty('--ot-arrow',tx.arrow);document.body.style.setProperty('--ot-wood',tx.wood);
+  document.body.classList.add('ot-on');PilotWorld.setEstagio({target:null});o.addEventListener('click',e=>{const b=e.target.closest('[data-ot]');if(!b||!ot)return;const s=otStep();if(s.go){try{Sfx.play('place');}catch(_){}s.go();otTick();}});
+  setTimeout(()=>{resize();dispatchEvent(new Event('resize'));},30);clearInterval(otStart.t);otStart.t=setInterval(otTick,120);otTick();}
+ function otEnd(){clearInterval(otStart.t);document.querySelectorAll('.ot-t').forEach(e=>e.classList.remove('ot-t'));$('otavio')?.remove();$('ot-arrow')?.remove();document.body.classList.remove('ot-on');PilotWorld.setEstagio(null);
+  try{const n=JSON.parse(ot.base);n.rng=(Date.now()>>>0)||7;g=n;}catch(e){console.error(e);}ot=null;crKey='';signature='';try{$('creator').hidden=true;}catch(_){}
+  setTimeout(()=>{resize();dispatchEvent(new Event('resize'));render();},30);}
+ function otTick(){if(!ot)return;let s;try{s=otStep();}catch(e){console.error(e);return;}ot.cur=s;const o=$('otavio');if(!o)return;
+  if(s.say!==ot.last){ot.last=s.say;ot.talkT=performance.now()/1000;o.querySelector('.ot-bubble').innerHTML='<small>OTÁVIO · SEU CHEFE</small><p>'+s.say+'</p>'+(s.btn?'<button type="button" class="ot-btn" data-ot="1">'+s.btn+'</button>':'');}
+  PilotWorld.setEstagio({target:s.scene||null});
+  const cv=o.querySelector('.ot-boss'),t=performance.now()/1000;try{PilotWorld.boss(cv.getContext('2d'),t,t-ot.talkT<2.4);}catch(_){}
+  document.querySelectorAll('.ot-t').forEach(e=>{if(!s.t||!e.matches(s.t))e.classList.remove('ot-t');});
+  const arrow=$('ot-arrow');let tg=null;if(s.t){const L=[...document.querySelectorAll(s.t)].filter(e=>e.getClientRects().length);(s.all?L:L.slice(0,1)).forEach(e=>e.classList.add('ot-t'));tg=L[0];}
+  if(s.btn)tg=o.querySelector('.ot-btn');
+  if(tg&&arrow){const r=tg.getBoundingClientRect(),up=r.top<90;arrow.hidden=false;arrow.classList.toggle('up',up);arrow.style.left=(r.left+r.width/2)+'px';arrow.style.top=(up?r.bottom+10:r.top-44)+'px';}else if(arrow)arrow.hidden=true;}
+ function otAllowed(t){if(!ot||!ot.cur)return true;if(t.closest('#otavio,#es-ask'))return true;const s=ot.cur,L=[...OT_TIME,...(s.allow||[]),...(s.t?[s.t]:[])];return L.some(sel=>t.closest(sel));}
+ ['pointerdown','mousedown','click','dblclick'].forEach(k=>document.addEventListener(k,e=>{if(!ot)return;const t=e.target;
+  if(t.id==='stage'&&ot.cur?.scene){if(k!=='click')return;const box=t.getBoundingClientRect(),x=(e.clientX-box.left)/box.width*PilotWorld.width,y=(e.clientY-box.top)/box.height*PilotWorld.height;if(PilotWorld.hit(g,x,y)==='bench')return;e.preventDefault();e.stopImmediatePropagation();return;}
+  if(otAllowed(t))return;e.preventDefault();e.stopImmediatePropagation();},true));
+ document.addEventListener('click',e=>{if(ot&&e.target.closest?.('#creator .cp-tr[data-qset="100"]'))ot.q=1;},true);
+ /* 1.56 · pausado ninguém mexe: qualquer clique só tira da pausa */
+ var pzEat=0,pzMan=false;const pzSkip=t=>t.closest?.('#pause,#estagio,#es-ask'),pzOn=()=>!!(g?.paused&&pzMan);
+ document.addEventListener('click',e=>{if(e.target.closest?.('#pause'))setTimeout(()=>{pzMan=!!g?.paused;},0);},true);
+ document.addEventListener('pointerdown',e=>{if(!pzOn()||pzSkip(e.target))return;pzMan=false;e.preventDefault();e.stopPropagation();pzEat=performance.now();dispatch({type:'pause'});},true);
+ ['mousedown','click','dblclick','input','change','wheel'].forEach(k=>document.addEventListener(k,e=>{if(pzSkip(e.target))return;if(pzOn()||performance.now()-pzEat<600){if(k!=='wheel'||pzOn()){e.preventDefault();e.stopPropagation();}}},{capture:true,passive:false}));
+ document.addEventListener('keydown',e=>{if(!pzOn()||pzSkip(e.target))return;e.preventDefault();e.stopPropagation();pzMan=false;dispatch({type:'pause'});},true);
+ setInterval(()=>{if(!g?.paused)pzMan=false;document.body.classList.toggle('pz-on',pzOn());},200);
  $('lab-nav')?.addEventListener('click',()=>dispatch({type:'labOpen'}));
  lastEventId=g.lastEvent?.id;resize();render();if(loadError)fail(loadError);requestAnimationFrame(frame);
 })();

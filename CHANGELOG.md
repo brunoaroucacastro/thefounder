@@ -1,3 +1,12 @@
+# 1.56 · Estágio dentro do jogo de verdade
+
+- O tutorial deixou de ser um jogo à parte: agora é o próprio jogo, com as mesmas telas (caderno de projetos, Nexus, prancheta na cortiça, Comparador, tabuleiro da campanha e loja), o mesmo dinheiro e as mesmas fases. A sala vira o aquário do escritório da Atlas durante o estágio.
+- O Otávio fica numa coluna à direita, na mesma arte do jogo, falando o que fazer. Setas e marcações apontam as peças reais da tela, e cliques fora do que ele pediu não fazem nada.
+- No fim do estágio, "Abrir minha empresa" começa a sua empresa do zero, no quarto.
+- Desenvolvimento do produto e das novas versões leva metade do tempo.
+- Pausa de verdade: com o jogo pausado nada muda, a tela escurece e qualquer clique só tira da pausa. As pausas automáticas do jogo (resumo da semana, digitar um nome, novidades) continuam funcionando normalmente.
+- Comparador: na aba Concorrentes o seu preço aparece como "a definir", a linha Foco saiu (a avaliação já diz isso) e cada concorrente tem a sua cor. Na aba Preço a régua mostra só os triângulos coloridos, sem nomes. As abas ficam livres para ir e voltar.
+
 # 1.55 · Estágio inteiro na arte do jogo
 
 - Balão do chefe, popup do tutorial, barra do estágio e todas as telas (caderno, pesquisa, prancheta, computador, quadro da campanha e loja) agora usam a mesma arte do jogo: molduras em pixel, a fonte pixelada da barra do jogo nos títulos e botões, e texturas de cortiça, madeira, papel e planta azul desenhadas como a cena.

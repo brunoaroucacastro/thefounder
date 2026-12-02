@@ -190,6 +190,7 @@ const PilotWorld=(()=>{
  const DOOR={x:.35,y:6.4},BEDSIDE={x:3.5,y:5.7};
  function render(c,s,t,v={}){
   if(typeof document==='undefined'||!document.createElement){markers(c,s,t,v);bubbles(c,s,t,v);return;}
+  if(EST){estagio(c,s,t,{target:EST.target||null,open:EST.open||null,noBoss:true});return;}
   const isOffice=!!s.office;if(!LOWW)LOWW=mk(AW,AH);const g=LOWW[1];g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.globalCompositeOperation='source-over';g.clearRect(0,0,AW,AH);
   g.drawImage(staticLayer(isOffice),0,0);{const h=hourOf(s);if(isOffice)windowSky(g,.35,2.35,'#4b5263',h);else windowSky(g,.7,2.6,'#efe1c6',h);}
   screenPx(g,s,t,v);shelfPx(g,s);if(!isOffice)garlandPx(g,t,true);
@@ -282,7 +283,7 @@ const PilotWorld=(()=>{
  }
 
  /* ---------- clique ---------- */
- function hit(s,x,y){let best=null,score=1e9;for(const [key,sp] of Object.entries(spotsFor(s))){if(key==='bench'&&s.phase==='intro'&&false)continue;const p=P(...sp.at),dx=Math.abs(x-p[0])/(sp.w/2),dy=Math.abs(y-p[1])/(sp.h/2);if(dx<=1&&dy<=1&&dx+dy<score){best=key;score=dx+dy;}}return best;}
+ function hit(s,x,y){if(EST){const k=estagioHit(x,y);return k==='caderno'?'bench':null;}let best=null,score=1e9;for(const [key,sp] of Object.entries(spotsFor(s))){if(key==='bench'&&s.phase==='intro'&&false)continue;const p=P(...sp.at),dx=Math.abs(x-p[0])/(sp.w/2),dy=Math.abs(y-p[1])/(sp.h/2);if(dx<=1&&dy<=1&&dx+dy<score){best=key;score=dx+dy;}}return best;}
  /* ---------- estágio: você num aquário de vidro dentro do escritório da Atlas ---------- */
  const ES_SEAT={x:4.1,y:2.45},ES_BOSS={x:6.0,y:2.85};
  const ES_SPOTS={caderno:{at:[3.05,1.5,.85],w:60,h:42},monitor:{at:[4.1,.95,1.45],w:72,h:60},prancheta:{at:[1.4,4.1,1.05],w:108,h:90},quadro:{at:[7.0,.7,1.5],w:90,h:96}};
@@ -346,13 +347,17 @@ const PilotWorld=(()=>{
   const items=[];
   ES_DESKS.forEach((d,i)=>items.push({y:d.y,d:()=>{person(g,ES_K.cols[d.k],d.x,d.y,'up',Math.floor(t*(6+i)+i*3)%2?1:2,false,3);chairBack(g,d.x,d.y,'#4a4766');}}));
   items.push({y:ES_SEAT.y,d:()=>{person(g,colors(s),ES_SEAT.x,ES_SEAT.y,'up',v.open?(Math.floor(t*9)%2?1:2):0,false,3);chairBack(g,ES_SEAT.x,ES_SEAT.y,'#4a4766');}});
-  items.push({y:ES_BOSS.y,d:()=>{const lift=v.talk&&Math.floor(t*5)%2?1:0;person(g,ES_K.boss,ES_BOSS.x,ES_BOSS.y,'left',0,false,lift);const [sx,sy]=A(ES_BOSS.x,ES_BOSS.y);
+  if(!v.noBoss)items.push({y:ES_BOSS.y,d:()=>{const lift=v.talk&&Math.floor(t*5)%2?1:0;person(g,ES_K.boss,ES_BOSS.x,ES_BOSS.y,'left',0,false,lift);const [sx,sy]=A(ES_BOSS.x,ES_BOSS.y);
    const x0=Math.round(sx)-9+1,y0=Math.round(sy)-25-lift+1;F(g,x0+6,y0+11,1,5,'#a33a3a');F(g,x0+6,y0+11,2,1,'#a33a3a');F(g,x0+4,y0+5,3,1,'#4a4555');F(g,x0+4,y0+6,1,1,'#4a4555');}});
   items.sort((p,q)=>p.y-q.y).forEach(i=>i.d());
   if(v.target&&!v.open)esMark(g,t,v.target);
   c.save();c.imageSmoothingEnabled=false;c.clearRect(0,0,width,height);c.drawImage(ESW[0],0,0,AW*K,AH*K);c.restore();}
  function estagioHit(x,y){for(const [key,sp] of Object.entries(ES_SPOTS)){const p=P(...sp.at);if(Math.abs(x-p[0])<=sp.w/2&&Math.abs(y-p[1])<=sp.h/2)return key;}return null;}
  const estagioHead=()=>P(ES_BOSS.x,ES_BOSS.y,2.3);
- return {width,height,render,actors,headphones:gadget,project:P,hit,spots:SPOTS,estagio,estagioHit,estagioHead};
+ /* 1.56 · o estágio roda no jogo de verdade: a sala vira o aquário e o Otávio fica ao lado, na mesma arte */
+ let EST=null;
+ function setEstagio(o){EST=o||null;}
+ function boss(c,t,talk){const [k,g]=mk(20,30);g.imageSmoothingEnabled=false;const lift=talk&&Math.floor(t*5)%2?1:0;O(g,10,28,7,2,'rgba(32,22,44,.3)');g.drawImage(charSprite(ES_K.boss,'left',0,false),1,3-lift);F(g,8,15-lift,1,5,'#a33a3a');F(g,8,15-lift,2,1,'#a33a3a');F(g,6,9-lift,3,1,'#4a4555');F(g,6,10-lift,1,1,'#4a4555');const W=c.canvas.width,H=c.canvas.height;c.imageSmoothingEnabled=false;c.clearRect(0,0,W,H);const sc=Math.floor(Math.min(W/20,H/30));c.drawImage(k,Math.round((W-20*sc)/2),H-30*sc,20*sc,30*sc);}
+ return {width,height,render,actors,headphones:gadget,project:P,hit,spots:SPOTS,estagio,estagioHit,estagioHead,setEstagio,boss};
 })();
 if(typeof module!=='undefined')module.exports=PilotWorld;
