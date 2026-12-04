@@ -1,3 +1,7 @@
+# 1.65 · Banco volta a abrir
+
+- Corrigido: depois de o boneco andar até a porta, o banco às vezes não abria. Isso acontecia quando o painel do caixa se atualizava durante a caminhada. Agora o banco abre sempre ao fim da ida.
+
 # 1.64 · Prancheta do banco com o pedido de crédito e gerente na mesa
 
 - A prancheta do banco voltou a ter os textos do pedido antigo: "Simulação do pedido" (você recebe, parcela mensal, total a pagar), "Seu pedido de crédito" com impacto na exigência, a régua de quadradinhos com − e + em cada linha e o botão Apresentar pedido.

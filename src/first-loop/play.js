@@ -2249,7 +2249,7 @@ node.innerHTML='<div class="dice-popup '+kind+'">'+button('×','diceClose','aria
  document.addEventListener('click',e=>{const t=e.target.closest?.('[data-action="bankOpen"]');if(!t||t.disabled||t.dataset.go||bkGoing||creditLocked()||!PilotWorld.room||g.office)return;e.stopPropagation();e.preventDefault();bkGoing=true;
   const wi=$('workshop-info');if(wi)wi.hidden=true;PilotWorld.room.walkReq=1;FX.play('steps');
   setTimeout(()=>{FX.play('door');const f=document.createElement('div');f.id='bk-fade';document.body.appendChild(f);},1250);
-  setTimeout(()=>{t.dataset.go='1';t.click();delete t.dataset.go;bkGoing=false;const f=$('bk-fade');if(f){f.classList.add('out');setTimeout(()=>f.remove(),500);}},1750);},true);
+  setTimeout(()=>{bkGoing=false;try{dispatch({type:'bankOpen'});}catch(err){notify(err.message||'O banco não abriu.');}const w2=$('workshop-info');if(w2)w2.hidden=false;const f=$('bk-fade');if(f){f.classList.add('out');setTimeout(()=>f.remove(),500);}},1750);},true);
  setInterval(()=>{const R=PilotWorld.room;if(R&&R.walkT!=null&&!bkGoing&&!document.querySelector('#workshop-info:not([hidden]) .bk'))R.walkT=null;},300);
  /* 1.56 · pausado ninguém mexe: qualquer clique só tira da pausa */
  var pzEat=0,pzMan=false;const pzSkip=t=>t.closest?.('#pause,#estagio,#es-ask'),pzOn=()=>!!(g?.paused&&pzMan);
