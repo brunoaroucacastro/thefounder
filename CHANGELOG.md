@@ -1,3 +1,11 @@
+# 1.69 · Equipe vira quadro de gestão, Notas e Zap
+
+- Equipe virou um app de gestão no estilo de quadros de tarefas: grupos coloridos (Time, Escritório, Contratação), uma linha por pessoa com área, status colorido pela motivação (verde, azul, laranja, vermelho) e nível com barra de EXP.
+- Tocando numa pessoa abre o item dela: status, motivação, nível, salário, EXP e as ações (curso, curso em grupo, integração, integração em grupo, mentoria e demitir). A ficha completa e a contratação ainda abrem a tela antiga.
+- P&D e Aprendizados viraram um app só: Notas, o bloco amarelo pautado do iPhone antigo. Cada parte é uma nota: Pesquisa e desenvolvimento, Livro de aprendizados (com a dedução), Peças, Cartas e Conquistas. Tudo continua clicável.
+- Novo app Zap, de mensagens, com o grupo do Trabalho (a equipe fala como está) e a conversa do Banco quando há empréstimo. Ainda é uma primeira versão.
+- O atalho de Aprendizados no app Clientes agora abre o Notas.
+
 # 1.68 · Apps Nexus e Produtos dentro do celular
 
 - Nexus virou app do celular, com cara de rede social de 2010 (barra azul com o logo "nexus" em itálico). Abas Menções e Perfil, a nota média das avaliações, os posts com foto do produto, curtidas, sentimento, comentários e os botões de responder (Agradecer, Explicar, Brincar) funcionando como antes. Abrir o app marca as menções como vistas.
