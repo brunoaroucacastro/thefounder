@@ -109,6 +109,8 @@ const PilotWorld=(()=>{
   {B(g,0,4.75,0,.16,2.3,1.15,'#8a5d3e');B(g,.16,4.75,0,2.95,2.3,.3,'#9c6a45');B(g,.2,4.82,.3,2.86,2.16,.24,'#f6efe2');B(g,1.12,4.72,.3,2.04,2.36,.32,'#4f8d9d',{top:'#62a6b5'});
    B(g,1.12,4.72,.62,2.04,.25,.02,'#e9e1d2',{edge:false});for(let i=0;i<3;i++)F(g,A(1.5+i*.55,4.9,.64)[0],A(1.5,4.95,.64)[1],3,32,'#58a0b0');
    B(g,.28,5.0,.54,.7,.85,.17,'#fffaf0');B(g,.28,5.95,.54,.7,.85,.17,'#f3dfe6');B(g,2.62,4.76,.62,.4,2.28,.07,'#e7c27a');B(g,2.9,4.75,0,.2,2.3,.55,'#8a5d3e');}
+  // 1.63 · porta do quarto na parede lateral
+  {const [x0,y0]=A(.1,2.25);F(g,x0,y0,10,12,'#5a7a6a');F(g,x0+1,y0+1,8,10,'#6e8c7c');F(g,AX-6,y0-4,6,18,'#8a5d3e');F(g,AX-6,y0-4,6,1,'#b07a46');F(g,AX-5,y0-3,4,16,'#9c6a45');F(g,AX-3,y0+5,2,2,'#e2c26a');}
   // chinelos e livros no chão
   F(g,A(1.55,7.3)[0],A(1.55,7.3)[1],3,5,'#e7c27a');F(g,A(1.82,7.35)[0],A(1.82,7.35)[1],3,5,'#e7c27a');
   B(g,2.3,.35,0,.36,.27,.07,'#6c8fd1');B(g,2.32,.37,.07,.31,.24,.06,'#f2c14e');/* 1.60 · impressora no quarto, num gaveteiro baixo ao lado da mesa */{B(g,2.82,.05,0,.52,.58,.42,'#9c6a45');F(g,A(2.86,.63,.3)[0],A(2.86,.63,.3)[1],6,1,'#e8d3a6');B(g,2.86,.1,.42,.44,.44,.16,'#e8e4dc',{top:'#d4cfc4'});B(g,2.93,.13,.58,.3,.22,.02,'#fffaf0',{edge:false});const [px,py]=A(3.2,.54,.5);F(g,px,py,2,1,'#37b44a');F(g,A(2.9,.54,.47)[0],A(2.9,.54,.47)[1],6,1,'#3b3f4a');}}
@@ -197,7 +199,7 @@ const PilotWorld=(()=>{
   const a=(v.actors&&v.actors[0])||goal(s),sitting=!a.moving&&Math.hypot(a.x-DESK.x,a.y-DESK.y)<.05,typing=!!s.job||DESIGN.includes(s.phase)||RESEARCH.includes(s.phase)||s.phase==='selling',k=colors(s);
   const items=[{y:5.9,d:()=>crates(g,s)}];
   if(!isOffice)items.push({y:5.6,d:()=>{catPx(g,t);catHeart(g,t);}});
-  const cm=s.crew?0:commute(s);if(cm>0){const T=isOffice?DOOR:BEDSIDE,px=DESK.x+(T.x-DESK.x)*cm,py=DESK.y+(T.y-DESK.y)*cm,fr=cm<1?[1,0,2,0][Math.floor(t*8)%4]:0;items.push({y:2.1,d:()=>chairBack(g,DESK.x,DESK.y,'#4a4766')});if(cm<.97)items.push({y:py,d:()=>person(g,k,px,py,Math.abs(T.x-DESK.x)>Math.abs(T.y-DESK.y)?(T.x<DESK.x?'left':'right'):'down',fr,true)});else if(!isOffice)items.push({y:6,d:()=>{const [zx,zy]=A(1.4,5.2,1.2);const zz=Math.floor(t*2)%3;for(let i=0;i<=zz;i++){F(g,zx+i*4,zy-i*4,3,1,'#fffaf0');F(g,zx+i*4+2,zy-i*4+1,1,1,'#fffaf0');F(g,zx+i*4,zy-i*4+2,3,1,'#fffaf0');}}});}
+  const wk=isOffice?-1:bankWalk(t),sw=isOffice||wk>=0?-1:sleepWalk(t),cm=s.crew?0:(wk>=0?wk:sw>=0?sw:commute(s));if(cm>0){const T=wk>=0?BDOOR:isOffice?DOOR:BEDSIDE,px=DESK.x+(T.x-DESK.x)*cm,py=DESK.y+(T.y-DESK.y)*cm,fr=cm<1?[1,0,2,0][Math.floor(t*8)%4]:0;items.push({y:2.1,d:()=>chairBack(g,DESK.x,DESK.y,'#4a4766')});if(cm<.97)items.push({y:py,d:()=>person(g,k,px,py,(sw>=0&&ROOM.sleepBack)?(Math.abs(T.x-DESK.x)>Math.abs(T.y-DESK.y)?(T.x<DESK.x?'right':'left'):'up'):Math.abs(T.x-DESK.x)>Math.abs(T.y-DESK.y)?(T.x<DESK.x?'left':'right'):'down',fr,true)});else if(!isOffice&&wk<0)items.push({y:6,d:()=>{const [zx,zy]=A(1.4,5.2,1.2);const zz=Math.floor(t*2)%3;for(let i=0;i<=zz;i++){F(g,zx+i*4,zy-i*4,3,1,'#fffaf0');F(g,zx+i*4+2,zy-i*4+1,1,1,'#fffaf0');F(g,zx+i*4,zy-i*4+2,3,1,'#fffaf0');}}});}
   else if(sitting)items.push({y:2.1,d:()=>{const fr=typing?(Math.floor(t*10)%2?1:2):0;person(g,k,DESK.x,DESK.y,'up',fr,true,3);chairBack(g,DESK.x,DESK.y,'#4a4766');}});
   else{const dx=a.x-(a._px??a.x),dy=a.y-(a._py??a.y);a._px=a.x;a._py=a.y;if(Math.abs(dx)+Math.abs(dy)>.0005)a._dir=Math.abs(dx)>Math.abs(dy)?(dx>0?'right':'left'):(dy>0?'down':'up');
    const fr=a.moving?[1,0,2,0][Math.floor(t*8)%4]:s.crew?(Math.floor(t*4)%2?1:0):0;items.push({y:a.y,d:()=>{person(g,k,a.x,a.y,a.moving?(a._dir||'down'):(s.crew?'right':'down'),fr,true);}});items.push({y:2.1,d:()=>chairBack(g,DESK.x,DESK.y,'#4a4766')});}
@@ -284,7 +286,11 @@ const PilotWorld=(()=>{
 
  /* ---------- clique ---------- */
  /* 1.61 · objetos do quarto: gato, cortina, relógio e cama */
- const ROOM={curtain:false,cp:0,petT:null,petReq:0,plus:false};
+ const ROOM={curtain:false,cp:0,petT:null,petReq:0,plus:false,walkReq:0,walkT:null,sleepReq:0,sleepT:null,sleepBack:false,sleepRet:'',sleepRT:null};
+ const BDOOR={x:.3,y:2.65};
+ // 1.63 · cama: anda até a cama, dorme e, se o dia virou, a volta é a mesma da manhã (commute); senão volta sozinho
+function sleepWalk(t){if(ROOM.sleepReq){ROOM.sleepT=t;ROOM.sleepReq=0;ROOM.sleepRet='';ROOM.sleepRT=null;ROOM.sleepBack=false;}if(ROOM.sleepT==null)return -1;const e=t-ROOM.sleepT;if(ROOM.sleepRet==='game'){ROOM.sleepT=null;ROOM.sleepRet='';return -1;}if(ROOM.sleepRet==='self'){if(ROOM.sleepRT==null)ROOM.sleepRT=t;const b=(t-ROOM.sleepRT)/1.2;ROOM.sleepBack=true;if(b<1)return Math.max(.001,1-b);ROOM.sleepT=null;ROOM.sleepRet='';ROOM.sleepBack=false;return -1;}return e<1.2?Math.max(.001,e/1.2):1;}
+function bankWalk(t){if(ROOM.walkReq){ROOM.walkT=t;ROOM.walkReq=0;}if(ROOM.walkT==null)return -1;return Math.max(.001,Math.min(1,(t-ROOM.walkT)/1.25));}
  function decorHit(x,y){const X=x/K,Y=y/K;if(Math.hypot(X-(AX+3.05*16),Y-(AY-28))<7)return 'clock';const [cx,cy]=A(2.3,5.55,.66);if(X>cx-12&&X<cx+10&&Y>cy-15&&Y<cy+2)return 'cat';
   if(X>AX+.7*16-9&&X<AX+2.6*16+9&&Y>AY-42&&Y<AY-6)return 'curtain';const b0=A(0,4.75,.6),b1=A(3.1,7.05,0);if(X>b0[0]&&X<b1[0]&&Y>b0[1]-6&&Y<b1[1])return 'bed';return null;}
  function curtainPx(g){const tg=ROOM.curtain?1:0;ROOM.cp+=(tg-ROOM.cp)*.18;if(Math.abs(tg-ROOM.cp)<.01)ROOM.cp=tg;const p=ROOM.cp;if(p<.02)return;const L=AX+.7*16-8,R=AX+2.6*16+8,w=Math.round(((R-L)/2-7)*p);

@@ -1,3 +1,11 @@
+# 1.63 · Banco diegético e cama com caminhada
+
+- Banco: ao pedir empréstimo, o boneco anda até a porta do quarto e a cena corta direto para o Banco do Bairro.
+- À esquerda, uma prancheta com o formulário "Simulação do empréstimo": valor, prazo, juros e carência marcados com + e −, e o resumo (você recebe, parcela, total) embaixo.
+- À direita, o gerente na mesa dele, com a exigência do banco e a chance de aprovar. Ao lado, uma calculadora para brincar.
+- "Levar à mesa do gerente" abre a negociação: os documentos vão sendo colocados como cartas na mesa verde, com a pilha "Demais documentos" ao lado e os botões Pedir documento e Encerrar.
+- Cama: clicar nela faz o boneco andar até a cama e dormir. O dia vira e ele volta para a mesa igual de manhã, sem a tela preta.
+
 # 1.62 · Sair do caderno não mostra mais a tela antiga
 
 - Ao sair do caderno de projetos (ou de outra tela de criação) pelo ↩, a tela antiga "Qual produto você vai desenvolver?" não aparece mais na lateral. O quarto fica livre, com o botão "continuar o projeto".
