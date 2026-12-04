@@ -4404,3 +4404,17 @@ body:has(#workshop-info .bk) #cr-return{display:none!important}
 .bk-dhand{display:flex;flex:1;min-width:0;gap:12px;flex-wrap:nowrap;align-items:center}
 .bk-dhand .cr-slot,.bk-dhand .cr-slot:last-child{flex:none!important;width:auto!important}
 .bk-dhand .cr-card:nth-child(odd){rotate:-2deg}.bk-dhand .cr-card:nth-child(even){rotate:2deg}
+
+/* 1.64 · prancheta com os textos do pedido e gerente sentado na mesa */
+.bk-stage{align-items:stretch!important}
+.bk-paper{gap:0!important;padding:20px 14px 14px!important;align-content:start}
+.bk-paper .cr-receipt{margin-bottom:10px}
+.bk-paper .cr-box{background:transparent!important}
+.bk-paper .cr-row{border-bottom:1px dashed #c9bfa8!important;padding:6px 8px!important}
+.bk-paper .cr-v{font-family:Caveat,'Comic Sans MS',cursive!important;font-size:22px!important;color:#26408a!important}
+.bk-right{grid-template-rows:auto auto!important;align-content:start}
+.bk-mgr{min-height:0!important;aspect-ratio:160/128;background:linear-gradient(#c07a4c 0 73.4%,#a8582a 73.4%)!important;overflow:hidden}
+.bk-scene{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}
+.bk-mgr .bk-say{z-index:2;top:12px;left:12px;max-width:52%}
+.bk-mgr.big{aspect-ratio:auto;height:260px;border-bottom:3px solid #241d33!important}
+.bk-mgr.big .bk-say{left:auto;right:14px;max-width:34%}

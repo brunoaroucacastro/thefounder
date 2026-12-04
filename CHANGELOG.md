@@ -1,3 +1,9 @@
+# 1.64 · Prancheta do banco com o pedido de crédito e gerente na mesa
+
+- A prancheta do banco voltou a ter os textos do pedido antigo: "Simulação do pedido" (você recebe, parcela mensal, total a pagar), "Seu pedido de crédito" com impacto na exigência, a régua de quadradinhos com − e + em cada linha e o botão Apresentar pedido.
+- Ao lado da prancheta, o gerente aparece sentado na mesa dele, com a persiana, a planta e o armário atrás. A fala dele fica no balão em cima.
+- Exigência, chance de aprovar e a calculadora continuam embaixo do gerente.
+
 # 1.63 · Banco diegético e cama com caminhada
 
 - Banco: ao pedir empréstimo, o boneco anda até a porta do quarto e a cena corta direto para o Banco do Bairro.
