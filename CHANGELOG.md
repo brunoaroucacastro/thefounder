@@ -1,3 +1,9 @@
+# 1.68 · Apps Nexus e Produtos dentro do celular
+
+- Nexus virou app do celular, com cara de rede social de 2010 (barra azul com o logo "nexus" em itálico). Abas Menções e Perfil, a nota média das avaliações, os posts com foto do produto, curtidas, sentimento, comentários e os botões de responder (Agradecer, Explicar, Brincar) funcionando como antes. Abrir o app marca as menções como vistas.
+- Produtos virou app de catálogo: cada produto com ícone, nível, estrelas, preço, se está à venda, atributos, vendidos, faturado, lucro, investido, ROI, estoque e as versões. No fim, "Desenvolver novo produto".
+- A estante de troféus do quarto agora abre o app Produtos no celular.
+
 # 1.67 · Apps Finanças e Clientes dentro do celular
 
 - Finanças virou app de verdade, no estilo das tabelas do iOS antigo (barra azul com botão "Início", fundo listrado, grupos brancos). Mostra o dinheiro no cofre, o resultado, a escolha entre 30 dias e ano todo, o extrato (faturamento, cada gasto com a % e o resultado), o gráfico de entradas e saídas por semana e o Banco do Bairro (empréstimo ativo ou o atalho para ir ao banco).
