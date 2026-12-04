@@ -1,3 +1,12 @@
+# 1.58 · Telas mais diegéticas: caderno, monitor e quadro de cortiça
+
+- Caderno de projetos: som de papel ao abrir, a frase "o que vamos criar?" saiu e o botão do quarto virou um símbolo de voltar. Lápis, caneta e borracha mexem quando o mouse passa; o lápis rola para o lado com som de lápis. Clicando no lápis ou na caneta dá para rabiscar a página com o mouse, e a borracha apaga.
+- Monitor: ao abrir o Nexus aparece um carregamento rápido da Mercadata, "Buscando personas para o seu produto…", que volta ao refazer a pesquisa. A tela ganhou cara de Windows XP, com barra de tarefas e relógio. Fechar a janela leva para a área de trabalho, com Nexus, Persona Monitor, pastas de documentos e lixeira. O mouse da mesa acompanha o cursor sobre a tela.
+- Escolher a persona imprime a folha numa impressora ao lado da mesa, com som de impressão.
+- Quadro de cortiça: a persona virou uma folha A4 do Nexus presa com um alfinete vermelho. As peças viraram post-its nas cores dos atributos, com a ponta dobrada. Girar virou um compasso, Trocar peças virou um leque de post-its e Trocar atributo virou bandeirinhas coloridas. O radar e os atributos estão num papel milimetrado, e protótipo, casas vazias e custo por unidade numa folha pautada arrancada do caderno.
+- Terminar virou um carimbo APROVAR embaixo. Depois de carimbar, o nome se dá numa rotuladora manual, que imprime a etiqueta.
+- Uma peça não substitui mais outra: só dá para encaixar em casas vazias.
+
 # 1.57 · Caixa inicial de volta a R$ 30 mil
 
 - O jogo começa com R$ 30.000 em caixa (desde a 1.50 eram R$ 40.000).
