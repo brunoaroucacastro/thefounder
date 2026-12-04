@@ -1,3 +1,7 @@
+# 1.57 · Caixa inicial de volta a R$ 30 mil
+
+- O jogo começa com R$ 30.000 em caixa (desde a 1.50 eram R$ 40.000).
+
 # 1.56 · Estágio dentro do jogo de verdade
 
 - O tutorial deixou de ser um jogo à parte: agora é o próprio jogo, com as mesmas telas (caderno de projetos, Nexus, prancheta na cortiça, Comparador, tabuleiro da campanha e loja), o mesmo dinheiro e as mesmas fases. A sala vira o aquário do escritório da Atlas durante o estágio.
