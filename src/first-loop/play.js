@@ -2423,11 +2423,22 @@ node.innerHTML='<div class="dice-popup '+kind+'">'+button('×','diceClose','aria
  function phIcon(a){const b=phBadge(a),p=PH_PX[a.id];return '<button type="button" class="ph-app" data-ph="'+a.id+'"'+(a.bank?' data-action="bankOpen"':'')+'><span class="ph-ic" style="background:'+(p?p.c:'#8b8fa6')+'">'+(p?PH_ICONSVG[a.id]:a.ic)+'</span>'+(b?'<i class="ph-badge">'+esc(b)+'</i>':'')+'<small>'+a.nm+'</small></button>';}
  function phSize(){const w=$('phone');if(!w)return;const st=$('stage')?.getBoundingClientRect(),top=58,bot=10,H0=innerHeight-top-bot;let left=st&&st.width?st.right+28:innerWidth-340,avail=innerWidth-left-24;
   let H=Math.min(H0,820),W=Math.round(Math.min(avail,H*.56));if(W<280){W=Math.min(320,innerWidth-32);H=Math.min(H0,Math.round(W/.56));left=innerWidth-W-16;avail=W;}
-  const x=Math.round(left+(avail-W)/2);w.style.left=x+'px';w.style.top=top+'px';w.style.width=W+'px';w.style.height=H+'px';w.style.setProperty('--phz',((W-44)/256).toFixed(3));}
+  const x=Math.round(left+(avail-W)/2);w.style.left=x+'px';w.style.top=top+'px';w.style.width=W+'px';w.style.height=H+'px';w.style.setProperty('--phz',((W-44)/256).toFixed(3));w.style.setProperty('--phz2',((W-44)/520).toFixed(3));}
  function phEnsure(){let w=$('phone');if(w)return w;w=document.createElement('div');w.id='phone';w.innerHTML='<div class="ph-body"><i class="ph-spk"></i><div class="ph-screen"><div class="ph-status"><span class="ph-sig"><i></i><i></i><i></i><i></i></span><b>AURORA</b><span class="ph-time" id="ph-time"></span><span class="ph-bat"><i></i></span></div><div class="ph-view" id="ph-view"></div></div><button type="button" class="ph-homebtn" data-ph="home" aria-label="Voltar"><i></i></button></div>';document.body.appendChild(w);
   const pk=document.createElement('button');pk.type='button';pk.id='ph-peek';pk.setAttribute('aria-label','Pegar o celular');pk.innerHTML='<i class="ph-spk"></i><i class="ph-dot" hidden></i>';document.body.appendChild(pk);phSize();return w;}
  addEventListener('resize',()=>phSize());
  document.addEventListener('click',e=>{if(e.target.closest?.('#ph-peek,#stage'))setTimeout(phSize,0);},true);
+ /* ===== 1.71 · a Loja do celular é a própria loja virtual do jogo; sem rodapé de apps ===== */
+ function phHome(){return '<div class="ph-home-grid">'+PH_APPS.filter(phOn).map(phIcon).join('')+'</div>';}
+ function phTrayHome(){const t=$('tray'),ph=$('tray-home');if(t&&ph&&$('phone')?.contains(t))ph.parentNode.insertBefore(t,ph);}
+ function phPaint(force){const w=phEnsure(),v=$('ph-view');const t=$('ph-time');if(t)t.textContent=($('day-time')?.textContent||'08:00').trim();
+  const pk=$('ph-peek');if(pk){pk.hidden=document.body.classList.contains('ph-open')||!PilotWorld.room||(typeof Town!=='undefined'&&Town.isOpen());const dot=pk.querySelector('.ph-dot');if(dot)dot.hidden=!PH_APPS.some(a=>phOn(a)&&phBadge(a));}
+  if(!document.body.classList.contains('ph-open')){phTrayHome();return;}
+  const tr=$('tray');
+  if(phApp==='loja'&&tr&&tr.querySelector('.ec')){if(!v.contains(tr)){if(!$('tray-home')){const ph=document.createElement('i');ph.id='tray-home';ph.hidden=true;tr.parentNode.insertBefore(ph,tr);}v.innerHTML='';v.appendChild(tr);v.className='ph-view app-loja tray-in';v.scrollTop=0;phLojaKey='';}return;}
+  phTrayHome();
+  const html=phApp==='loja'?phLoja():phApp==='fin'?phFin():phApp==='cli'?phCli():phApp==='nexus'?phNexus():phApp==='prod'?phProd():phApp==='equipe'?phEquipe():phApp==='notas'?phNotas():phApp==='zap'?phZapApp():phHome();if(!force&&html===phLojaKey)return;phLojaKey=html;const st=v.scrollTop;v.innerHTML=html;v.className='ph-view'+(phApp?' app-'+phApp:' home');try{paintProducts(v);}catch(_){}phNxPaint(v);v.scrollTop=force?0:st;}
+ function phClose(){document.body.classList.remove('ph-open');phApp=null;if(PilotWorld.room)PilotWorld.room.phone=false;FX.play('slide');phPaint();try{signature='';render();}catch(_){}}
  /* 1.56 · pausado ninguém mexe: qualquer clique só tira da pausa */
  var pzEat=0,pzMan=false;const pzSkip=t=>t.closest?.('#pause,#estagio,#es-ask'),pzOn=()=>!!(g?.paused&&pzMan);
  document.addEventListener('click',e=>{if(e.target.closest?.('#pause'))setTimeout(()=>{pzMan=!!g?.paused;},0);},true);
