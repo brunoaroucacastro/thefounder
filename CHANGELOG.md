@@ -1,3 +1,13 @@
+# 1.60 · Quadro e caderno mais parecidos com objetos de verdade
+
+- Quadro de cortiça: o compasso ficou maior. Trocar peças virou um bloquinho de post-its empilhados, e Trocar atributo virou uma cartelinha de marcadores coloridos, sem texto em cima. Os botões com texto (Girar, Trocar peças, Trocar atributo) ficam fora do quadro, logo abaixo dele.
+- Post-its: o nome do atributo aparece inteiro, e os quadradinhos da forma têm a cor do atributo.
+- A folha pautada agora parece escrita à mão, em tópicos.
+- A ficha do produto mostra a categoria (por exemplo, FONE DE OUVIDO) no lugar de "Seu produto".
+- Rotuladora de verdade: corpo de aparelho, visor, teclado com letras e tecla vermelha IMPRIMIR, sem texto escrito nela e sem botão de voltar (clique fora para largar). Ela imprime uma etiqueta preta, que voa e fica colada no papel milimetrado.
+- Escolher a persona abre a janela de impressão no próprio computador, com som de impressora. A impressora saiu das telas e virou um objeto do quarto, num gaveteiro ao lado da mesa.
+- Caderno: lápis e caneta rolam bem menos, para dar para pegar, e não passam mais por cima do caderno. Saíram o elástico e o lembrete "clique na mesa para largar". A última página ganhou um símbolo de voltar, que devolve o objeto para a mesa. A borracha não apaga a caneta.
+
 # 1.59 · Caderno com física
 
 - Lápis, caneta e borracha não têm mais efeito de hover: agora têm física. Esbarrar com o mouse faz o lápis e a caneta rolarem de leve pela mesa toda, girando conforme o ponto onde foram tocados; a borracha só desliza um pouco. Ninguém sai da mesa.
