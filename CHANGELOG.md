@@ -1,3 +1,10 @@
+# 1.71 · loja de verdade no celular
+
+- O app Loja do celular agora mostra a própria loja virtual do jogo (o navegador com a página do produto e o painel do vendedor), em vez de uma cópia redesenhada.
+- Com o celular aberto, a loja de trás some: aparece uma tela só.
+- Tela inicial sem rodapé: todos os apps ficam juntos na grade de cima.
+- O celular guardado do quarto não aparece mais por cima da cidade no fim de semana.
+
 # 1.70 · Celular em pixel art e manual de identidade visual
 
 - Novo `docs/ID-VISUAL.md`: o manual de identidade visual do jogo (pixel, paleta, formas, fonte Oficina, botões, personagens, celular e checklist). Toda criação visual passa por ele daqui pra frente (regra também no AGENTS.md).
@@ -1192,13 +1199,6 @@ Sinuca
 
 - Ícone Oficina: Office Chair de Delapouite, via Game-icons.net (CC BY 3.0), com fundo removido e cor adaptada. https://game-icons.net/1x1/delapouite/office-chair.html · https://creativecommons.org/licenses/by/3.0/
 - Ícone Clientes: personagem blue.svg de GDQuest (CC0). https://github.com/GDQuest/game-sprites
-
-## 1.71 · loja de verdade no celular
-
-- O app Loja do celular agora mostra a própria loja virtual do jogo (o navegador com a página do produto e o painel do vendedor), em vez de uma cópia redesenhada.
-- Com o celular aberto, a loja de trás some: aparece uma tela só.
-- Tela inicial sem rodapé: todos os apps ficam juntos na grade de cima.
-- O celular guardado do quarto não aparece mais por cima da cidade no fim de semana.
 
 ## 0.47 — Audiência e saturação de gadgets
 
