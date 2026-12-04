@@ -192,11 +192,11 @@ const PilotWorld=(()=>{
   if(typeof document==='undefined'||!document.createElement){markers(c,s,t,v);bubbles(c,s,t,v);return;}
   if(EST){estagio(c,s,t,{target:EST.target||null,open:EST.open||null,noBoss:true});return;}
   const isOffice=!!s.office;if(!LOWW)LOWW=mk(AW,AH);const g=LOWW[1];g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.globalCompositeOperation='source-over';g.clearRect(0,0,AW,AH);
-  g.drawImage(staticLayer(isOffice),0,0);{const h=hourOf(s);if(isOffice)windowSky(g,.35,2.35,'#4b5263',h);else windowSky(g,.7,2.6,'#efe1c6',h);}
+  g.drawImage(staticLayer(isOffice),0,0);{const h=hourOf(s);if(isOffice)windowSky(g,.35,2.35,'#4b5263',h);else{windowSky(g,.7,2.6,'#efe1c6',h);curtainPx(g);}}
   screenPx(g,s,t,v);shelfPx(g,s);if(!isOffice)garlandPx(g,t,true);
   const a=(v.actors&&v.actors[0])||goal(s),sitting=!a.moving&&Math.hypot(a.x-DESK.x,a.y-DESK.y)<.05,typing=!!s.job||DESIGN.includes(s.phase)||RESEARCH.includes(s.phase)||s.phase==='selling',k=colors(s);
   const items=[{y:5.9,d:()=>crates(g,s)}];
-  if(!isOffice)items.push({y:5.6,d:()=>catPx(g,t)});
+  if(!isOffice)items.push({y:5.6,d:()=>{catPx(g,t);catHeart(g,t);}});
   const cm=s.crew?0:commute(s);if(cm>0){const T=isOffice?DOOR:BEDSIDE,px=DESK.x+(T.x-DESK.x)*cm,py=DESK.y+(T.y-DESK.y)*cm,fr=cm<1?[1,0,2,0][Math.floor(t*8)%4]:0;items.push({y:2.1,d:()=>chairBack(g,DESK.x,DESK.y,'#4a4766')});if(cm<.97)items.push({y:py,d:()=>person(g,k,px,py,Math.abs(T.x-DESK.x)>Math.abs(T.y-DESK.y)?(T.x<DESK.x?'left':'right'):'down',fr,true)});else if(!isOffice)items.push({y:6,d:()=>{const [zx,zy]=A(1.4,5.2,1.2);const zz=Math.floor(t*2)%3;for(let i=0;i<=zz;i++){F(g,zx+i*4,zy-i*4,3,1,'#fffaf0');F(g,zx+i*4+2,zy-i*4+1,1,1,'#fffaf0');F(g,zx+i*4,zy-i*4+2,3,1,'#fffaf0');}}});}
   else if(sitting)items.push({y:2.1,d:()=>{const fr=typing?(Math.floor(t*10)%2?1:2):0;person(g,k,DESK.x,DESK.y,'up',fr,true,3);chairBack(g,DESK.x,DESK.y,'#4a4766');}});
   else{const dx=a.x-(a._px??a.x),dy=a.y-(a._py??a.y);a._px=a.x;a._py=a.y;if(Math.abs(dx)+Math.abs(dy)>.0005)a._dir=Math.abs(dx)>Math.abs(dy)?(dx>0?'right':'left'):(dy>0?'down':'up');
@@ -283,7 +283,16 @@ const PilotWorld=(()=>{
  }
 
  /* ---------- clique ---------- */
- function hit(s,x,y){if(EST){const k=estagioHit(x,y);return k==='caderno'?'bench':null;}let best=null,score=1e9;for(const [key,sp] of Object.entries(spotsFor(s))){if(key==='bench'&&s.phase==='intro'&&false)continue;const p=P(...sp.at),dx=Math.abs(x-p[0])/(sp.w/2),dy=Math.abs(y-p[1])/(sp.h/2);if(dx<=1&&dy<=1&&dx+dy<score){best=key;score=dx+dy;}}return best;}
+ /* 1.61 · objetos do quarto: gato, cortina, relógio e cama */
+ const ROOM={curtain:false,cp:0,petT:null,petReq:0,plus:false};
+ function decorHit(x,y){const X=x/K,Y=y/K;if(Math.hypot(X-(AX+3.05*16),Y-(AY-28))<7)return 'clock';const [cx,cy]=A(2.3,5.55,.66);if(X>cx-12&&X<cx+10&&Y>cy-15&&Y<cy+2)return 'cat';
+  if(X>AX+.7*16-9&&X<AX+2.6*16+9&&Y>AY-42&&Y<AY-6)return 'curtain';const b0=A(0,4.75,.6),b1=A(3.1,7.05,0);if(X>b0[0]&&X<b1[0]&&Y>b0[1]-6&&Y<b1[1])return 'bed';return null;}
+ function curtainPx(g){const tg=ROOM.curtain?1:0;ROOM.cp+=(tg-ROOM.cp)*.18;if(Math.abs(tg-ROOM.cp)<.01)ROOM.cp=tg;const p=ROOM.cp;if(p<.02)return;const L=AX+.7*16-8,R=AX+2.6*16+8,w=Math.round(((R-L)/2-7)*p);
+  for(const side of [0,1]){const ww=7+w,x=side?Math.round(R-ww):Math.round(L);F(g,x,AY-40,ww,32,'#c4614f');for(let k=1;k<ww;k+=2)F(g,x+k,AY-40,1,32,'#8e3f36');F(g,x,AY-9,ww,1,'#8e3f36');}}
+ function catHeart(g,t){if(ROOM.petReq){ROOM.petT=t;ROOM.petReq=0;}const e=t-(ROOM.petT??-9);if(e<0||e>1.6)return;if(e>1.25&&Math.floor(e*20)%2)return;const [sx0,sy0]=A(2.3,5.55,.66),sx=Math.round(sx0),y=Math.round(sy0-20-e*9);
+  ['.##.##.','#######','#######','.#####.','..###..','...#...'].forEach((r,j)=>[...r].forEach((c,i)=>{if(c==='#')F(g,sx-4+i,y+j,1,1,'#e46d6d');}));F(g,sx-3,y+1,1,1,'#ffb3b3');
+  if(ROOM.plus){F(g,sx+5,y+2,3,1,'#4fbf8a');F(g,sx+6,y+1,1,3,'#4fbf8a');}}
+ function hit(s,x,y){if(EST){const k=estagioHit(x,y);return k==='caderno'?'bench':null;}let best=null,score=1e9;for(const [key,sp] of Object.entries(spotsFor(s))){if(key==='bench'&&s.phase==='intro'&&false)continue;const p=P(...sp.at),dx=Math.abs(x-p[0])/(sp.w/2),dy=Math.abs(y-p[1])/(sp.h/2);if(dx<=1&&dy<=1&&dx+dy<score){best=key;score=dx+dy;}}return best||(s.office?null:decorHit(x,y));}
  /* ---------- estágio: você num aquário de vidro dentro do escritório da Atlas ---------- */
  const ES_SEAT={x:4.1,y:2.45},ES_BOSS={x:6.0,y:2.85};
  const ES_SPOTS={caderno:{at:[3.05,1.5,.85],w:60,h:42},monitor:{at:[4.1,.95,1.45],w:72,h:60},prancheta:{at:[1.4,4.1,1.05],w:108,h:90},quadro:{at:[7.0,.7,1.5],w:90,h:96}};
@@ -358,6 +367,6 @@ const PilotWorld=(()=>{
  let EST=null;
  function setEstagio(o){EST=o||null;}
  function boss(c,t,talk){const [k,g]=mk(20,30);g.imageSmoothingEnabled=false;const lift=talk&&Math.floor(t*5)%2?1:0;O(g,10,28,7,2,'rgba(32,22,44,.3)');g.drawImage(charSprite(ES_K.boss,'left',0,false),1,3-lift);F(g,8,15-lift,1,5,'#a33a3a');F(g,8,15-lift,2,1,'#a33a3a');F(g,6,9-lift,3,1,'#4a4555');F(g,6,10-lift,1,1,'#4a4555');const W=c.canvas.width,H=c.canvas.height;c.imageSmoothingEnabled=false;c.clearRect(0,0,W,H);const sc=Math.floor(Math.min(W/20,H/30));c.drawImage(k,Math.round((W-20*sc)/2),H-30*sc,20*sc,30*sc);}
- return {width,height,render,actors,headphones:gadget,project:P,hit,spots:SPOTS,estagio,estagioHit,estagioHead,setEstagio,boss};
+ return {width,height,render,actors,headphones:gadget,project:P,hit,spots:SPOTS,estagio,estagioHit,estagioHead,setEstagio,boss,room:ROOM};
 })();
 if(typeof module!=='undefined')module.exports=PilotWorld;

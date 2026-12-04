@@ -532,6 +532,10 @@ function stampProduct(s){if(!s.boardCampaign||!Array.isArray(s.designPieces)||!s
   return summary?.productId?summary:null;
  }
  const lifeBase=()=>({outfit:'basic',owned:['basic'],collection:[],friends:{},flags:{},spent:0,outing:null,history:[]});
+ /* 1.61 · dormir: o resto do dia passa e você acorda às 8h do dia seguinte */
+ function sleepNight(input){if(!input.weekly||input.weekly.stage!=='work')throw Error('Agora não dá para dormir.');const sp=input.speed,pz=input.paused;let s={...input,paused:false,speed:1,weekly:{...input.weekly,elapsed:0}};
+  for(let i=0;i<70;i++){const prev=s;s=tick(s,secondsPerMinute/(productPlanning(s)?.5:1)+1e-6);if(s===prev)break;if(s.weekly.minute===0||s.weekly.stage!=='work'||s.phase==='opportunity')break;}
+  return {...s,speed:sp,paused:pz};}
  function weekendSales(input,minutes){
   // A loja online segue vendendo no sábado e no domingo, sem avançar o calendário da empresa.
   if(!input.weekly||input.weekly.stage!=='weekend'||input.phase!=='selling')return input;
@@ -592,6 +596,7 @@ function stampProduct(s){if(!s.boardCampaign||!Array.isArray(s.designPieces)||!s
  function act0(input,a,options){
   if(a.type==='life')return lifeAction(copy(input),a);
  if(a.type==='weekendSales')return weekendSales(input,a.minutes);
+ if(a.type==='sleep')return sleepNight(input);
  if(a.type==='socialSeen'){
    if(!input.social)throw Error('Nexus indisponível.');
    const s=copy(input);

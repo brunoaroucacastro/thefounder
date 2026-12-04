@@ -1,3 +1,10 @@
+# 1.61 · Quarto vivo
+
+- Gato: clicar nele faz carinho, ele mia e sobe um coração. Uma vez por dia o coração vem com "+" e conta um carinho a mais.
+- Cortina: clicar na janela ou na cortina fecha e abre.
+- Relógio: clicar nele mostra o relógio de perto, com os ponteiros andando no ritmo do jogo e a hora embaixo. Clique em qualquer lugar para fechar.
+- Cama: clicar nela apaga a tela e você dorme. O resto do dia passa (vendas e trabalho seguem normalmente) e você acorda às 8h do dia seguinte. Antes de começar o jogo não dá para dormir.
+
 # 1.60 · Quadro e caderno mais parecidos com objetos de verdade
 
 - Quadro de cortiça: o compasso ficou maior. Trocar peças virou um bloquinho de post-its empilhados, e Trocar atributo virou uma cartelinha de marcadores coloridos, sem texto em cima. Os botões com texto (Girar, Trocar peças, Trocar atributo) ficam fora do quadro, logo abaixo dele.
