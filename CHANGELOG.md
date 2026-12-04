@@ -1,3 +1,8 @@
+# 1.62 · Sair do caderno não mostra mais a tela antiga
+
+- Ao sair do caderno de projetos (ou de outra tela de criação) pelo ↩, a tela antiga "Qual produto você vai desenvolver?" não aparece mais na lateral. O quarto fica livre, com o botão "continuar o projeto".
+- Clicar no computador também volta para o projeto onde você parou.
+
 # 1.61 · Quarto vivo
 
 - Gato: clicar nele faz carinho, ele mia e sobe um coração. Uma vez por dia o coração vem com "+" e conta um carinho a mais.

@@ -4317,3 +4317,5 @@ body.ot-on #cr-back,body.ot-on #cr-quit,body.ot-on #cr-return{display:none!impor
 #sleep-view b{font:400 46px Silkscreen,monospace;color:#8fa0d8;animation:slZ 1.2s ease-in-out infinite alternate}
 #sleep-view b:nth-child(2){font-size:34px;animation-delay:.3s}#sleep-view b:nth-child(3){font-size:24px;animation-delay:.6s}
 @keyframes slZ{to{translate:0 -14px;opacity:.5}}
+/* 1.62 · fora do projeto, o painel antigo de produto não aparece */
+body.cr-away #tray{display:none!important}
