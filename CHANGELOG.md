@@ -1,3 +1,12 @@
+# 1.66 · Celular com apps
+
+- As abas da empresa (Finanças, Clientes, Produtos, Nexus, Equipe, P&D) e o livro de Aprendizados viraram apps de um celular estilo iPhone 2010: moldura preta com borda de metal, botão de início redondo, ícones com brilho e dock embaixo.
+- Para pegar o celular: clique nele em cima da mesa do quarto ou na pontinha dele no canto de baixo da tela. Ele sobe pelo lado direito e o boneco no quarto se vira segurando o aparelho.
+- O botão de início volta para a tela de apps; apertando de novo (ou Esc) você guarda o celular.
+- Novo app Loja: a página de e-commerce do produto, com foto, nível, preço, parcelamento, visitantes, compras, conversão, estoque, a reclamação mais comum e as avaliações. Quando o produto começa a vender, o celular sobe sozinho já na Loja.
+- O app Banco leva o boneco até a porta, como antes.
+- Os botões de baixo (Produtos, Clientes, Nexus, Equipe, Finanças) saíram: agora tudo isso fica no celular. Por enquanto esses apps ainda abrem as telas de antes.
+
 # 1.65 · Banco volta a abrir
 
 - Corrigido: depois de o boneco andar até a porta, o banco às vezes não abria. Isso acontecia quando o painel do caixa se atualizava durante a caminhada. Agora o banco abre sempre ao fim da ida.

@@ -198,8 +198,9 @@ const PilotWorld=(()=>{
   screenPx(g,s,t,v);shelfPx(g,s);if(!isOffice)garlandPx(g,t,true);
   const a=(v.actors&&v.actors[0])||goal(s),sitting=!a.moving&&Math.hypot(a.x-DESK.x,a.y-DESK.y)<.05,typing=!!s.job||DESIGN.includes(s.phase)||RESEARCH.includes(s.phase)||s.phase==='selling',k=colors(s);
   const items=[{y:5.9,d:()=>crates(g,s)}];
-  if(!isOffice)items.push({y:5.6,d:()=>{catPx(g,t);catHeart(g,t);}});
+  if(!isOffice)items.push({y:5.6,d:()=>{catPx(g,t);catHeart(g,t);}});if(!isOffice&&!ROOM.phone)items.push({y:1.0,d:()=>deskPhone(g,t)});
   const wk=isOffice?-1:bankWalk(t),sw=isOffice||wk>=0?-1:sleepWalk(t),cm=s.crew?0:(wk>=0?wk:sw>=0?sw:commute(s));if(cm>0){const T=wk>=0?BDOOR:isOffice?DOOR:BEDSIDE,px=DESK.x+(T.x-DESK.x)*cm,py=DESK.y+(T.y-DESK.y)*cm,fr=cm<1?[1,0,2,0][Math.floor(t*8)%4]:0;items.push({y:2.1,d:()=>chairBack(g,DESK.x,DESK.y,'#4a4766')});if(cm<.97)items.push({y:py,d:()=>person(g,k,px,py,(sw>=0&&ROOM.sleepBack)?(Math.abs(T.x-DESK.x)>Math.abs(T.y-DESK.y)?(T.x<DESK.x?'right':'left'):'up'):Math.abs(T.x-DESK.x)>Math.abs(T.y-DESK.y)?(T.x<DESK.x?'left':'right'):'down',fr,true)});else if(!isOffice&&wk<0)items.push({y:6,d:()=>{const [zx,zy]=A(1.4,5.2,1.2);const zz=Math.floor(t*2)%3;for(let i=0;i<=zz;i++){F(g,zx+i*4,zy-i*4,3,1,'#fffaf0');F(g,zx+i*4+2,zy-i*4+1,1,1,'#fffaf0');F(g,zx+i*4,zy-i*4+2,3,1,'#fffaf0');}}});}
+  else if(sitting&&ROOM.phone&&!isOffice)items.push({y:2.1,d:()=>{chairBack(g,DESK.x,DESK.y,'#4a4766');person(g,k,DESK.x,DESK.y,'down',0,true,3);const [sx,sy]=A(DESK.x,DESK.y);F(g,Math.round(sx)-2,Math.round(sy)-17,5,7,'#1d1b29');F(g,Math.round(sx)-1,Math.round(sy)-16,3,4,Math.floor(t*2)%2?'#9fd0ff':'#bfe3ff');}});
   else if(sitting)items.push({y:2.1,d:()=>{const fr=typing?(Math.floor(t*10)%2?1:2):0;person(g,k,DESK.x,DESK.y,'up',fr,true,3);chairBack(g,DESK.x,DESK.y,'#4a4766');}});
   else{const dx=a.x-(a._px??a.x),dy=a.y-(a._py??a.y);a._px=a.x;a._py=a.y;if(Math.abs(dx)+Math.abs(dy)>.0005)a._dir=Math.abs(dx)>Math.abs(dy)?(dx>0?'right':'left'):(dy>0?'down':'up');
    const fr=a.moving?[1,0,2,0][Math.floor(t*8)%4]:s.crew?(Math.floor(t*4)%2?1:0):0;items.push({y:a.y,d:()=>{person(g,k,a.x,a.y,a.moving?(a._dir||'down'):(s.crew?'right':'down'),fr,true);}});items.push({y:2.1,d:()=>chairBack(g,DESK.x,DESK.y,'#4a4766')});}
@@ -286,19 +287,22 @@ const PilotWorld=(()=>{
 
  /* ---------- clique ---------- */
  /* 1.61 · objetos do quarto: gato, cortina, relógio e cama */
- const ROOM={curtain:false,cp:0,petT:null,petReq:0,plus:false,walkReq:0,walkT:null,sleepReq:0,sleepT:null,sleepBack:false,sleepRet:'',sleepRT:null};
+ const ROOM={curtain:false,cp:0,petT:null,petReq:0,plus:false,walkReq:0,walkT:null,sleepReq:0,sleepT:null,sleepBack:false,sleepRet:'',sleepRT:null,phone:false};
  const BDOOR={x:.3,y:2.65};
  // 1.63 · cama: anda até a cama, dorme e, se o dia virou, a volta é a mesma da manhã (commute); senão volta sozinho
 function sleepWalk(t){if(ROOM.sleepReq){ROOM.sleepT=t;ROOM.sleepReq=0;ROOM.sleepRet='';ROOM.sleepRT=null;ROOM.sleepBack=false;}if(ROOM.sleepT==null)return -1;const e=t-ROOM.sleepT;if(ROOM.sleepRet==='game'){ROOM.sleepT=null;ROOM.sleepRet='';return -1;}if(ROOM.sleepRet==='self'){if(ROOM.sleepRT==null)ROOM.sleepRT=t;const b=(t-ROOM.sleepRT)/1.2;ROOM.sleepBack=true;if(b<1)return Math.max(.001,1-b);ROOM.sleepT=null;ROOM.sleepRet='';ROOM.sleepBack=false;return -1;}return e<1.2?Math.max(.001,e/1.2):1;}
 function bankWalk(t){if(ROOM.walkReq){ROOM.walkT=t;ROOM.walkReq=0;}if(ROOM.walkT==null)return -1;return Math.max(.001,Math.min(1,(t-ROOM.walkT)/1.25));}
- function decorHit(x,y){const X=x/K,Y=y/K;if(Math.hypot(X-(AX+3.05*16),Y-(AY-28))<7)return 'clock';const [cx,cy]=A(2.3,5.55,.66);if(X>cx-12&&X<cx+10&&Y>cy-15&&Y<cy+2)return 'cat';
+ // 1.66 · celular em cima da mesa
+function deskPhone(g,t){const [px,py]=A(5.7,1.0,.8),x=Math.round(px),y=Math.round(py);F(g,x,y,5,7,'#1d1b29');F(g,x+1,y+1,3,4,'#2e3a52');F(g,x+2,y+6,1,1,'#8a8490');if(Math.floor(t*1.5)%2)F(g,x+1,y+1,3,1,'#7fd0ff');}
+function phoneHit(x,y){const X=x/K,Y=y/K,[px,py]=A(5.7,1.0,.8);return X>px-4&&X<px+10&&Y>py-5&&Y<py+11;}
+function decorHit(x,y){const X=x/K,Y=y/K;if(Math.hypot(X-(AX+3.05*16),Y-(AY-28))<7)return 'clock';const [cx,cy]=A(2.3,5.55,.66);if(X>cx-12&&X<cx+10&&Y>cy-15&&Y<cy+2)return 'cat';
   if(X>AX+.7*16-9&&X<AX+2.6*16+9&&Y>AY-42&&Y<AY-6)return 'curtain';const b0=A(0,4.75,.6),b1=A(3.1,7.05,0);if(X>b0[0]&&X<b1[0]&&Y>b0[1]-6&&Y<b1[1])return 'bed';return null;}
  function curtainPx(g){const tg=ROOM.curtain?1:0;ROOM.cp+=(tg-ROOM.cp)*.18;if(Math.abs(tg-ROOM.cp)<.01)ROOM.cp=tg;const p=ROOM.cp;if(p<.02)return;const L=AX+.7*16-8,R=AX+2.6*16+8,w=Math.round(((R-L)/2-7)*p);
   for(const side of [0,1]){const ww=7+w,x=side?Math.round(R-ww):Math.round(L);F(g,x,AY-40,ww,32,'#c4614f');for(let k=1;k<ww;k+=2)F(g,x+k,AY-40,1,32,'#8e3f36');F(g,x,AY-9,ww,1,'#8e3f36');}}
  function catHeart(g,t){if(ROOM.petReq){ROOM.petT=t;ROOM.petReq=0;}const e=t-(ROOM.petT??-9);if(e<0||e>1.6)return;if(e>1.25&&Math.floor(e*20)%2)return;const [sx0,sy0]=A(2.3,5.55,.66),sx=Math.round(sx0),y=Math.round(sy0-20-e*9);
   ['.##.##.','#######','#######','.#####.','..###..','...#...'].forEach((r,j)=>[...r].forEach((c,i)=>{if(c==='#')F(g,sx-4+i,y+j,1,1,'#e46d6d');}));F(g,sx-3,y+1,1,1,'#ffb3b3');
   if(ROOM.plus){F(g,sx+5,y+2,3,1,'#4fbf8a');F(g,sx+6,y+1,1,3,'#4fbf8a');}}
- function hit(s,x,y){if(EST){const k=estagioHit(x,y);return k==='caderno'?'bench':null;}let best=null,score=1e9;for(const [key,sp] of Object.entries(spotsFor(s))){if(key==='bench'&&s.phase==='intro'&&false)continue;const p=P(...sp.at),dx=Math.abs(x-p[0])/(sp.w/2),dy=Math.abs(y-p[1])/(sp.h/2);if(dx<=1&&dy<=1&&dx+dy<score){best=key;score=dx+dy;}}return best||(s.office?null:decorHit(x,y));}
+ function hit(s,x,y){if(EST){const k=estagioHit(x,y);return k==='caderno'?'bench':null;}if(!s.office&&!ROOM.phone&&phoneHit(x,y))return 'phone';let best=null,score=1e9;for(const [key,sp] of Object.entries(spotsFor(s))){if(key==='bench'&&s.phase==='intro'&&false)continue;const p=P(...sp.at),dx=Math.abs(x-p[0])/(sp.w/2),dy=Math.abs(y-p[1])/(sp.h/2);if(dx<=1&&dy<=1&&dx+dy<score){best=key;score=dx+dy;}}return best||(s.office?null:decorHit(x,y));}
  /* ---------- estágio: você num aquário de vidro dentro do escritório da Atlas ---------- */
  const ES_SEAT={x:4.1,y:2.45},ES_BOSS={x:6.0,y:2.85};
  const ES_SPOTS={caderno:{at:[3.05,1.5,.85],w:60,h:42},monitor:{at:[4.1,.95,1.45],w:72,h:60},prancheta:{at:[1.4,4.1,1.05],w:108,h:90},quadro:{at:[7.0,.7,1.5],w:90,h:96}};
