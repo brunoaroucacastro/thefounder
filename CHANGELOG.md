@@ -1,3 +1,11 @@
+# 1.59 · Caderno com física
+
+- Lápis, caneta e borracha não têm mais efeito de hover: agora têm física. Esbarrar com o mouse faz o lápis e a caneta rolarem de leve pela mesa toda, girando conforme o ponto onde foram tocados; a borracha só desliza um pouco. Ninguém sai da mesa.
+- Clicar no lápis, na caneta ou na borracha tira o objeto da mesa e ele vai para a mão (o cursor vira o objeto). O caderno passa umas folhas até a última página. Clicar na mesa larga o objeto onde você clicou e o caderno volta para os projetos.
+- Só dá para rabiscar na última página, nunca na mesa. O que você faz nela fica salvo para sempre.
+- A borracha solta pozinho enquanto apaga e vai se desgastando (fica menor na mesa, e o desgaste também fica salvo). Passar o mouse por cima do pó espalha e some com ele.
+- A ponta da última página dá uma puxadinha quando o mouse passa por ela. Clicando, a página é arrancada e vira uma bolinha de papel, que também rola pela mesa quando você esbarra.
+
 # 1.58 · Telas mais diegéticas: caderno, monitor e quadro de cortiça
 
 - Caderno de projetos: som de papel ao abrir, a frase "o que vamos criar?" saiu e o botão do quarto virou um símbolo de voltar. Lápis, caneta e borracha mexem quando o mouse passa; o lápis rola para o lado com som de lápis. Clicando no lápis ou na caneta dá para rabiscar a página com o mouse, e a borracha apaga.
