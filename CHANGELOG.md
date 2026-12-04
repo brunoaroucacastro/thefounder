@@ -1,3 +1,9 @@
+# 1.67 · Apps Finanças e Clientes dentro do celular
+
+- Finanças virou app de verdade, no estilo das tabelas do iOS antigo (barra azul com botão "Início", fundo listrado, grupos brancos). Mostra o dinheiro no cofre, o resultado, a escolha entre 30 dias e ano todo, o extrato (faturamento, cada gasto com a % e o resultado), o gráfico de entradas e saídas por semana e o Banco do Bairro (empréstimo ativo ou o atalho para ir ao banco).
+- Clientes virou app de mensagens: cartão da persona com rosto, idade e frase; o que ela contou na pesquisa em balões cinza numerados; o que quem comprou escreveu em balões verdes com as estrelas; e o atalho para os Aprendizados.
+- O cofrinho e o ícone de clientes do quarto agora abrem esses apps no celular.
+
 # 1.66 · Celular com apps
 
 - As abas da empresa (Finanças, Clientes, Produtos, Nexus, Equipe, P&D) e o livro de Aprendizados viraram apps de um celular estilo iPhone 2010: moldura preta com borda de metal, botão de início redondo, ícones com brilho e dock embaixo.
