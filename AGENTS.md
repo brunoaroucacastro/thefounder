@@ -7,3 +7,5 @@
 - Enviar as alterações ao GitHub e verificar o commit remoto. Se houver bloqueio, informar sem alegar publicação.
 - Preservar saves quando possível; não publicar credenciais, dados pessoais, arquivos temporários ou configurações locais.
 - Não afirmar validação visual quando apenas testes de lógica tiverem sido executados.
+
+- Antes de criar ou mudar qualquer coisa visual, ler docs/ID-VISUAL.md (manual de identidade visual) e seguir o checklist do fim.

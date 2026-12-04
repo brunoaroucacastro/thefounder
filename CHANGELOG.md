@@ -1,3 +1,11 @@
+# 1.70 · Celular em pixel art e manual de identidade visual
+
+- Novo `docs/ID-VISUAL.md`: o manual de identidade visual do jogo (pixel, paleta, formas, fonte Oficina, botões, personagens, celular e checklist). Toda criação visual passa por ele daqui pra frente (regra também no AGENTS.md).
+- O celular deixou de imitar iPhone: agora é um aparelho em pixel art, preto com contorno e botão quadrado, e ocupa a área livre ao lado do quarto, quase da altura da tela.
+- Ícones dos apps em pixel art (sacola, moedas, banco, pessoa, troféu, balão com coração, quadro, bloco, balão de conversa), sem emoji.
+- Todos os apps (Loja, Finanças, Banco, Clientes, Produtos, Nexus, Equipe, Notas, Zap) refeitos no estilo do jogo: faixa de cor do app no topo, fonte Oficina, papel do jogo, cantos retos, contornos e sombra dura. Sem brilho, sem fontes de sistema.
+- O boneco não se vira mais para a tela: continua de costas na mesa, só com um pixelzinho preto na mão.
+
 # 1.69 · Equipe vira quadro de gestão, Notas e Zap
 
 - Equipe virou um app de gestão no estilo de quadros de tarefas: grupos coloridos (Time, Escritório, Contratação), uma linha por pessoa com área, status colorido pela motivação (verde, azul, laranja, vermelho) e nível com barra de EXP.
