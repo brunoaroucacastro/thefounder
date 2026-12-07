@@ -87,14 +87,19 @@ Um personagem pode ganhar um tom extra quando precisar. Cabelo usa principalment
 O contorno separa e dá profundidade; não é obrigatório em cada pixel. Em área iluminada, contorno seletivo ou nenhum.
 Num personagem cada parte segue o próprio material (a roupa pode usar o tom escuro do próprio tecido).
 
-### 3.6 Luz e sombra (implantada na 1.77: `LUZ` em world.js e town.js)
+### 3.6 Luz e sombra
 
-Não aplicar um filtro de cor sobre o cenário inteiro. Em vez disso:
+Quarto e interiores: `LUZ` em world.js e town.js (1.77).
 1. Forma: cada material usa claro, principal e escuro da própria família (topo, face, sombra). Nada de misturar com preto ou branco.
 2. Sombra projetada no chão com o tom escuro do material do chão; ela se alonga no fim da tarde.
-3. A hora do dia troca os tons: tarde puxa os topos para amarelo solar claro; noite desce um degrau e esfria as sombras com azul-noite, em degraus a cada 15 minutos de jogo.
-4. Véu noturno leve (cerca de 15%), só para dar unidade.
-5. Luz artificial em 3 anéis em degrau que devolvem os tons de dia e esquentam com amarelo solar claro; telas emitem azul céu claro.
+3. Noite: cada material desce um degrau e esfria com azul-noite; luz artificial em anéis que devolvem os tons de dia.
+
+Rua da cidade: `LightingSystem` em lighting.js (1.78, protótipo em aprovação).
+1. O ambiente noturno é azul-acinzentado e de baixa saturação. O escurecimento é moderado e a leitura dos sprites se mantém.
+2. A luz artificial é amarelo quente e âmbar. Ela cai com a distância sem borda e é quantizada com dithering de pixel, nunca com gradiente liso, halo, bloom ou blur.
+3. Prédios e árvores bloqueiam a luz por polígono de visibilidade. Objetos baixos fazem sombra na direção da luz, com comprimento pela altura.
+4. Cada sprite em pé recebe a luz do próprio pé. As fachadas recebem só a luz que vem da frente.
+5. Janelas, vitrines e lâmpadas acesas são emissivas e não escurecem.
 
 ## 4. Formas
 
@@ -144,4 +149,4 @@ Não aplicar um filtro de cor sobre o cenário inteiro. Em vez disso:
 5. Os ícones novos são pixel art, não emoji?
 6. Parece um objeto do mundo do jogo, e não um app real colado?
 7. O personagem continua natural na cena?
-8. A luz muda tons por material, sem filtro de cor sobre tudo?
+8. A luz respeita a arte: sem círculo visível, halo, bloom ou blur, com oclusão coerente e emissivos acesos?

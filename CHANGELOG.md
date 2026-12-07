@@ -1,3 +1,17 @@
+# 1.78 · iluminação 2D da cidade (protótipo)
+
+- Novo módulo `LightingSystem` (src/first-loop/lighting.js), separado do resto. Ele só vale na rua da cidade; o quarto e os interiores continuam com a luz da 1.77.
+- Ambiente noturno azul-acinzentado, de baixa saturação. Ele muda aos poucos com a hora, sem os degraus de 15 minutos.
+- Postes, vitrines, portas e o varal da praça são fontes de luz próprias. Cada uma tem posição, cor, intensidade, alcance, atenuação, tipo, altura e estado ligado.
+- A luz some aos poucos com a distância, sem borda de círculo. Ela é quantizada com dithering de pixel preso ao mundo, então não é um gradiente liso.
+- Oclusão: polígono de visibilidade por raycasting contra prédios e árvores. Banco, banca, quiosque, chafariz, arbusto e carro estacionado fazem sombra finita, na direção da luz, com comprimento pela altura do poste.
+- Cada sprite em pé (gente, árvore, poste) recebe a luz do próprio pé. As fachadas recebem só a luz das fontes que estão na frente delas.
+- Janelas e vitrines acesas e a cabeça dos postes não escurecem.
+- Comparação na rua: a tecla L alterna A (original), B (ambiente), C (+ postes), D (+ oclusão) e E (completo). Prints em docs/paleta/luz2d-A..E.png.
+- Polígonos e luzes ficam em cache por fonte. Só as luzes perto da câmera entram no quadro. No teste headless, a rua de noite rodou a 60 FPS.
+- Para reverter, basta tirar lighting.js do index.html: o town.js volta sozinho para a luz da 1.77.
+- Ideias adaptadas de lite-shadow (MIT) e pixelfx (MIT). Nenhum código delas foi copiado.
+
 # 1.77 · luz por material
 
 - Acabou o filtro de cor sobre a cena: o véu roxo do quarto (que ficava até de dia) e a camada azul-escura da cidade à noite saíram.
