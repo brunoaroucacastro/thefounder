@@ -22,7 +22,7 @@ Se algo novo não passa no checklist do fim, não está pronto.
 
 O sistema completo, com amostras e o inventário de cada cor do código, está em `docs/paleta/index.html`.
 Ele está sendo implantado por etapas: HUD e telas, quarto, cidade, personagens e objetos, e por último a luz.
-Até cada etapa ser aprovada, o código daquela parte ainda usa as cores antigas.
+Até cada etapa ser aprovada, o código daquela parte ainda usa as cores antigas. Feitas: interface (1.73) e quarto (1.74).
 
 A paleta principal é a regra dominante, não uma prisão. Uma cor de fora só entra quando tem função clara e vai para a camada certa.
 
@@ -107,9 +107,8 @@ Não aplicar um filtro de cor sobre o cenário inteiro. Em vez disso:
 ## 5. Tipografia
 
 - **Oficina** (fonte pixel da casa) em títulos, botões, rótulos, números de destaque, relógio e etiquetas.
-- **Nunito** (`--q-font`) em frases e textos longos.
-- Letra de mão (Caveat) só quando é alguém escrevendo em papel dentro do mundo (prancheta, caderno, post-it), e com pouco texto.
-- Nunca Helvetica, Arial, San Francisco, Georgia, Marker Felt ou outra fonte que lembre um sistema real.
+- **Nunito Sans** (`--q-font`) em todos os outros textos: frases, textos longos, botões com frase e listas. O arquivo fica embutido no jogo (`src/first-loop/assets/fonts`, licença SIL OFL), nada vem da internet.
+- Nenhuma terceira fonte: nada de Oswald, Caveat, Tahoma, Helvetica, Arial, San Francisco, Georgia ou fonte de letra de mão.
 
 ## 6. Botões e interação
 

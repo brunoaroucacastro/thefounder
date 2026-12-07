@@ -12,7 +12,7 @@ const Town=(()=>{
  const esc=s=>String(s).replace(/[&<>"]/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[ch]);
  const money=v=>'R$ '+Math.round(v).toLocaleString('pt-BR');
  const hhmm=m=>String(Math.floor(m/60)).padStart(2,'0')+':'+String(Math.floor(m%60)).padStart(2,'0');
- const FONT='"Nunito","Segoe UI",system-ui,sans-serif';
+ const FONT='"Nunito Sans","Segoe UI",system-ui,sans-serif';
  const START=10*60,LIMIT=23*60,DAYLEN=LIMIT-START;
  const OUTFITS={basic:{name:'Camiseta lisa',shirt:'#5e6ad2',price:0},tee:{name:'Camiseta laranja',shirt:'#ef8a3c',price:60},hoodie:{name:'Moletom roxo',shirt:'#7b5cd6',price:120,hood:true},jacket:{name:'Jaqueta jeans',shirt:'#3d6fa8',trim:'#a8c6ea',price:180}};
  const PRIZES=[{id:'chaveiro',name:'Chaveiro de dado',col:'#f2a93b',r:10,tol:20},{id:'gato',name:'Pelúcia de gato',col:'#6b6478',r:16,tol:26},{id:'pato',name:'Patinho de borracha',col:'#ffd84a',r:13,tol:22},{id:'fone',name:'Mini fone',col:'#7b5cd6',r:13,tol:16},{id:'robo',name:'Robozinho',col:'#9aa3b5',r:14,tol:18}];

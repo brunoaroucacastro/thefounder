@@ -1,3 +1,12 @@
+# 1.74 · quarto com a paleta nova e fonte Nunito Sans
+
+- Quarto pintado por material: chão e móveis em madeira, parede em creme, rodapé e porta em verde musgo, cortina e vaso em terracota, plantas em verde folha, cama em turquesa e creme, tapete em roxo e rosa, caixas de papelão em areia.
+- Móveis com contorno no tom escuro do próprio material (madeira escuro, areia escuro, turquesa escuro), no lugar da borda roxa-escura.
+- Chão: tábuas no tom principal da madeira com juntas no escuro, para os móveis e as caixas se destacarem.
+- O monitor da mesa usa as cores da interface. Decoração vermelha (alfinetes, caneca, livros) virou terracota, porque vermelho fica só para erro.
+- Fonte: tudo o que não é número ou rótulo em pixel agora usa a Nunito Sans, embutida no jogo. Saíram Oswald, Caveat, Tahoma e Share Tech Mono, e o jogo não busca mais fonte na internet.
+- Ficaram para as próximas etapas: escritório, estágio, personagens, gato, produtos, céu da janela e o véu de luz do quarto (etapa da luz).
+
 # 1.73 · paleta nova na interface (etapa 2)
 
 - Todas as cores da paleta viraram variáveis num lugar só, no topo do tema. A HUD, o celular, as pranchetas, as janelas e os botões usam essas cores.
