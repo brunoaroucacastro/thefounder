@@ -3,6 +3,7 @@ module.exports=function(lab,TOK){
  return function semantic(hex){const [L,a,b]=lab(hex),C=Math.hypot(a,b),h=(Math.atan2(b,a)*180/Math.PI+360)%360;let fam,why;
   if(L<38&&C<9){fam='Azul-noite';why='fundo escuro / tinta';}
   else if(L>88&&C<8){fam='Creme';why='papel / fundo claro';}
+  else if(C<3){fam='Cinza';why='cinza puro';}
   else if(C<10&&h>=40&&h<115&&L>62){fam='Creme';why='papel / linha clara';}else if(C<6){fam='Cinza';why='neutro apagado';}
   else if(L<45&&h>30&&h<90&&C<14){fam='Madeira';why='marrom / madeira';}
   else if(h>=345||h<38){fam=L>78?'Rosa':'Vermelho';why=L>78?'rosado':'erro / prejuízo / perigo';}

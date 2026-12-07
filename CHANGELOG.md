@@ -1,3 +1,13 @@
+# 1.73 · paleta nova na interface (etapa 2)
+
+- Todas as cores da paleta viraram variáveis num lugar só, no topo do tema. A HUD, o celular, as pranchetas, as janelas e os botões usam essas cores.
+- Fundo escuro e contornos de interface em azul-noite (#151B30), papel em creme, botão principal em amarelo solar com texto azul-noite. Não sobrou branco puro nem preto.
+- Dinheiro e sucesso usam o verde funcional, produto usa o roxo funcional e erro usa o vermelho.
+- Sombras e texturas pretas viraram azul-noite com a mesma transparência.
+- Texto cinza ou verde sobre papel creme desceu para o tom escuro da família para dar leitura. No painel escuro ficou como estava.
+- Ficaram como estavam até as próximas etapas: quarto, cidade, personagens, ícones em pixel, tons de pele e as cores dos atributos (Qualidade, Desempenho, Durabilidade), que seguem seguras para daltonismo.
+- Scripts da troca em scripts/paleta (base, aplicar-ui, legibilidade, alfa). Prints em docs/paleta/etapa2-*.png.
+
 # 1.72 · HUD nova em dois painéis (opção A)
 
 - Sem barra em cima e sem rodapé: o quarto fica no centro e vai até a borda de baixo.
