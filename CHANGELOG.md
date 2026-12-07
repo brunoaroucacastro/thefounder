@@ -1,3 +1,12 @@
+# 1.76 · personagens, objetos e ícones com a paleta nova
+
+- Contorno pelo material nos sprites: cada pixel de borda pega o tom escuro da parte que ele contorna. Pele e cabelo ficam em madeira escuro, roupa no escuro do próprio tecido, metal no cinza escuro. Acabou a borda roxo-escura única.
+- Personagens da cidade, do quarto e do escritório, retratos das personas, gato, pombos e prêmios passaram para as famílias do sistema. Peles continuam variadas, cabelo loiro em dourado.
+- Artes das cartas, cenas do banco e do estágio, mesas, alfinetes, ícones dos produtos e o escritório seguem os materiais.
+- Ícones de pixel da interface (HUD, celular, painéis) com as cores da interface; pele e cabelo dos ícones em pele e madeira.
+- As 12 categorias de carta e os 8 combos ganharam cada um uma família diferente, para não virarem cores iguais.
+- Ficam de fora por enquanto: os minijogos da cidade (sinuca, garra, vôlei), o céu e a luz do dia (etapa 6), e as cores dos atributos, que continuam seguras para daltonismo.
+
 # 1.75 · cidade com a paleta nova
 
 - Ruas, calçadas, praça, praia, prédios, plantas, carros e os interiores (casa, bar, galeria) passaram para as cores do sistema, por material.

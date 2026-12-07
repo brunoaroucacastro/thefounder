@@ -22,7 +22,7 @@ Se algo novo não passa no checklist do fim, não está pronto.
 
 O sistema completo, com amostras e o inventário de cada cor do código, está em `docs/paleta/index.html`.
 Ele está sendo implantado por etapas: HUD e telas, quarto, cidade, personagens e objetos, e por último a luz.
-Até cada etapa ser aprovada, o código daquela parte ainda usa as cores antigas. Feitas: interface (1.73), quarto (1.74) e cidade (1.75).
+Até cada etapa ser aprovada, o código daquela parte ainda usa as cores antigas. Feitas: interface (1.73), quarto (1.74), cidade (1.75) e personagens, objetos e ícones (1.76). Falta a luz.
 
 A paleta principal é a regra dominante, não uma prisão. Uma cor de fora só entra quando tem função clara e vai para a camada certa.
 
