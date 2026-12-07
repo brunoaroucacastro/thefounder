@@ -9,7 +9,7 @@ const Sfx=(()=>{
  function el(name){if(!cache[name]){const a=new Audio(base+files[name]);a.preload='auto';cache[name]=a;}return cache[name];}
  function play(name,{gap=60}={}){if(!name||!files[name]||!cfg.sfx)return;const now=performance.now();if(now-(last[name]||0)<gap)return;last[name]=now;try{const a=el(name).cloneNode();a.volume=Math.min(1,(level[name]??.6)*cfg.sfxVol);a.play().catch(()=>{});}catch{}}
  function applyMusic(){if(!music){music=new Audio(base+files.music);music.loop=true;}music.volume=Math.max(0,Math.min(1,cfg.musicVol*fade));if(cfg.music&&started&&fade>0){if(music.paused)music.play().catch(()=>{});}else if(!music.paused)music.pause();}
- function week(working,p){fade=working?(p<.85?1:Math.max(0,(1-p)/.15)):0;if(working&&wasWorking===false&&weekEnded){if(music)music.currentTime=0;weekEnded=false;}if(!working&&wasWorking)weekEnded=true;wasWorking=working;if(music||started)applyMusic();}
+ function week(working,p,stage){const wk=stage?stage==='work':working;fade=stage==='weekend'?1:working?(p<.85||!wk?1:Math.max(0,(1-p)/.15)):0;if(fade===0)weekEnded=true;else if(weekEnded){if(music)music.currentTime=0;weekEnded=false;}wasWorking=working;if(music||started)applyMusic();}
  function start(){if(started)return;started=true;applyMusic();}
  function typing(){if(!cfg.sfx||typingNode)return;try{const a=el('typing').cloneNode();a.volume=level.typing*cfg.sfxVol;a.currentTime=Math.random()*4;typingNode=a;a.play().catch(()=>{});setTimeout(()=>{a.pause();typingNode=null;},900+Math.random()*900);}catch{typingNode=null;}}
  const clickable='button,a,input,select,summary,label,[data-action],[data-choice],[role="button"],canvas,.choice';

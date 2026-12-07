@@ -1,3 +1,10 @@
+# 1.82 · música também no fim de semana
+
+- A música parava no fim da semana e só voltava na segunda (regra da 0.69). Como o fim de semana agora é passeio pela cidade, ela ficava em silêncio por lá, e só se ouviam os sons ambientes.
+- Agora a música também toca no fim de semana, junto com os sons da cidade.
+  - Ela continua sumindo devagar no fim da sexta e fica em silêncio no relatório da semana.
+  - Quando volta, recomeça do início.
+
 # 1.81 · a impressora imprime a persona antes do quadro
 
 - Entre escolher a persona no Nexus e ver a folha no quadro, agora aparece a impressora do quarto imprimindo.
