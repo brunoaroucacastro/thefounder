@@ -1,0 +1,275 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Founder · HUD · 4 protótipos</title>
+<link rel="stylesheet" href="../../src/first-loop/pixel-font.css">
+<style>
+@import url("https://fonts.googleapis.com/css2?family=Nunito:wght@600;800&display=swap");
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#12131f;overflow:hidden}
+:root{--ink:#241d33;--ink2:#2a2133;--paper:#fff7ea;--line:#eadbc4;--navy:#1b1d31;--navy2:#24273f;--navy3:#2f3352;--rim:#3a3d5c;--y:#f2a93b;--y2:#c47d1f;--y3:#f0c33c;--g:#2f8a5f;--g2:#7ccf9c;--g3:#1f6b55;--r:#c2453f;--p:#6b4fd8;--gray:#8b8fa6;--gray2:#5b5470;--px:'Oficina',monospace;--tx:'Nunito',system-ui,sans-serif}
+#screen{position:absolute;left:0;top:0;width:1536px;height:800px;background:var(--navy);transform-origin:0 0;overflow:hidden;font-family:var(--px);color:var(--paper)}
+.room{position:absolute;left:439px;top:0;width:658px;height:800px;background:url(quarto.png) -275px -97px/1879px auto no-repeat;image-rendering:pixelated}
+.v{display:none}#screen[data-v=a] .va,#screen[data-v=b] .vb,#screen[data-v=c] .vc,#screen[data-v=d] .vd{display:block}
+svg{shape-rendering:crispEdges;display:block}
+[data-px]{flex:none}.pxi{display:inline-block;vertical-align:middle;image-rendering:pixelated}
+/* contorno de tinta + sombra dura */
+.box{background:var(--navy2);box-shadow:inset 0 0 0 2px var(--rim),0 0 0 3px var(--ink2),6px 6px 0 rgba(10,8,25,.55)}
+.paperbox{background:var(--paper);color:var(--ink);box-shadow:0 0 0 3px var(--ink2),5px 5px 0 rgba(10,8,25,.55)}
+.ol{text-shadow:2px 0 0 var(--ink2),-2px 0 0 var(--ink2),0 2px 0 var(--ink2),0 -2px 0 var(--ink2),3px 3px 0 var(--ink2)}
+.stamp{display:inline-grid;place-items:center;width:34px;height:34px;background:var(--y);color:var(--ink);font-size:20px;box-shadow:0 0 0 3px var(--ink2),3px 3px 0 var(--ink2)}
+.dlt{white-space:nowrap;position:absolute;font-size:15px;color:var(--g2);animation:up 2.6s steps(8) infinite}
+.dlt.neg{color:#ff8a80}
+@keyframes up{0%{transform:translateY(6px);opacity:0}15%{opacity:1;transform:translateY(0)}75%{opacity:1;transform:translateY(-6px)}100%{opacity:0;transform:translateY(-10px)}}
+.key{display:inline-grid;place-items:center;width:46px;height:32px;background:var(--paper);box-shadow:0 0 0 3px var(--ink2),0 4px 0 var(--ink2);cursor:pointer}
+.key.on{background:var(--y)}
+.key:active{transform:translateY(2px);box-shadow:0 0 0 3px var(--ink2),0 2px 0 var(--ink2)}
+.key.dark{background:var(--navy3)}
+/* avisos (comuns aos 4) */
+.toasts{position:absolute;left:24px;top:300px;width:262px}
+.toast{position:relative;display:flex;gap:10px;align-items:center;padding:9px 10px;margin-bottom:14px}
+.toast .ic{flex:none;display:grid;place-items:center;width:38px;height:38px;box-shadow:0 0 0 3px var(--ink2)}
+.toast b{display:block;font-size:13px;letter-spacing:.5px}
+.toast span{display:block;font:600 12px/1.3 var(--tx);color:#c9c3d8;margin-top:2px}
+.toast .now{position:absolute;right:8px;top:6px;font-size:9px;color:var(--gray)}
+.toast .bar{position:absolute;left:0;bottom:0;height:3px;background:var(--y)}
+.pins{display:flex;gap:12px;margin-top:6px}
+.pin{position:relative;display:grid;place-items:center;width:36px;height:36px}
+.pin i{position:absolute;right:-8px;top:-8px;font:normal 10px var(--px);font-style:normal;background:var(--r);color:var(--paper);padding:2px 4px;box-shadow:0 0 0 2px var(--ink2)}
+.pins small{align-self:center;font:600 11px var(--tx);color:var(--gray)}
+/* celular recolhido (comum aos 4) */
+.phone{position:absolute;right:86px;bottom:0;width:300px;height:236px;cursor:pointer}
+.phone .body{position:absolute;inset:8px 8px 0 8px;background:#1d1b26;box-shadow:0 0 0 4px var(--rim),0 0 0 8px var(--ink2);padding:22px 16px 0}
+.phone .spk{position:absolute;left:50%;top:9px;width:54px;height:5px;margin-left:-27px;background:var(--rim)}
+.phone .scr{height:100%;background:repeating-linear-gradient(0deg,#24273f 0 4px,#212439 4px 8px);box-shadow:inset 0 0 0 3px #0c0b12;padding:10px 14px}
+.phone .st{display:flex;justify-content:space-between;font-size:11px;color:#c9c3d8;margin-bottom:14px}
+.phone .apps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px 10px}
+.phone .app{height:44px;box-shadow:0 0 0 3px var(--ink2),3px 3px 0 #0c0b12;display:grid;place-items:center}
+.phone .badge{position:absolute;right:-6px;top:-6px;z-index:2;font-size:13px;background:var(--r);color:var(--paper);padding:4px 7px;box-shadow:0 0 0 3px var(--ink2),3px 3px 0 var(--ink2)}
+.gear{position:absolute;width:34px;height:34px;display:grid;place-items:center}
+/* troca de protótipo (some no print) */
+#sw{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);display:flex;gap:8px;z-index:9}
+#sw button{font:13px var(--px);padding:8px 12px;border:0;background:var(--paper);color:var(--ink);box-shadow:0 0 0 3px var(--ink2),0 4px 0 var(--ink2);cursor:pointer}
+#sw button.on{background:var(--y)}
+.shot #sw{display:none}
+
+/* ===== A · painel flutuante ===== */
+.a-tl{position:absolute;left:22px;top:22px;width:372px;padding:14px 16px 14px}
+.a-tl .co{display:flex;align-items:center;gap:12px;font-size:15px;letter-spacing:1px}
+.a-tl .cash{position:relative;margin:14px 0 12px;font-size:40px;color:var(--paper)}
+.a-tl .cash small{font-size:20px;color:var(--y);margin-right:6px}
+.a-tl .cash .dlt{left:250px;top:-6px}
+.a-tl .stats{display:flex;gap:10px}
+.a-tl .stats div{flex:1;position:relative;display:flex;align-items:center;gap:8px;background:var(--navy3);padding:8px 10px;box-shadow:0 0 0 2px var(--ink2)}
+.a-tl .stats b{font-size:18px}.a-tl .stats small{display:block;font:700 10px var(--tx);color:var(--gray)}
+.a-tl .stats .dlt{right:8px;top:-12px}
+.a-tr{position:absolute;right:22px;top:22px;display:flex;gap:16px;padding:14px 16px}
+.cal{width:78px;text-align:center}
+.cal i{display:block;font-style:normal;font-size:13px;background:var(--r);color:var(--paper);padding:5px 0}
+.cal b{display:block;font-size:36px;line-height:1;padding:6px 0 2px;color:var(--ink)}
+.cal u{display:block;text-decoration:none;font-size:12px;color:var(--ink);padding-bottom:6px}
+.a-tr .clk b{display:block;font-size:44px;line-height:1}
+.a-tr .clk small{display:block;font-size:12px;color:var(--y);margin:6px 0 12px;letter-spacing:1px}
+.a-tr .spd{display:flex;gap:10px}
+
+/* ===== B · cada coisa com identidade própria ===== */
+.b-sig{position:absolute;left:26px;top:26px;display:flex;align-items:center;gap:12px;font-size:17px;letter-spacing:1px}
+.b-sig .stamp{text-shadow:none}.b-sig em{font-style:normal;display:block;font:700 11px var(--tx);color:var(--gray);letter-spacing:0;text-shadow:none;margin-top:3px}
+.lcd{position:relative;background:var(--rim);padding:8px;box-shadow:0 0 0 3px var(--ink2),5px 5px 0 rgba(10,8,25,.55)}
+.lcd .glass{position:relative;background:#173a2c;box-shadow:inset 0 0 0 3px #0f2a1f;padding:6px 12px 4px;font-size:38px;color:var(--g2);letter-spacing:2px}
+.lcd .glass .ghost{position:absolute;left:12px;top:6px;color:#1f4d3a}
+.lcd .glass span{position:relative}
+.lcd .lab{position:absolute;left:10px;top:-14px;font-size:10px;color:var(--gray);background:var(--navy);padding:0 4px}
+.b-money{position:absolute;left:26px;top:88px}
+.b-money .dlt{right:6px;top:-20px}
+.b-badges{position:absolute;left:26px;top:178px;display:flex;gap:16px}
+.heart{position:relative;display:flex;align-items:center;gap:8px;background:var(--r);color:var(--paper);padding:7px 12px 7px 9px;font-size:17px;box-shadow:0 0 0 3px var(--ink2),4px 4px 0 rgba(10,8,25,.55)}
+.heart small{font:800 10px var(--tx);opacity:.85}
+.ticket{position:relative;display:flex;align-items:center;gap:8px;background:var(--paper);color:var(--ink);padding:7px 14px 7px 12px;font-size:17px;box-shadow:0 0 0 3px var(--ink2),4px 4px 0 rgba(10,8,25,.55);clip-path:polygon(0 0,100% 0,100% 35%,calc(100% - 6px) 35%,calc(100% - 6px) 65%,100% 65%,100% 100%,0 100%,0 65%,6px 65%,6px 35%,0 35%)}
+.ticket small,.heart small{font:800 10px var(--tx)}
+.heart .dlt,.ticket .dlt{right:-34px;top:-14px}
+.b-cal{position:absolute;right:300px;top:24px}
+.b-cal .rings{display:flex;justify-content:space-around;height:8px;margin-bottom:-4px;position:relative;z-index:2}
+.b-cal .rings i{width:6px;height:12px;background:var(--gray2);box-shadow:0 0 0 2px var(--ink2)}
+.b-clock{position:absolute;right:24px;top:24px;width:250px}
+.b-clock .bells{display:flex;justify-content:space-between;padding:0 18px;margin-bottom:-2px}
+.b-clock .bells i{width:34px;height:14px;background:var(--y);box-shadow:0 0 0 3px var(--ink2)}
+.b-clock .cbody{background:var(--y);padding:12px;box-shadow:0 0 0 3px var(--ink2),6px 6px 0 rgba(10,8,25,.55)}
+.b-clock .glass{font-size:44px;text-align:center;padding:6px 0 2px}
+.b-clock .glass .ghost{left:50%;transform:translateX(-50%)}.lcd .glass{white-space:nowrap}
+.b-clock .wk{display:flex;justify-content:space-between;font-size:11px;color:var(--ink);margin-top:8px}
+.b-keys{position:absolute;right:24px;top:170px;display:flex;gap:12px}
+
+/* ===== C · cantos ===== */
+.corner{position:absolute;top:0}
+.corner>svg{position:absolute;left:0;top:0}
+.c-tl{left:0;width:440px;height:230px}
+.c-tl .in{position:absolute;left:24px;top:18px}
+.c-tl .co{display:flex;align-items:center;gap:10px;font-size:14px;letter-spacing:1px}
+.c-tl .cash{position:relative;font-size:42px;margin:14px 0 0}
+.c-tl .cash small{font-size:20px;color:var(--y);margin-right:6px}
+.c-tl .cash .dlt{left:262px;top:0}
+.c-tl .stats{position:absolute;left:24px;top:150px;display:flex;gap:22px;font-size:18px}
+.c-tl .stats div{position:relative;display:flex;gap:8px;align-items:center}
+.c-tl .stats small{font:800 10px var(--tx);color:var(--gray);display:block}
+.c-tl .stats .dlt{right:-30px;top:-14px}
+.c-tr{right:0;width:400px;height:250px}
+.c-tr .in{position:absolute;right:24px;top:16px;text-align:right}
+.c-tr .day{font-size:15px;letter-spacing:1px;color:var(--y)}
+.c-tr .hr{font-size:52px;line-height:1.1}
+.c-tr .wk{font-size:12px;color:var(--gray)}
+.c-tr .spd{position:absolute;right:24px;top:184px;display:flex;gap:10px}
+.edge-toasts{position:absolute;left:0;top:300px}
+.etoast{position:relative;width:300px;height:62px;margin-bottom:12px}
+.etoast>svg{position:absolute;left:0;top:0}
+.etoast .t{position:absolute;left:66px;top:12px}
+.etoast .t b{display:block;font-size:13px;letter-spacing:.5px}
+.etoast .t span{display:block;font:600 12px/1.3 var(--tx);color:#c9c3d8}
+.etoast .ic{position:absolute;left:16px;top:13px;width:36px;height:36px;display:grid;place-items:center;box-shadow:0 0 0 3px var(--ink2)}
+.edge-pins{display:flex;flex-direction:column;gap:6px}
+.edge-pin{position:relative;width:62px;height:46px}
+.edge-pin>svg{position:absolute;left:0;top:0}
+.edge-pin .ic{position:absolute;left:12px;top:7px}
+.edge-pin i{position:absolute;left:44px;top:4px;font:normal 10px var(--px);background:var(--r);color:var(--paper);padding:2px 4px;box-shadow:0 0 0 2px var(--ink2)}
+
+/* ===== D · cantos com objetos ===== */
+.d-tl{left:0;width:430px;height:250px}
+.d-tl .co{position:absolute;left:22px;top:16px;display:flex;align-items:center;gap:10px;font-size:14px;letter-spacing:1px}
+.d-tl .lcd{position:absolute;left:22px;top:66px}
+.d-tl .lcd .dlt{right:6px;top:-20px}.d-tl .lcd .glass{font-size:30px}
+.d-tl .b-badges{left:22px;top:160px}
+.d-tr{right:0;width:420px;height:262px}
+.d-tr .b-cal{right:276px;top:22px}
+.d-tr .b-clock{right:22px;top:22px;width:236px}
+.d-tr .b-clock .bells{padding:0 10px;gap:8px;justify-content:center;margin-bottom:6px}
+.d-tr .b-clock .bells .key{width:44px;height:28px}
+.d-tr .hint{position:absolute;right:22px;top:206px;font:700 11px var(--tx);color:var(--gray)}
+</style></head><body>
+<div id="screen" data-v="a">
+ <div class="room"></div>
+
+ <!-- ======= A ======= -->
+ <div class="v va">
+  <div class="a-tl box">
+   <div class="co"><span class="stamp">A</span><span>AURORA STUDIO</span></div>
+   <div class="cash"><small>R$</small>30.000<em class="dlt">+R$ 89</em></div>
+   <div class="stats">
+    <div><span data-px="heart" data-s="3"></span><span><b>1.240</b><small>seguidores</small></span><em class="dlt">+12</em></div>
+    <div><span data-px="person" data-s="3"></span><span><b>86</b><small>clientes</small></span><em class="dlt">+1</em></div>
+   </div>
+  </div>
+  <div class="a-tr box">
+   <div class="cal paperbox"><i>MAR</i><b>02</b><u>SEG</u></div>
+   <div class="clk"><b>08:30</b><small>SEMANA 1</small>
+    <div class="spd"><span class="key" data-k="pause"></span><span class="key on" data-k="p1"></span><span class="key" data-k="p2"></span><span class="key" data-k="p3"></span><span class="key dark" data-k="gear"></span></div>
+   </div>
+  </div>
+  <div class="toasts" data-toasts="box"></div>
+ </div>
+
+ <!-- ======= B ======= -->
+ <div class="v vb">
+  <div class="b-sig ol"><span class="stamp">A</span><span>AURORA STUDIO<em>fones · desde 2026</em></span></div>
+  <div class="b-money lcd"><span class="lab">CAIXA</span><div class="glass"><span class="ghost">R$ 88.888</span><span>R$ 30.000</span></div><em class="dlt ol">+R$ 89</em></div>
+  <div class="b-badges">
+   <div class="heart"><span data-px="heartw" data-s="3"></span>1.240 <small>seguidores</small><em class="dlt ol">+12</em></div>
+   <div class="ticket"><span data-px="person" data-s="3"></span>86 <small>clientes</small><em class="dlt ol">+1</em></div>
+  </div>
+  <div class="b-cal"><div class="rings"><i></i><i></i></div><div class="cal paperbox"><i>MAR</i><b>02</b><u>SEG</u></div></div>
+  <div class="b-clock"><div class="bells"><i></i><i></i></div><div class="cbody"><div class="lcd"><div class="glass"><span class="ghost">88:88</span><span>08:30</span></div></div><div class="wk"><span>SEMANA 1</span><span>DIA ÚTIL</span></div></div></div>
+  <div class="b-keys"><span class="key" data-k="pause"></span><span class="key on" data-k="p1"></span><span class="key" data-k="p2"></span><span class="key" data-k="p3"></span><span class="key dark" data-k="gear"></span></div>
+  <div class="toasts" data-toasts="box"></div>
+ </div>
+
+ <!-- ======= C ======= -->
+ <div class="v vc">
+  <div class="corner c-tl" data-corner="tl">
+   <div class="in">
+    <div class="co"><span class="stamp">A</span><span>AURORA STUDIO</span></div>
+    <div class="cash"><small>R$</small>30.000<em class="dlt">+R$ 89</em></div>
+   </div>
+   <div class="stats">
+    <div><span data-px="heart" data-s="3"></span><span>1.240<small>seguidores</small></span><em class="dlt">+12</em></div>
+    <div><span data-px="person" data-s="3"></span><span>86<small>clientes</small></span><em class="dlt">+1</em></div>
+   </div>
+  </div>
+  <div class="corner c-tr" data-corner="tr">
+   <div class="in"><div class="day">SEG · 02 MAR</div><div class="hr">08:30</div><div class="wk">SEMANA 1</div></div>
+   <div class="spd"><span class="key" data-k="pause"></span><span class="key on" data-k="p1"></span><span class="key" data-k="p2"></span><span class="key" data-k="p3"></span><span class="key dark" data-k="gear"></span></div>
+  </div>
+  <div class="edge-toasts" data-toasts="edge"></div>
+ </div>
+
+ <!-- ======= D ======= -->
+ <div class="v vd">
+  <div class="corner d-tl" data-corner="tl2">
+   <div class="co"><span class="stamp">A</span><span>AURORA STUDIO</span></div>
+   <div class="lcd"><span class="lab">CAIXA</span><div class="glass"><span class="ghost">R$ 88.888</span><span>R$ 30.000</span></div><em class="dlt ol">+R$ 89</em></div>
+   <div class="b-badges">
+    <div class="heart"><span data-px="heartw" data-s="3"></span>1.240 <small>seguidores</small><em class="dlt ol">+12</em></div>
+    <div class="ticket"><span data-px="person" data-s="3"></span>86 <small>clientes</small><em class="dlt ol">+1</em></div>
+   </div>
+  </div>
+  <div class="corner d-tr" data-corner="tr2">
+   <div class="b-cal"><div class="rings"><i></i><i></i></div><div class="cal paperbox"><i>MAR</i><b>02</b><u>SEG</u></div></div>
+   <div class="b-clock"><div class="bells"><span class="key" data-k="pause"></span><span class="key on" data-k="p1"></span><span class="key" data-k="p2"></span><span class="key" data-k="p3"></span></div><div class="cbody"><div class="lcd"><div class="glass"><span class="ghost">88:88</span><span>08:30</span></div></div><div class="wk"><span>SEMANA 1</span><span>DIA ÚTIL</span></div></div></div>
+   <div class="hint">os botões do despertador mudam a velocidade</div>
+  </div>
+  <div class="edge-toasts" data-toasts="edge"></div>
+ </div>
+
+ <!-- celular recolhido (igual nos 4) -->
+ <div class="phone"><span class="badge">3</span><div class="body"><span class="spk"></span><div class="scr">
+  <div class="st"><span>AURORA</span><span>08:30</span></div>
+  <div class="apps"><span class="app" style="background:#e39a2d" data-px="bag" data-s="3"></span><span class="app" style="background:#2f8a5f" data-px="coin" data-s="3"></span><span class="app" style="background:#1f6b55" data-px="bank" data-s="3"></span><span class="app" style="background:#2f3352" data-px="person" data-s="3"></span><span class="app" style="background:#6b4fd8"></span><span class="app" style="background:#b5524a"></span><span class="app" style="background:#f2a93b"></span><span class="app" style="background:#7ccf9c"></span></div>
+ </div></div></div>
+
+ <div id="sw"><button data-v="a">A · PAINEL</button><button data-v="b">B · OBJETOS</button><button data-v="c">C · CANTOS</button><button data-v="d">D · CANTOS + OBJETOS</button></div>
+</div>
+<script>
+const PAL={k:'#241d33',y:'#f2a93b',Y:'#f0c33c',o:'#c47d1f',w:'#fff7ea',r:'#c2453f',g:'#2f8a5f',G:'#7ccf9c',b:'#6b4fd8',l:'#8b8fa6',n:'#2f3352',s:'#f0c39a',h:'#4a3020',a:'#c98f5a',A:'#8a5d3e',m:'#1f6b55'};
+const ART={
+ coin:["..kkkk..",".kyyyyk.","kyYwyyok","kyYyyyok","kyYyyyok","kyyyyyok",".kooook.","..kkkk.."],
+ heart:[".kk..kk.","krrkkrrk","krwrrrrk","krrrrrrk",".krrrrk.","..krrk..","...kk...","........"],
+ heartw:[".kk..kk.","kwwkkwwk","kwwwwwwk","kwwwwwwk",".kwwwwk.","..kwwk..","...kk...","........"],
+ person:["..kkkk..",".kssssk.",".kshshk.",".kssssk.","..kkkk..",".kbbbbk.","kbbbbbbk","kkkkkkkk"],
+ bag:["..kkkk..",".k....k.","kkkkkkkk","kwwwwwwk","kwwkkwwk","kwwwwwwk","kwwwwwwk","kkkkkkkk"],
+ bank:["...kk...","..kwwk..",".kwwwwk.","kkkkkkkk",".kwkwkw.",".kwkwkw.",".kwkwkw.","kkkkkkkk"],
+ up:["...kk...","..kGGk..",".kGGGGk.","kGGGGGGk","kkkGGkkk","..kGGk..","..kGGk..","..kkkk.."],
+ box:["kkkkkkkk","kaaaaaak","kkkkkkkk","kaaYYaak","kaaaaaak","kaaaaaak","kaaaaaak","kkkkkkkk"],
+ moon:["..kkkk..",".kYYkk..","kYYk....","kYYk....","kYYk....","kYYYk..k",".kYYYkkk","..kkkk.."],
+ star:["...kk...","..kyyk..","kkkyykkk","kyyyyyyk",".kyyyyk.",".kykkyk.","kyk..kyk","kk....kk"],
+ smile:[".kkkkkk.","kyyyyyyk","kykyykyk","kyyyyyyk","kykyykyk","kyykkyyk","kyyyyyyk",".kkkkkk."],
+ pause:["kk.kk","kk.kk","kk.kk","kk.kk","kk.kk","kk.kk","kk.kk"],
+ p1:["k....","kk...","kkk..","kkkk.","kkk..","kk...","k...."],
+ gear:["...ww...",".w.ww.w.","..wwww..","www..www","www..www","..wwww..",".w.ww.w.","...ww..."]
+};
+ART.p2=ART.p1.map(r=>r+'.'+r);ART.p3=ART.p1.map(r=>r+'.'+r+'.'+r);
+function px(rows,s){const w=rows[0].length,h=rows.length;let r='';rows.forEach((row,y)=>[...row].forEach((c,x)=>{if(PAL[c])r+='<rect x="'+x+'" y="'+y+'" width="1" height="1" fill="'+PAL[c]+'"/>';}));return '<svg class="pxi" width="'+w*s+'" height="'+h*s+'" viewBox="0 0 '+w+' '+h+'">'+r+'</svg>';}
+document.querySelectorAll('[data-px]').forEach(e=>e.insertAdjacentHTML('afterbegin',px(ART[e.dataset.px],+e.dataset.s||3)));
+document.querySelectorAll('[data-k]').forEach(e=>e.innerHTML=px(ART[e.dataset.k],2));
+// avisos
+const T=[{ic:'up',bg:'#2f8a5f',t:'+10% PRODUTIVIDADE',s:'Caio pegou o ritmo hoje',bar:.7,c:'#7ccf9c'},{ic:'box',bg:'#e39a2d',t:'ESTOQUE BAIXO',s:'Só 4 fones na prateleira',bar:.35,c:'#f2a93b'}];
+const P=[{ic:'smile',bg:'#f2a93b',n:2},{ic:'star',bg:'#6b4fd8',n:1},{ic:'moon',bg:'#2f3352',n:1}];
+function icon(o,s){return '<span class="ic" style="background:'+o.bg+'">'+px(ART[o.ic],s||3)+'</span>';}
+document.querySelectorAll('[data-toasts=box]').forEach(el=>el.innerHTML=T.map(o=>'<div class="toast box">'+icon(o)+'<div><b style="color:'+o.c+'">'+o.t+'</b><span>'+o.s+'</span></div><em class="now">AGORA</em><i class="bar" style="width:'+o.bar*100+'%"></i></div>').join('')+'<div class="pins">'+P.map(o=>'<span class="pin box" style="background:'+o.bg+'">'+px(ART[o.ic],3)+'<i>'+o.n+'</i></span>').join('')+'<small>guardados</small></div>');
+// formas em degrau
+function stepPoly(pts){return pts.map(p=>p.join(',')).join(' ');}
+function shape(w,h,pts,trim){const p=stepPoly(pts);return '<svg width="'+(w+8)+'" height="'+(h+8)+'" viewBox="-2 -2 '+(w+8)+' '+(h+8)+'"><polygon points="'+p+'" fill="rgba(10,8,25,.55)" transform="translate(6,6)"/><polygon points="'+p+'" fill="#24273f" stroke="#241d33" stroke-width="7" stroke-linejoin="miter"/><polygon points="'+p+'" fill="#24273f" stroke="'+trim+'" stroke-width="3" stroke-linejoin="miter"/></svg>';}
+const SH={
+ tl:[440,230,[[-20,-20],[430,-20],[430,104],[398,104],[398,136],[330,136],[330,196],[290,196],[290,226],[-20,226]]],
+ tr:[400,250,[[-20,-20],[420,-20],[420,250],[200,250],[200,226],[150,226],[150,170],[120,170],[120,120],[96,120],[96,-20]]],
+ tl2:[430,250,[[-20,-20],[426,-20],[426,58],[396,58],[396,150],[354,150],[354,214],[320,214],[320,246],[-20,246]]],
+ tr2:[420,262,[[-20,-20],[440,-20],[440,240],[248,240],[248,196],[160,196],[160,170],[10,170],[10,-20]]]
+};
+document.querySelectorAll('[data-corner]').forEach(el=>{const [w,h,pts]=SH[el.dataset.corner];const right=el.dataset.corner.startsWith('tr');const pp=right?pts.map(([x,y])=>[w-x,y]):pts;el.insertAdjacentHTML('afterbegin',shape(w,h,pp,'#f2a93b'));});
+function edgeShape(w,h){return shape(w,h,[[-20,0],[w-12,0],[w-12,8],[w,8],[w,h-8],[w-12,h-8],[w-12,h],[-20,h]],'#3a3d5c');}
+document.querySelectorAll('[data-toasts=edge]').forEach(el=>el.innerHTML=T.map(o=>'<div class="etoast">'+edgeShape(290,56)+icon(o)+'<div class="t"><b style="color:'+o.c+'">'+o.t+'</b><span>'+o.s+'</span></div></div>').join('')+'<div class="edge-pins">'+P.map(o=>'<div class="edge-pin">'+edgeShape(56,40)+'<span class="ic" style="position:absolute;left:12px;top:6px">'+px(ART[o.ic],3)+'</span><i>'+o.n+'</i></div>').join('')+'</div>');
+// troca e escala
+const scr=document.getElementById('screen');
+function setV(v){scr.dataset.v=v;document.querySelectorAll('#sw button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));}
+document.getElementById('sw').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setV(b.dataset.v);});
+addEventListener('keydown',e=>{const m={1:'a',2:'b',3:'c',4:'d'}[e.key];if(m)setV(m);});
+function fit(){const s=Math.min(innerWidth/1536,innerHeight/800);scr.style.transform='scale('+s+')';scr.style.left=((innerWidth-1536*s)/2)+'px';scr.style.top=((innerHeight-800*s)/2)+'px';}
+addEventListener('resize',fit);fit();
+const h=location.hash.slice(1).split('-');if(h[0])setV(h[0]);else setV('a');if(h[1]==='shot')document.body.classList.add('shot');
+document.querySelectorAll('.key').forEach(k=>k.addEventListener('click',()=>{if(k.dataset.k==='gear')return;k.parentNode.querySelectorAll('.key').forEach(x=>x.dataset.k!=='gear'&&x.classList.remove('on'));k.classList.add('on');}));
+</script></body></html>
