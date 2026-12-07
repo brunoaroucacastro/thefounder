@@ -1,3 +1,25 @@
+# 1.79 · luz do quarto por células (protótipo)
+
+- Causa do holofote da 1.77: `LUZ.ring` carimbava duas elipses fixas em degrau (luminária 46×32 px e tela 26×18 px) bem em cima da cadeira, e `LUZ.pass` escurecia todo o resto por igual. Isso fazia a vinheta circular em volta do personagem.
+- Novo `LightingSystem.Grid` em lighting.js. A luz se espalha por uma grade de células, com os princípios do claude-pxl (MIT); nenhum código dele foi copiado.
+  - Ela começa em cada fonte e perde força a cada célula.
+  - Ela atravessa móveis só em parte e não sai pelas paredes. As fontes se somam por máximo, e o ambiente noturno é um piso igual em todo o quarto.
+- Fontes reais do quarto:
+  - luminária da mesa (quente);
+  - tela do computador (fria);
+  - luar pela janela (frio, só à noite e com a cortina aberta);
+  - lâmpadas do varal.
+  Nenhuma luz segue o personagem.
+- Bloqueiam a luz em parte: estante, gaveteiro, criado-mudo, cabeceira e as caixas de estoque. O que fica fora do quarto é parede cheia.
+- Composição sem multiplicar RGB: o nível de luz vira um degrau de 0 a 8, com dithering só onde há luz local. Cada pixel desce dentro da família do próprio material, como na tabela da 1.77. Tela, cúpula acesa, vidro da janela e lâmpadas mantêm a cor própria.
+- Testei grades de 2, 4 e 8 px. A de 8 px perde o recorte da estante, e a de 2 px fica quase igual à de 4 px. Ficou a de 4 px.
+- Depuração no quarto:
+  - L alterna A (sem luz), B (ambiente), C (+ fontes) e D (+ oclusão);
+  - G troca a grade (2, 4, 8 px);
+  - M mostra o mapa de luz.
+- No teste headless, o quarto à noite rodou a 60 FPS. A propagação fica em cache e só é refeita quando muda a geometria (caixas, cortina) ou a força de uma fonte.
+- Prints em docs/paleta/quarto-luz-*.png. O escritório e a rua continuam como estavam.
+
 # 1.78 · iluminação 2D da cidade (protótipo)
 
 - Novo módulo `LightingSystem` (src/first-loop/lighting.js), separado do resto. Ele só vale na rua da cidade; o quarto e os interiores continuam com a luz da 1.77.

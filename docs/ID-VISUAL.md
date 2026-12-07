@@ -89,7 +89,9 @@ Num personagem cada parte segue o próprio material (a roupa pode usar o tom esc
 
 ### 3.6 Luz e sombra
 
-Quarto e interiores: `LUZ` em world.js e town.js (1.77).
+Quarto: `LightingSystem.Grid` em lighting.js (1.79, protótipo em aprovação). A luz se espalha por células a partir das fontes reais (luminária, tela, janela, varal). Móveis altos seguram parte da luz e paredes seguram tudo. O nível de luz vira degraus do material, nunca um círculo pintado por cima, e telas e lâmpadas mantêm a cor própria.
+
+Escritório e interiores da cidade: `LUZ` em world.js e town.js (1.77).
 1. Forma: cada material usa claro, principal e escuro da própria família (topo, face, sombra). Nada de misturar com preto ou branco.
 2. Sombra projetada no chão com o tom escuro do material do chão; ela se alonga no fim da tarde.
 3. Noite: cada material desce um degrau e esfria com azul-noite; luz artificial em anéis que devolvem os tons de dia.

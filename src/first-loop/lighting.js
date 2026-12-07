@@ -138,3 +138,79 @@ const LightingSystem=window.LightingSystem=(()=>{
  const badge=()=>performance.now()<badgeT?'Luz '+NAME[mode]+' · tecla L alterna':'';
  return {render,capture,tag,cycle,setMode,mode:()=>mode,badge,NAME};
 })();
+
+/* LightingSystem.Grid (1.79): luz por células para cenas fechadas (começa pelo quarto).
+   Adaptado dos princípios do claude-pxl (MIT, crsolver), sem usar o código nem a DSL dele:
+   - a cena vira uma grade de células (2, 4 ou 8 px); célula sólida quando a maioria dos pixels bloqueia;
+   - cada fonte espalha luz por Dijkstra de máximo: no ar perde cell/r por passo (diagonal ×√2); em sólido guarda keep^passo,
+     keep=(1-bloqueio)^(cell/8), então a profundidade do bloqueio não depende do tamanho da célula; abaixo de 0.02 a luz para;
+   - diagonal não atravessa quina com os dois vizinhos sólidos, então não há vazamento por parede;
+   - as fontes se combinam por máximo (não soma) e o ambiente é um piso de luz igual em toda a cena.
+   Composição própria do jogo (não multiplica RGB): o nível de luz de cada pixel vira um degrau (0 a 8, com dithering Bayer só onde há luz local)
+   e o tom do pixel desce dentro da família do próprio material (tabela LUZ do world.js); luz quente ou fria só tinge de leve.
+   Pixels marcados como sem luz (telas, cúpula, vidro da janela, lâmpadas) ficam com a cor original. */
+LightingSystem.Grid=(()=>{
+ const SQ2=Math.SQRT2,CUT=.02,BAY=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5];
+ const D8=[[1,0,1],[-1,0,1],[0,1,1],[0,-1,1],[1,1,SQ2],[1,-1,SQ2],[-1,1,SQ2],[-1,-1,SQ2]];
+ function spread(gw,gh,solid,keep,seeds,start,air){const best=new Float64Array(gw*gh),hv=[],hi=[];
+  const swap=(a,b)=>{let t=hv[a];hv[a]=hv[b];hv[b]=t;t=hi[a];hi[a]=hi[b];hi[b]=t;};
+  const push=(v,i)=>{hv.push(v);hi.push(i);let c=hv.length-1;while(c>0){const p=(c-1)>>1;if(hv[p]>=hv[c])break;swap(p,c);c=p;}};
+  const pop=()=>{const v=hv[0],i=hi[0],lv=hv.pop(),li=hi.pop();if(hv.length){hv[0]=lv;hi[0]=li;let c=0;for(;;){const l=2*c+1,r=l+1;let m=c;if(l<hv.length&&hv[l]>hv[m])m=l;if(r<hv.length&&hv[r]>hv[m])m=r;if(m===c)break;swap(m,c);c=m;}}P.v=v;P.i=i;},P={v:0,i:0};
+  for(const s of seeds)if(s>=0&&s<best.length&&start>best[s]){best[s]=start;push(start,s);}
+  while(hv.length){pop();const v=P.v,i=P.i;if(v<best[i])continue;const x=i%gw,y=(i/gw)|0;
+   for(const [dx,dy,k] of D8){const nx=x+dx,ny=y+dy;if(nx<0||ny<0||nx>=gw||ny>=gh)continue;if(dx&&dy&&solid[y*gw+nx]&&solid[ny*gw+x])continue;
+    const j=ny*gw+nx;let nv=v-air*k;if(solid[j])nv=Math.min(nv,v*Math.pow(keep[j],k));if(nv>best[j]&&nv>CUT){best[j]=nv;push(nv,j);}}}
+  return best;}
+ function create(w,h){
+  const S={w,h,cell:4,mode:'D',map:false,amb:1,lights:[],gain:[1,.9,1],geo:'',
+   blk:new Float32Array(w*h),wall:new Uint8Array(w*h),cls:new Uint8Array(w*h),unlit:new Uint8Array(w*h),
+   fields:new Map(),gridKey:'',grid:null,stKey:'',ST:new Uint8Array(w*h),LVP:new Float32Array(w*h),maps:[],mapKey:'',ms:0};
+  // geometria: retângulos de pixel com bloqueio (0 a 1), parede (bloqueia também sem oclusão de móveis), classe de superfície e "sem luz"
+  S.geometry=(sig,fill)=>{if(sig===S.geo)return;S.geo=sig;S.blk.fill(0);S.wall.fill(0);S.cls.fill(0);S.unlit.fill(0);
+   const rect=(x,y,ww,hh,o)=>{x=Math.round(x);y=Math.round(y);const x1=Math.min(w,x+Math.round(ww)),y1=Math.min(h,y+Math.round(hh));
+    for(let j=Math.max(0,y);j<y1;j++)for(let i=Math.max(0,x);i<x1;i++){const p=j*w+i;if(o.block!==undefined){S.blk[p]=o.block;S.wall[p]=o.wall?1:0;}if(o.cls!==undefined)S.cls[p]=o.cls;if(o.unlit!==undefined)S.unlit[p]=o.unlit?1:0;}};
+   fill({rect});S.fields.clear();S._cc={};S.gridKey='';S.stKey='';};
+  function cells(occl){const c=S.cell,gw=Math.ceil(w/c),gh=Math.ceil(h/c),solid=new Uint8Array(gw*gh),keep=new Float32Array(gw*gh);
+   for(let gy=0;gy<gh;gy++)for(let gx=0;gx<gw;gx++){let n=0,t=0,b=0;
+    for(let j=gy*c;j<Math.min(h,gy*c+c);j++)for(let i=gx*c;i<Math.min(w,gx*c+c);i++){const p=j*w+i;t++;const bl=occl||S.wall[p]?S.blk[p]:0;if(bl>0){n++;b+=bl;}}
+    const k=gy*gw+gx;if(n*2>=t&&n){solid[k]=1;keep[k]=Math.pow(1-Math.min(.999,b/n),c/8);}}
+   return {gw,gh,solid,keep};}
+  function field(L,occl){const c=S.cell,key=[S.geo,c,occl?1:0,L.id,L.x,L.y,L.r,L.power,(L.seeds||[]).length].join('|');let f=S.fields.get(key);if(f)return f;
+   const ck=c+(occl?'o':'n'),G=(S._cc||(S._cc={}))[ck]||(S._cc[ck]=cells(occl)),pts=L.seeds||[[L.x,L.y]];
+   f=spread(G.gw,G.gh,G.solid,G.keep,pts.map(([x,y])=>Math.floor(y/c)*G.gw+Math.floor(x/c)),L.power,c/L.r);S.fields.set(key,f);return f;}
+  S.setCell=c=>{if(c!==S.cell){S.cell=c;S.gridKey='';S.stKey='';}};
+  // combinação por célula: máximo entre fontes (com suavização 1-(1-f)^2) e piso de ambiente
+  function grid(){const c=S.cell,gw=Math.ceil(w/c),gh=Math.ceil(h/c),occl=S.mode==='D',on=S.lights.filter(L=>L.on&&L.power>0);
+   const key=[S.geo,c,S.mode,on.map(L=>L.id+':'+L.power.toFixed(2)).join(',')].join('|');if(S.gridKey===key)return S.grid;
+   const LV=new Float32Array(gw*gh),TK=new Uint8Array(gw*gh);
+   if(S.mode==='C'||S.mode==='D')for(const L of on){const f=field(L,occl);for(let k=0;k<f.length;k++){const v0=f[k];if(v0<=0)continue;const v=(v0>=1?v0:1-(1-v0)*(1-v0));if(v>LV[k]){LV[k]=v;TK[k]=L.cool?2:1;}}}
+   S.ms++;S.gridKey=key;S.stKey='';return S.grid={gw,gh,LV,TK};}
+  // estado de cada pixel: degrau de escuro (0..8), degrau de tinta da luz (0..3) e se a luz é fria; 255 = pixel sem luz
+  function states(){const G=grid(),c=S.cell,amb=S.amb,key=S.gridKey+'|'+amb.toFixed(3);if(S.stKey===key)return;S.stKey=key;
+   const {gw,gh,LV,TK}=G,ST=S.ST,LVP=S.LVP,nbA=Math.round((1-amb)*8);
+   for(let y=0;y<h;y++){const fy=Math.max(0,Math.min(gh-1,(y+.5)/c-.5)),y0=fy|0,y1=Math.min(gh-1,y0+1),ty=fy-y0;
+    for(let x=0;x<w;x++){const p=y*w+x,fx=Math.max(0,Math.min(gw-1,(x+.5)/c-.5)),x0=fx|0,x1=Math.min(gw-1,x0+1),tx=fx-x0;
+     const a=LV[y0*gw+x0]+(LV[y0*gw+x1]-LV[y0*gw+x0])*tx,b=LV[y1*gw+x0]+(LV[y1*gw+x1]-LV[y1*gw+x0])*tx,lv=a+(b-a)*ty;
+     const loc=Math.max(0,lv-amb)*S.gain[S.cls[p]]||0,level=Math.min(1,amb+loc);LVP[p]=level;
+     if(S.unlit[p]){ST[p]=255;continue;}
+     const t1=(BAY[(y&3)*4+(x&3)]+.5)/16,t2=(BAY[((y+2)&3)*4+((x+1)&3)]+.5)/16,fr=amb<1?Math.min(1,loc/(1-amb)):0,nb=Math.min(nbA,Math.floor(nbA*(1-fr)+t1)),ring=Math.min(3,Math.floor(fr*3+t2));
+     ST[p]=nb<<3|ring<<1|(TK[Math.round(fy)*gw+Math.round(fx)]===2?1:0);}}}
+  // composição: troca o tom de cada pixel dentro da família do material (tone vem da cena); cache por estado e cor
+  S.compose=(ctx,tone,toneKey)=>{if(S.mode==='A')return;if(S.amb>=.999&&S.mode==='B')return;states();
+   if(S.mapKey!==toneKey){S.maps=[];S.mapKey=toneKey;}
+   const id=ctx.getImageData(0,0,w,h),u=new Uint32Array(id.data.buffer),ST=S.ST;
+   // mapa de luz para depuração: cinza = nível; quente puxa para âmbar, fria para azul; pixels sem luz em rosa
+   if(S.map){const LVP=S.LVP;for(let p=0;p<u.length;p++){const v=LVP[p]*255,st=ST[p];let r=v,g=v,b=v;
+     if(st===255){r=255;g=120;b=200;}else if(((st>>1)&3)>0){if(st&1){r=v*.7;g=v*.86;}else{g=v*.86;b=v*.6;}}
+     u[p]=((255<<24)|Math.round(r)|(Math.round(g)<<8)|(Math.round(b)<<16))>>>0;}
+    ctx.putImageData(id,0,0);return;}
+   let lastIn=-1,lastSt=-1,lastOut=0;
+   for(let p=0,L=u.length;p<L;p++){const st=ST[p];if(st===255)continue;const px=u[p];if(px<16777216)continue;
+    if(px===lastIn&&st===lastSt){u[p]=lastOut;continue;}
+    const mp=S.maps[st]||(S.maps[st]=new Map()),k=px&16777215;let o=mp.get(k);
+    if(o===undefined){const v=tone(px&255,(px>>8)&255,(px>>16)&255,(st>>3)/8,(st>>1)&3,st&1);o=v[0]|(v[1]<<8)|(v[2]<<16);if(mp.size>40000)mp.clear();mp.set(k,o);}
+    lastIn=px;lastSt=st;lastOut=((px&4278190080)|o)>>>0;u[p]=lastOut;}
+   ctx.putImageData(id,0,0);};
+  return S;}
+ return {create};
+})();
