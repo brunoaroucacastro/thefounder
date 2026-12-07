@@ -18,29 +18,89 @@ Se algo novo não passa no checklist do fim, não está pronto.
 - Emoji só como apoio pequeno dentro de texto. Nunca como ícone principal de um objeto, de um app ou de um botão novo.
 - Personagens e retratos finais o Bruno desenha à mão. O código desenha só sprites pequenos, cenário e objetos.
 
-## 3. Paleta
+## 3. Sistema de cores
 
-Use estes valores. Cor nova só se não houver uma parecida aqui.
+O sistema completo, com amostras e o inventário de cada cor do código, está em `docs/paleta/index.html`.
+Ele está sendo implantado por etapas: HUD e telas, quarto, cidade, personagens e objetos, e por último a luz.
+Até cada etapa ser aprovada, o código daquela parte ainda usa as cores antigas.
 
-| Papel | Cor |
+A paleta principal é a regra dominante, não uma prisão. Uma cor de fora só entra quando tem função clara e vai para a camada certa.
+
+### 3.1 Paleta principal · 30 cores (identidade do universo)
+
+| Família | Claro | Principal | Escuro | Para quê |
+|---|---|---|---|---|
+| Azul céu | `#9AD7FF` | `#41ADFB` | `#1676B9` | céu, água, informação |
+| Verde folha | `#C3D65A` | `#88A51B` | `#526B0D` | vegetação e árvores |
+| Verde limão | `#F2EE83` | `#DFDC21` | `#A7A51A` | grama, flores, detalhes vivos |
+| Amarelo solar | `#FFD477` | `#F4AB2D` | `#C87516` | sol, luz, ação e alerta |
+| Terracota | `#F49A70` | `#DD5D2D` | `#9F3C20` | telhados, tijolos, decoração |
+| Creme | `#FFF5DF` | `#F3E3BD` | `#D2B98C` | paredes, papel, fundos claros |
+| Madeira | `#B58A61` | `#7E5536` | `#4B3020` | móveis, cercas, estruturas |
+| Turquesa | `#83C4D6` | `#3983A3` | `#20566F` | água, veículos, tecnologia |
+| Verde musgo | `#84917A` | `#3F4C3A` | `#263027` | sombras de folhagem, estruturas |
+| Areia | `#D7C79A` | `#AC9965` | `#75613D` | caminhos, terra, pedra quente |
+
+Tom claro: luz e superfícies ao sol. Principal: objetos, personagens, construções. Escuro: sombra, profundidade, contorno.
+Nada de preto puro nem branco puro. Terracota e amarelo são pontos de interesse, não fundo.
+
+### 3.2 Complementares
+
+| Família | Claro | Principal | Escuro | Para quê |
+|---|---|---|---|---|
+| Azul-noite | `#46516F` | `#252D49` | `#151B30` | HUD, celular, computadores, painéis, texto forte |
+| Vermelho | `#F29A91` | `#D6534F` | `#913735` | erro, prejuízo, perigo |
+| Roxo | `#C9ACDD` | `#9876B7` | `#60456F` | tecidos e decoração |
+| Cinza | `#D5D9D8` | `#929C9D` | `#505C60` | metal, pedra fria, texto apagado |
+| Dourado | `#F5D99A` | `#C99B4B` | `#805C2D` | ouro, troféus, cabelo |
+| Rosa | `#F5C1C4` | `#D98596` | `#934E65` | flores, tecidos, pôr do sol |
+
+O azul-noite é parte da identidade: interface escura contra um mundo vibrante.
+
+### 3.3 Funcionais (significado na interface, nunca decoração)
+
+| Significado | Cor |
 |---|---|
-| Tinta (contorno, texto forte) | `#241d33` · `#1d1b26` · `#2a2133` |
-| Papel / cartão | `#fff7ea` · `#fffdf8` |
-| Linha clara em papel | `#eadbc4` · `#d9c4a3` |
-| Noite / fundo da interface | `#1b1d31` · `#24273f` · `#2f3352` |
-| Amarelo de ação | `#f2a93b` (sombra `#c47d1f`, `#9c5f14`) · `#f0c33c` |
-| Verde bom / dinheiro | `#2f8a5f` · `#7ccf9c` · `#1f6b55` |
-| Vermelho ruim | `#c2453f` |
-| Roxo produto | `#6b4fd8` |
-| Cinza apagado | `#8b8fa6` · `#5b5470` |
-| Madeira | `#c98f5a` · `#b47d4c` · `#8a5d3e` · `#5a3a28` |
-| Pele / cabelo (sprites) | `#f0c39a` · `#4a3020` |
+| Sucesso, dinheiro, confirmação | Verde funcional `#A5E6B5` · `#48B875` · `#267347` |
+| Produto e categorias especiais | Roxo funcional `#C4AEFF` · `#8969DB` · `#513A9B` |
+| Erro, prejuízo, perigo | Vermelho `#D6534F` |
+| Atenção, alerta e ação | Amarelo solar `#F4AB2D` |
+| Informação | Azul céu `#41ADFB` |
+
+As cores da natureza e as funcionais não se misturam: o verde do dinheiro não é o verde da árvore, e terracota (identidade) não substitui vermelho (significado).
+
+### 3.4 Peles (base, não limite)
+
+Clara `#F6D9BD` · `#E8B991` · `#BC8662`. Média `#DFA77E` · `#BB805A` · `#865337`. Escura `#A96F50` · `#754630` · `#492D25`.
+Um personagem pode ganhar um tom extra quando precisar. Cabelo usa principalmente madeira, terracota e dourado.
+
+### 3.5 Contornos por material (nunca preto)
+
+| Contorno | Onde |
+|---|---|
+| Madeira escuro `#4B3020` | madeira, coisas quentes, pele e cabelo dos personagens |
+| Musgo escuro `#263027` | vegetação |
+| Azul-noite escuro `#151B30` | interface e tecnologia |
+| Areia escuro `#75613D` | pedra quente, terra, caminhos |
+| Cinza escuro `#505C60` | pedra fria, metal, óculos |
+
+O contorno separa e dá profundidade; não é obrigatório em cada pixel. Em área iluminada, contorno seletivo ou nenhum.
+Num personagem cada parte segue o próprio material (a roupa pode usar o tom escuro do próprio tecido).
+
+### 3.6 Luz e sombra (proposta em validação)
+
+Não aplicar um filtro de cor sobre o cenário inteiro. Em vez disso:
+1. Forma: cada material usa claro, principal e escuro da própria família (topo, face, sombra). Nada de misturar com preto ou branco.
+2. Sombra projetada no chão com o tom escuro do material do chão; ela se alonga no fim da tarde.
+3. A hora do dia troca os tons: tarde puxa os topos para amarelo solar claro; noite desce um degrau e esfria as sombras com azul-noite, em degraus a cada 15 minutos de jogo.
+4. Véu noturno leve (cerca de 15%), só para dar unidade.
+5. Luz artificial em 3 anéis em degrau que devolvem os tons de dia e esquentam com amarelo solar claro; telas emitem azul céu claro.
 
 ## 4. Formas
 
 - **Canto reto.** `border-radius: 0`. Se precisar de canto "redondo", faça em degrau de pixel (`clip-path` em escada), nunca curva lisa.
-- **Contorno de tinta** de 2 a 4 px (`#241d33`).
-- **Sombra dura e deslocada**: `0 0 0 3px #2a2133, 6px 6px 0 rgba(10,8,25,.45)`. Nunca sombra com desfoque.
+- **Contorno** de 2 a 4 px escolhido pelo material (ver 3.5). Na interface, azul-noite escuro `#151B30`.
+- **Sombra dura e deslocada**: `0 0 0 3px #151B30, 6px 6px 0 rgba(21,27,48,.55)`. Nunca sombra com desfoque.
 - **Sem brilho:** nada de gradiente lustroso, vidro, reflexo, gloss ou glassmorphism. Gradiente só em 2 ou 3 faixas sólidas, como pixel art faria.
 - Barras de progresso são blocos ou quadradinhos, com contorno.
 
@@ -53,20 +113,20 @@ Use estes valores. Cor nova só se não houver uma parecida aqui.
 
 ## 6. Botões e interação
 
-- Botão principal: amarelo `#f2a93b`, texto em tinta, borda 2 px de tinta, sombra `0 3px 0` de tinta. Ao apertar, desce 2 px.
-- Botão secundário: papel com a mesma borda e sombra.
+- Botão principal: amarelo solar `#F4AB2D`, texto em azul-noite `#252D49`, borda 2 px azul-noite escuro, sombra `0 3px 0` azul-noite escuro. Ao apertar, desce 2 px.
+- Botão secundário: creme claro `#FFF5DF` com a mesma borda e sombra.
 - Desabilitado: mesma forma, opacidade menor.
 - Som curto em cada clique de objeto (`FX.play`), no estilo foley/8-bit que já existe.
 
 ## 7. Personagens e cena
 
-- O boneco não olha para a câmera para "mostrar" algo ao jogador. Ações são discretas: um celular é **um pixelzinho preto na mão dele**, e ele continua de costas, sentado na mesa.
+- O boneco não olha para a câmera para "mostrar" algo ao jogador. Ações são discretas: um celular é **um pixelzinho escuro (azul-noite) na mão dele**, e ele continua de costas, sentado na mesa.
 - Objetos clicáveis do quarto respondem no próprio mundo (gato mia, cortina fecha, boneco anda até a porta).
-- Luz quente no quarto; a noite escurece a cena, não a interface.
+- Luz quente no quarto; a noite muda os tons da cena (ver 3.6), não a interface.
 
 ## 8. O celular
 
-- Aparelho em pixel art: corpo preto de tinta (`#1d1b26`) com contorno, cantos em degrau, um alto-falante de pixel e um botão quadrado embaixo. Nada que lembre iPhone ou outra marca.
+- Aparelho em pixel art: corpo azul-noite escuro (`#151B30`) com contorno, cantos em degrau, um alto-falante de pixel e um botão quadrado embaixo. Nada que lembre iPhone ou outra marca.
 - Ele ocupa a área livre ao lado do quarto, grande, quase da altura da tela.
 - A interface dentro dele segue este manual: Oficina, paleta do jogo, cantos retos, contornos e sombra dura.
 - Cada app tem um ícone em pixel art e uma cor da paleta como identidade. O cabeçalho de cada app é uma faixa sólida dessa cor com o nome em Oficina.
@@ -79,9 +139,10 @@ Use estes valores. Cor nova só se não houver uma parecida aqui.
 ## Checklist antes de entregar
 
 1. Está em pixel (sem curva lisa, sem desfoque, sem brilho)?
-2. As cores saíram da paleta?
+2. As cores saíram do sistema de cores (3.1 a 3.4), na camada certa (identidade, complementar, funcional ou pele)?
 3. Títulos, botões e números estão em Oficina?
-4. Tem contorno de tinta e sombra dura?
+4. O contorno segue o material (3.5), nunca preto, e a sombra é dura?
 5. Os ícones novos são pixel art, não emoji?
 6. Parece um objeto do mundo do jogo, e não um app real colado?
 7. O personagem continua natural na cena?
+8. A luz muda tons por material, sem filtro de cor sobre tudo?

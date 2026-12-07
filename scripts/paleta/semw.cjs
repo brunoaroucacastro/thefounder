@@ -3,7 +3,8 @@ module.exports=function(lab,TOK){
  const pick=(fam,L)=>{const c=TOK.filter(t=>t.fam===fam);let b=c[0];for(const t of c)if(Math.abs(t.lab[0]-L)<Math.abs(b.lab[0]-L))b=t;return b;};
  return function world(hex,role){const [L,a,b]=lab(hex),C=Math.hypot(a,b),h=(Math.atan2(b,a)*180/Math.PI+360)%360;let fam,why;
   const skin=role==='chars'&&h>40&&h<70&&C>5&&C<13&&L>40;
-  if(skin){const t=TOK.filter(t=>/^Pele/.test(t.fam));let bb=t[0];for(const x of t)if(Math.hypot(x.lab[0]-L,x.lab[1]-a,x.lab[2]-b)<Math.hypot(bb.lab[0]-L,bb.lab[1]-a,bb.lab[2]-b))bb=x;return {t:bb,why:'pele'};}
+  if(skin){const t=TOK.filter(t=>/^Pele/.test(t.fam));let bb=t[0];const dd=x=>Math.hypot(x.lab[0]-L,x.lab[1]-a,x.lab[2]-b);for(const x of t)if(dd(x)<dd(bb))bb=x;if(dd(bb)>6)return {t:{hex:hex,fam:'Pele',tone:'variação extra',lab:[L,a,b]},why:'pele: variação mantida',keep:1};return {t:bb,why:'pele'};}
+  if(role==='chars'&&L<32){const t=TOK.find(t=>t.fam==='Madeira'&&t.tone==='escuro');return {t,why:'contorno / detalhe escuro do personagem'};}
   if(L<40&&C<10&&(h>200&&h<330||C<4)){fam='Azul-noite';why='sombra fria / noite / tecnologia';}
   else if(L>90&&C<7){fam='Creme';why='branco vira creme';}
   else if(C<3.5){fam=L>70?'Cinza':L>45?'Cinza':'Verde musgo';why='neutro';}

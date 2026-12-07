@@ -8,10 +8,10 @@ const FAM={
  'Madeira':['#B58A61','#7E5536','#4B3020'],'Turquesa':['#83C4D6','#3983A3','#20566F'],'Verde musgo':['#84917A','#3F4C3A','#263027'],'Areia':['#D7C79A','#AC9965','#75613D'],
  'Azul-noite':['#46516F','#252D49','#151B30'],'Vermelho':['#F29A91','#D6534F','#913735'],'Roxo':['#C9ACDD','#9876B7','#60456F'],
  'Cinza':['#D5D9D8','#929C9D','#505C60'],'Dourado':['#F5D99A','#C99B4B','#805C2D'],'Rosa':['#F5C1C4','#D98596','#934E65'],
- 'Pele clara':['#F6D9BD','#E8B991','#BC8662'],'Pele média':['#DFA77E','#BB805A','#865337'],'Pele escura':['#A96F50','#754630','#492D25']};
+ 'Verde funcional':['#A5E6B5','#48B875','#267347'],'Roxo funcional':['#C4AEFF','#8969DB','#513A9B'],'Pele clara':['#F6D9BD','#E8B991','#BC8662'],'Pele média':['#DFA77E','#BB805A','#865337'],'Pele escura':['#A96F50','#754630','#492D25']};
 const MAIN=['Azul céu','Verde folha','Verde limão','Amarelo solar','Terracota','Creme','Madeira','Turquesa','Verde musgo','Areia'];
 const TONE=['claro','principal','escuro'];
-const TOK=[];for(const f in FAM)FAM[f].forEach((h,i)=>TOK.push({fam:f,tone:TONE[i],hex:h.toLowerCase(),main:MAIN.includes(f)}));
+const TOK=[];for(const f in FAM)FAM[f].forEach((h,i)=>TOK.push({fam:f,tone:TONE[i],hex:h.toLowerCase(),main:MAIN.includes(f),layer:MAIN.includes(f)?'principal':/funcional/.test(f)?'funcional':/^Pele/.test(f)?'pele':'complementar'}));
 // ---------- cor ----------
 const norm=h=>{h=h.toLowerCase();if(h.length===4)h='#'+[...h.slice(1)].map(c=>c+c).join('');return h;};
 const s2l=c=>{c/=255;return c<=.04045?c/12.92:Math.pow((c+.055)/1.055,2.4);};
@@ -22,15 +22,15 @@ const dE=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1],a[2]-b[2]);
 TOK.forEach(t=>t.lab=lab(t.hex));
 // ---------- funções por papel ----------
 const ROLE={
- ui:{name:'Interface (HUD, telas, celular, botões)',fams:['Azul-noite','Creme','Amarelo solar','Verde folha','Vermelho','Azul céu','Roxo','Cinza','Turquesa','Madeira','Dourado','Terracota']},
- uicity:{name:'Interface da cidade (diálogos, celular antigo, diário)',fams:['Azul-noite','Creme','Amarelo solar','Verde folha','Vermelho','Azul céu','Roxo','Cinza','Turquesa','Madeira','Dourado','Terracota']},
- legacy:{name:'CSS antigo (play.css, quase todo sobrescrito)',fams:['Azul-noite','Creme','Amarelo solar','Verde folha','Vermelho','Azul céu','Roxo','Cinza','Madeira','Areia','Turquesa','Terracota']},
+ ui:{name:'Interface (HUD, telas, celular, botões)',fams:['Azul-noite','Creme','Amarelo solar','Verde funcional','Vermelho','Azul céu','Roxo funcional','Cinza','Turquesa','Madeira','Dourado','Terracota']},
+ uicity:{name:'Interface da cidade (diálogos, celular antigo, diário)',fams:['Azul-noite','Creme','Amarelo solar','Verde funcional','Vermelho','Azul céu','Roxo funcional','Cinza','Turquesa','Madeira','Dourado','Terracota']},
+ legacy:{name:'CSS antigo (play.css, quase todo sobrescrito)',fams:['Azul-noite','Creme','Amarelo solar','Verde funcional','Vermelho','Azul céu','Roxo funcional','Cinza','Madeira','Areia','Turquesa','Terracota']},
  icons:{name:'Ícones e cenas em pixel das telas (apps, banco)',fams:Object.keys(FAM)},
  room:{name:'Quarto: paredes, chão, móveis e objetos',fams:['Creme','Madeira','Terracota','Areia','Verde folha','Verde musgo','Amarelo solar','Turquesa','Azul céu','Roxo','Rosa','Dourado','Cinza','Azul-noite','Vermelho','Verde limão']},
  tech:{name:'Tecnologia no mundo (computador, telas, celular)',fams:['Azul-noite','Turquesa','Azul céu','Cinza','Verde limão','Verde folha','Amarelo solar','Vermelho']},
  chars:{name:'Personagens e bichos',fams:Object.keys(FAM)},
  sky:{name:'Céu, janela e luz do dia',fams:['Azul céu','Azul-noite','Amarelo solar','Terracota','Creme','Rosa','Roxo','Turquesa']},
- worldui:{name:'Marcadores no mundo (balões, selos, placas)',fams:['Azul-noite','Creme','Amarelo solar','Verde folha','Vermelho','Azul céu','Roxo','Cinza','Terracota']},
+ worldui:{name:'Marcadores no mundo (balões, selos, placas)',fams:['Azul-noite','Creme','Amarelo solar','Verde funcional','Vermelho','Azul céu','Roxo funcional','Cinza','Terracota']},
  office:{name:'Escritório e estágio',fams:['Creme','Madeira','Cinza','Azul-noite','Turquesa','Azul céu','Verde folha','Verde musgo','Amarelo solar','Terracota','Areia','Roxo','Vermelho']},
  veg:{name:'Vegetação e flores',fams:['Verde folha','Verde limão','Verde musgo','Terracota','Rosa','Amarelo solar','Roxo','Madeira','Creme']},
  ground:{name:'Chão da cidade: ruas, calçadas, grama, areia',fams:['Areia','Cinza','Creme','Verde limão','Verde folha','Verde musgo','Madeira','Amarelo solar','Turquesa','Azul céu']},
@@ -82,14 +82,17 @@ for(const f of files){const s=fs.readFileSync(path.join(SRC,f),'utf8');rgbaCount
   const hex=norm(m[0]);
   rows.push({hex,file:f,fn,role:roleOf(f,fn,before.slice(-400)+ctx),ctx:ctx.slice(-120)});}}
 // ---------- agrupamento por papel ----------
-const out={roles:{},total:rows.length,unique:new Set(rows.map(r=>r.hex)).size,rgba:rgbaCount,tokens:TOK.map(({fam,tone,hex,main})=>({fam,tone,hex,main}))};
+const out={roles:{},total:rows.length,unique:new Set(rows.map(r=>r.hex)).size,rgba:rgbaCount,tokens:TOK.map(({fam,tone,hex,main,layer})=>({fam,tone,hex,main,layer}))};
 function nearest(hex,fams){const L=lab(hex);let best=null;for(const t of TOK){if(!fams.includes(t.fam))continue;const d0=dE(L,t.lab),d=d0+(t.main?0:(/^Pele/.test(t.fam)?1:3.5));if(!best||d<best.s)best={t,d:d0,s:d};}return best;}
 for(const r of Object.keys(ROLE)){
  const rr=rows.filter(x=>x.role===r);if(!rr.length)continue;
  const cnt={};rr.forEach(x=>{(cnt[x.hex]=cnt[x.hex]||{n:0,where:new Set()}).n++;cnt[x.hex].where.add(x.file+(x.fn?':'+x.fn:''));});
  const cols=Object.entries(cnt).sort((a,b)=>b[1].n-a[1].n);
- const clusters=[];for(const [hex,v] of cols){const L=lab(hex);let c=clusters.find(c=>dE(c.L,L)<4);if(c){c.members.push([hex,v.n]);c.n+=v.n;}else clusters.push({hex,L,n:v.n,members:[[hex,v.n]],where:[...v.where].slice(0,4)});}
- const UIR=['ui','uicity','legacy','worldui'];const SEM=require('./sem.cjs')(lab,TOK);clusters.forEach(c=>{let nb;if(UIR.includes(r)){const q=SEM(c.hex);nb={t:q.t,d:dE(lab(c.hex),q.t.lab)};c.why=q.why;}else if(['icons','mini','products','other'].includes(r))nb=nearest(c.hex,ROLE[r].fams);else{const q=require('./semw.cjs')(lab,TOK)(c.hex,r);nb={t:q.t,d:dE(lab(c.hex),q.t.lab)};c.why=q.why;}c.to=nb.t.hex;c.toName=nb.t.fam+' '+nb.t.tone;c.d=Math.round(nb.d*10)/10;delete c.L;});
+ // 1) cada cor recebe função/material e destino; 2) só junta cores quase iguais quando têm o MESMO material/função
+ const UIR=['ui','uicity','legacy','worldui'];const SEM=require('./sem.cjs')(lab,TOK),SEMW=require('./semw.cjs')(lab,TOK);
+ const mapOne=hex=>{let nb,why='';if(UIR.includes(r)){const q=SEM(hex);nb={t:q.t,d:dE(lab(hex),q.t.lab)};why=q.why;}else if(['icons','mini','products','other'].includes(r)){nb=nearest(hex,ROLE[r].fams);why='aproximar (sem redesenho)';}else{const q=SEMW(hex,r);nb={t:q.t,d:q.keep?0:dE(lab(hex),q.t.lab)};why=q.why;}return {nb,why};};
+ const clusters=[];for(const [hex,v] of cols){const L=lab(hex),m=mapOne(hex),cls=m.why+'|'+m.nb.t.fam;let c=clusters.find(c=>c.cls===cls&&dE(c.L,L)<4);if(c){c.members.push([hex,v.n]);c.n+=v.n;}else clusters.push({hex,L,cls,n:v.n,members:[[hex,v.n]],where:[...v.where].slice(0,4),to:m.nb.t.hex,toName:m.nb.t.fam+' '+m.nb.t.tone,why:m.why,d:Math.round(m.nb.d*10)/10});}
+ clusters.forEach(c=>{delete c.L;delete c.cls;});
  const tokensUsed=new Set(clusters.map(c=>c.to));
  out.roles[r]={name:ROLE[r].name,uses:rr.length,unique:cols.length,clusters:clusters.length,tokens:tokensUsed.size,list:clusters};}
 fs.writeFileSync(path.join(OUT,'inventario.json'),JSON.stringify(out));

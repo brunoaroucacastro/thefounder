@@ -8,8 +8,8 @@ module.exports=function(lab,TOK){
   else if(h>=345||h<38){fam=L>78?'Rosa':'Vermelho';why=L>78?'rosado':'erro / prejuízo / perigo';}
   else if(h<70){fam=C<10?'Areia':'Amarelo solar';why='laranja: ação / alerta';}
   else if(h<112){fam=C<9?'Creme':'Amarelo solar';why='amarelo: ação / alerta';}
-  else if(h<175){fam='Verde folha';why='sucesso / dinheiro';}
+  else if(h<175){fam='Verde funcional';why='sucesso / dinheiro';}
   else if(h<215){fam='Turquesa';why='tecnologia / água';}
   else if(h<275){fam=L<48?'Azul-noite':'Azul céu';why=L<48?'fundo escuro':'informação';}
-  else {fam='Roxo';why='categoria especial / produto';}
+  else {fam='Roxo funcional';why='produto / categoria especial';}
   const c=TOK.filter(t=>t.fam===fam);let best=c[0];for(const t of c)if(Math.abs(t.lab[0]-L)<Math.abs(best.lab[0]-L))best=t;return {t:best,why};};};
