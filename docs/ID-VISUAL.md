@@ -91,7 +91,11 @@ Num personagem cada parte segue o próprio material (a roupa pode usar o tom esc
 
 Quarto: `LightingSystem.Grid` em lighting.js (1.79, aprovado). A luz se espalha por células a partir das fontes reais (luminária, tela, janela, varal). Móveis altos seguram parte da luz e paredes seguram tudo. O nível de luz vira degraus do material, nunca um círculo pintado por cima, e telas e lâmpadas mantêm a cor própria.
 
-Escritório e interiores da cidade: `LUZ` em world.js e town.js (1.77).
+Sol (1.80): `LightingSystem.Sun` em lighting.js. O sol anda numa linha de 0° (nasce à esquerda) a -90° (alto, meio-dia) e -180° (se põe à direita).
+1. Interior com janela: a luz entra no chão como faixa reta no desenho da janela, com a cruz do caixilho. Manhã para a direita, meio-dia reta para baixo, fim da tarde para a esquerda, mais comprida e mais quente. É uma fonte da grade, não um filtro.
+2. Rua: tudo que é alto faz sombra sólida na direção oposta ao sol, comprida com o sol baixo e curta ao meio-dia. Sem desfoque.
+
+Escritório: mesma grade do quarto desde a 1.80. Interiores da cidade: `LUZ` em town.js (1.77), mais a faixa de sol da janela.
 1. Forma: cada material usa claro, principal e escuro da própria família (topo, face, sombra). Nada de misturar com preto ou branco.
 2. Sombra projetada no chão com o tom escuro do material do chão; ela se alonga no fim da tarde.
 3. Noite: cada material desce um degrau e esfria com azul-noite; luz artificial em anéis que devolvem os tons de dia.

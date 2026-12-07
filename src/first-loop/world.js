@@ -144,8 +144,6 @@ const PilotWorld=(()=>{
  function office(g){floorTiles(g);shell(g,'#FFF5DF',null,'#252D49',true);
   {const [x0,y0]=A(2.6,2.7),[x1,y1]=A(6.4,6.4);F(g,x0,y0,x1-x0,y1-y0,'#616C6F');F(g,x0+2,y0+2,x1-x0-4,y1-y0-4,'#717C7F');F(g,x0+5,y0+5,x1-x0-10,1,'#828C8E');}
   windowWall(g,.35,2.35,false);
-  // sol da janela no chão
-  for(const [a,b] of [[.4,1.3],[1.4,2.3]]){const [x0,y0]=A(a,.1);for(let i=0;i<34;i++)F(g,x0+i*.6,y0+i,(b-a)*16,1,'rgba(255,244,214,'+(.32-i*.008)+')');}
   // quadro de desempenho, mural de clientes e TV da Nexus
   {const a=AX+2.6*16,top=AY-38;F(g,a,top,22,18,'#929C9D');F(g,a+1,top+1,20,15,'#FFF5DF');[[4,'#2C92DA'],[6,'#2C92DA'],[5,'#2C92DA'],[8,'#2C92DA'],[10,'#7B9718']].forEach(([h,c],i)=>F(g,a+3+i*3,top+14-h,2,h,c));for(let i=0;i<4;i++)F(g,a+3+i*4,top+9-i*2,4,1,'#F49A70');F(g,a+15,top+3,4,4,'#FFD477');}
   {const a=AX+4.15*16,top=AY-38;F(g,a,top,24,16,'#8C6241');F(g,a+1,top+1,22,14,'#C2B080');[[2,'#EEB2B9'],[8,'#9AD7FF'],[14,'#DFDC21']].forEach(([dx,c],i)=>{F(g,a+dx,top+3+(i%2)*2,6,7,'#FFF5DF');F(g,a+dx+1,top+4+(i%2)*2,4,4,c);F(g,a+dx+2,top+5+(i%2)*2,2,2,'#D7C79A');F(g,a+dx+2,top+3+(i%2)*2,1,1,'#E36C3E');});}
@@ -201,24 +199,30 @@ const PilotWorld=(()=>{
  const CRATE_SPOTS=[[6.25,4.15,0,.85,.85,.52],[7.1,4.85,0,.65,.7,.36],[6.38,4.3,.52,.6,.6,.36],[6.3,5.15,0,.7,.6,.4],[7.15,4.95,.36,.5,.5,.28]];
  const BULBS=[];for(let i=0;i<=64;i++)if(i%5===2){const tt=i/64;BULBS.push([Math.round(AX+2+tt*124)-1,Math.round(AY-41+Math.round(Math.sin(tt*Math.PI*3)**2*4))+1]);}
  function boxR(R,x,y,z,w,d,h,block){const x0=AX+x*16,top=AY+y*16-(z+h)*12,bot=AY+(y+d)*16-z*12;R.rect(x0,top,w*16,bot-top,{block,cls:2});}
- function roomGrid(g,s,t,v,sk,wm){
-  if(!RG.sys)RG.sys=LightingSystem.Grid.create(AW,AH);const L=RG.sys,cur=ROOM.cp>.5,night=sk.lit;
+ function roomGrid(g,s,t,v,sk,wm,h){
+  if(!RG.sys)RG.sys=LightingSystem.Grid.create(AW,AH);const L=RG.sys,office=!!s.office,cur=!office&&ROOM.cp>.5,night=sk.lit;
   let nCr=Math.min(5,Math.ceil((s.stock||0)/25));if(s.crew){const r=Math.max(0,Math.min(1,(s.crew.elapsed||0)/(s.crew.duration||1)));nCr=Math.max(nCr,Math.ceil(r*4));}
-  const [lx,ly]=A(6.1,.4,.8),[mx,my]=A(4.05,.3,1.0),wa=Math.round(AX+.7*16),wb=Math.round(AX+2.6*16);
-  // geometria: fora do quarto é parede cheia (a luz não vaza); parede do fundo e chão abertos; móveis altos bloqueiam em parte
-  L.geometry('quarto|'+nCr+'|'+(cur?1:0),R=>{
+  const staff=office?Math.min(SEATS.length,(s.team?.staff||[]).length):0,[lx,ly]=A(6.1,.4,.8),[mx,my]=A(4.05,.3,1.0),win=office?[.35,2.35]:[.7,2.6],wa=Math.round(AX+win[0]*16),wb=Math.round(AX+win[1]*16);
+  // geometria: fora do cômodo é parede cheia (a luz não vaza); parede do fundo e chão abertos; móveis altos bloqueiam em parte
+  L.geometry((office?'escritorio|'+staff:'quarto')+'|'+nCr+'|'+(cur?1:0),R=>{
    R.rect(0,0,AW,AH,{block:1,wall:true,cls:2});R.rect(AX,AY-40,128,40,{block:0,cls:1});R.rect(AX,AY,128,AH-AY,{block:0,cls:0});
-   boxR(R,6.75,0,0,1.2,.55,1.95,.85);boxR(R,5.55,.1,0,.85,1.2,.72,.7);boxR(R,.05,3.95,0,.62,.62,.6,.6);boxR(R,0,4.75,0,.16,2.3,1.15,.8);
+   boxR(R,6.75,0,0,1.2,.55,1.95,.85);boxR(R,5.55,.1,0,.85,1.2,.72,.7);
+   if(office){boxR(R,.08,1.2,0,.62,.62,.58,.6);boxR(R,.12,7.3,0,.42,.42,1.32,.6);}
+   else{boxR(R,.05,3.95,0,.62,.62,.6,.6);boxR(R,0,4.75,0,.16,2.3,1.15,.8);}
    CRATE_SPOTS.slice(0,nCr).forEach(p=>boxR(R,...p,.6));
-   // sem luz: tela do computador, cúpula acesa, vidro da janela e lâmpadas do varal mantêm a cor própria
-   R.rect(mx-1,my-18,26,19,{unlit:true});for(let i=0;i<5;i++)R.rect(lx-9-i,ly-15+i,6+i*2,1,{unlit:true});
-   if(!cur)R.rect(wa,AY-36,wb-wa,22,{unlit:true});for(const [bx,by] of BULBS)R.rect(bx,by,2,2,{unlit:true});});
-  const wp=Math.round(.55*night*20)/20;
-  L.lights=[{id:'luminaria',type:'luminária',x:lx-6,y:ly-9,r:84,power:1,on:true},
-   {id:'tela',type:'tela',x:mx+12,y:my-7,r:40,power:.75,cool:true,on:true},
-   {id:'janela',type:'janela',seeds:Array.from({length:Math.max(1,Math.floor((wb-wa-4)/2))},(_,i)=>[wa+2+i*2,AY-16]),r:52,power:wp,cool:true,on:!cur&&wp>0},
-   {id:'varal',type:'varal',seeds:BULBS.map(([x,y])=>[x+1,y+1]),r:16,power:.5,on:true}];
-  L.amb=1-.62*night;
+   // sem luz: telas, cúpula acesa, vidro da janela e lâmpadas do varal mantêm a cor própria
+   R.rect(mx-1,my-18,26,19,{unlit:true});if(!cur)R.rect(wa,AY-36,wb-wa,22,{unlit:true});
+   if(office){R.rect(AX+5.75*16+1,AY-36,16,11,{unlit:true});for(let i=0;i<staff;i++){const [sx,sy]=A(SEATS[i].x-.5,SEATS[i].y-1.35,.78);R.rect(sx+2,sy-11,10,6,{unlit:true});}}
+   else{for(let i=0;i<5;i++)R.rect(lx-9-i,ly-15+i,6+i*2,1,{unlit:true});for(const [bx,by] of BULBS)R.rect(bx,by,2,2,{unlit:true});}});
+  const wp=Math.round(.55*night*20)/20,winLight={id:'janela',type:'janela',seeds:Array.from({length:Math.max(1,Math.floor((wb-wa-4)/2))},(_,i)=>[wa+2+i*2,AY-16]),r:52,power:wp,cool:true,on:!cur&&wp>0};
+  L.lights=office?[{id:'tela',type:'tela',x:mx+12,y:my-7,r:44,power:.8,cool:true,on:true},winLight,
+    ...Array.from({length:staff},(_,i)=>{const [sx,sy]=A(SEATS[i].x-.5,SEATS[i].y-1.35,.78);return {id:'tela'+i,type:'tela',x:sx+7,y:sy-8,r:30,power:.6,cool:true,on:true};})]
+   :[{id:'luminaria',type:'luminária',x:lx-6,y:ly-9,r:84,power:1,on:true},{id:'tela',type:'tela',x:mx+12,y:my-7,r:40,power:.75,cool:true,on:true},winLight,
+    {id:'varal',type:'varal',seeds:BULBS.map(([x,y])=>[x+1,y+1]),r:16,power:.5,on:true}];
+  // 1.80 · sol pela janela: faixa no chão que segue o ângulo do sol (0° esquerda, -90° alto, -180° direita); o cômodo fica um degrau abaixo de dia
+  const sun=cur?null:LightingSystem.Sun.at(h,6,18.3);
+  L.setSun((office?'e':'q')+(sun?Math.round(sun.deg)+':'+Math.round(sun.str*10):'-'),sun?1+Math.round(2*sun.warm):0,sun&&(buf=>LightingSystem.Sun.shaft(buf,AW,AH,{a:wa,b:wb,zb:14,zt:36,floorY:AY},sun,{x0:AX,x1:AX+128,y0:AY,y1:AH})));
+  L.amb=Math.min(1-.62*night,1-.14*(sun?sun.str:0));
   if(!RG.shown&&night>.3){RG.shown=true;RG.badgeT=performance.now()+4000;}
   if(L.amb>=.999&&wm<=0&&!L.map)return;
   L.compose(g,(r,gg,b,n,ring,cool)=>LUZ.tone(r,gg,b,n,wm,ring,!!cool,true),'w'+wm.toFixed(2));
@@ -227,7 +231,7 @@ const PilotWorld=(()=>{
   if(e.code==='KeyL')L.mode={A:'B',B:'C',C:'D',D:'A'}[L.mode];else if(e.code==='KeyG')L.setCell({2:4,4:8,8:2}[L.cell]);else if(e.code==='KeyM')L.map=!L.map;else return;RG.badgeT=performance.now()+3500;});
  if(typeof window!=='undefined')window.RoomLightDebug={sys:()=>RG.sys,hour:h=>{RG.hour=h;}};
  function lightsPx(g,s,t,v){
-  if(!s.office&&typeof window!=='undefined'&&window.LightingSystem&&LightingSystem.Grid){const h0=hourOf(s),w0=h0<14.5?0:h0<16.8?(h0-14.5)/2.3:Math.max(0,1-(h0-16.8)/1.2);roomGrid(g,s,t,v,skyAt(h0),w0);return;}
+  if(typeof window!=='undefined'&&window.LightingSystem&&LightingSystem.Grid&&LightingSystem.Sun){const h0=hourOf(s),w0=h0<14.5?0:h0<16.8?(h0-14.5)/2.3:Math.max(0,1-(h0-16.8)/1.2);roomGrid(g,s,t,v,skyAt(h0),w0,h0);return;}
   // quarto: a noite vem do céu da janela (até 55%, a luminária segura o resto); fim da tarde esquenta as superfícies claras
   const h=hourOf(s),sk=skyAt(h),n=sk.lit*.55,wm=h<14.5?0:h<16.8?(h-14.5)/2.3:Math.max(0,1-(h-16.8)/1.2),mask=new Uint8Array(AW*AH);
   if(s.office){const [mx,my]=A(4.8,.45,1.4);LUZ.ring(mask,AW,AH,Math.round(mx),Math.round(my+6),20,12,true);}
@@ -271,7 +275,7 @@ const PilotWorld=(()=>{
   items.sort((p,q)=>p.y-q.y).forEach(i=>i.d());
   lightsPx(g,s,t,v);
   c.save();c.imageSmoothingEnabled=false;c.clearRect(0,0,width,height);c.drawImage(LOWW[0],0,0,AW*K,AH*K);c.restore();
-  if(!isOffice&&RG.sys&&performance.now()<RG.badgeT){const L=RG.sys,txt='Luz '+L.mode+' · grade '+L.cell+' px'+(L.map?' · mapa de luz':'')+' · L modo · G grade · M mapa';c.save();c.font='700 13px "Nunito Sans",sans-serif';const bw=c.measureText(txt).width+18;c.fillStyle='rgba(21,27,48,.85)';c.fillRect(8,8,bw,24);c.fillStyle='#FFF5DF';c.textBaseline='middle';c.textAlign='left';c.fillText(txt,17,20);c.restore();}
+  if(RG.sys&&performance.now()<RG.badgeT){const L=RG.sys,txt='Luz '+L.mode+' · grade '+L.cell+' px'+(L.map?' · mapa de luz':'')+' · L modo · G grade · M mapa';c.save();c.font='700 13px "Nunito Sans",sans-serif';const bw=c.measureText(txt).width+18;c.fillStyle='rgba(21,27,48,.85)';c.fillRect(8,8,bw,24);c.fillStyle='#FFF5DF';c.textBaseline='middle';c.textAlign='left';c.fillText(txt,17,20);c.restore();}
   markers(c,s,t,v);bubbles(c,s,t,v);}
 
 

@@ -1,3 +1,18 @@
+# 1.80 · sol pela janela e sombras que seguem o sol
+
+- O sol anda numa linha de 0° a -180° ao longo do dia (`LightingSystem.Sun` em lighting.js).
+  - Ele nasce à esquerda (0°), passa pelo alto ao meio-dia (-90°) e se põe à direita (-180°).
+  - De manhã e no fim da tarde ele fica baixo e a luz se alonga. Ao meio-dia ele fica alto e a luz cai curta.
+- Ambientes internos: a luz da janela entra no chão como uma faixa reta, no desenho da janela, com a cruz do caixilho.
+  - De manhã a faixa vai para a direita, ao meio-dia desce reta e no fim da tarde vai para a esquerda e fica mais comprida e mais quente.
+  - Quarto e escritório usam a mesma grade de luz da 1.79 (o escritório agora também). A faixa é só mais uma fonte e muda os degraus do material, sem filtro por cima.
+  - Na casa da cidade a faixa entra pela janela da sala.
+  - Some à noite. No quarto, some também com a cortina fechada.
+- Rua da cidade: prédios, igreja, shopping, árvores, postes e semáforos fazem sombra na direção oposta ao sol.
+  - Compridas para a direita de manhã, curtas ao meio-dia e compridas para a esquerda no fim da tarde.
+  - A sombra é sólida e dura, sem desfoque. A sombra de contato embaixo de cada coisa continua.
+- Prints em `docs/paleta/sol-*.png`.
+
 # 1.79 · luz do quarto por células (protótipo)
 
 - Causa do holofote da 1.77: `LUZ.ring` carimbava duas elipses fixas em degrau (luminária 46×32 px e tela 26×18 px) bem em cima da cadeira, e `LUZ.pass` escurecia todo o resto por igual. Isso fazia a vinheta circular em volta do personagem.

@@ -164,7 +164,7 @@ LightingSystem.Grid=(()=>{
  function create(w,h){
   const S={w,h,cell:4,mode:'D',map:false,amb:1,lights:[],gain:[1,.9,1],geo:'',
    blk:new Float32Array(w*h),wall:new Uint8Array(w*h),cls:new Uint8Array(w*h),unlit:new Uint8Array(w*h),
-   fields:new Map(),gridKey:'',grid:null,stKey:'',ST:new Uint8Array(w*h),LVP:new Float32Array(w*h),maps:[],mapKey:'',ms:0};
+   fields:new Map(),gridKey:'',grid:null,stKey:'',sun:new Float32Array(w*h),sunKey:'',sunRing:3,ST:new Uint8Array(w*h),LVP:new Float32Array(w*h),maps:[],mapKey:'',ms:0};
   // geometria: retângulos de pixel com bloqueio (0 a 1), parede (bloqueia também sem oclusão de móveis), classe de superfície e "sem luz"
   S.geometry=(sig,fill)=>{if(sig===S.geo)return;S.geo=sig;S.blk.fill(0);S.wall.fill(0);S.cls.fill(0);S.unlit.fill(0);
    const rect=(x,y,ww,hh,o)=>{x=Math.round(x);y=Math.round(y);const x1=Math.min(w,x+Math.round(ww)),y1=Math.min(h,y+Math.round(hh));
@@ -178,6 +178,8 @@ LightingSystem.Grid=(()=>{
   function field(L,occl){const c=S.cell,key=[S.geo,c,occl?1:0,L.id,L.x,L.y,L.r,L.power,(L.seeds||[]).length].join('|');let f=S.fields.get(key);if(f)return f;
    const ck=c+(occl?'o':'n'),G=(S._cc||(S._cc={}))[ck]||(S._cc[ck]=cells(occl)),pts=L.seeds||[[L.x,L.y]];
    f=spread(G.gw,G.gh,G.solid,G.keep,pts.map(([x,y])=>Math.floor(y/c)*G.gw+Math.floor(x/c)),L.power,c/L.r);S.fields.set(key,f);return f;}
+  // luz do sol pela janela: um mapa por pixel (0..1), refeito só quando a chave muda (ângulo do sol, cortina)
+  S.setSun=(key,ring,fill)=>{if(key===S.sunKey)return;S.sunKey=key;S.sunRing=ring;S.sun.fill(0);if(fill)fill(S.sun);};
   S.setCell=c=>{if(c!==S.cell){S.cell=c;S.gridKey='';S.stKey='';}};
   // combinação por célula: máximo entre fontes (com suavização 1-(1-f)^2) e piso de ambiente
   function grid(){const c=S.cell,gw=Math.ceil(w/c),gh=Math.ceil(h/c),occl=S.mode==='D',on=S.lights.filter(L=>L.on&&L.power>0);
@@ -186,15 +188,15 @@ LightingSystem.Grid=(()=>{
    if(S.mode==='C'||S.mode==='D')for(const L of on){const f=field(L,occl);for(let k=0;k<f.length;k++){const v0=f[k];if(v0<=0)continue;const v=(v0>=1?v0:1-(1-v0)*(1-v0));if(v>LV[k]){LV[k]=v;TK[k]=L.cool?2:1;}}}
    S.ms++;S.gridKey=key;S.stKey='';return S.grid={gw,gh,LV,TK};}
   // estado de cada pixel: degrau de escuro (0..8), degrau de tinta da luz (0..3) e se a luz é fria; 255 = pixel sem luz
-  function states(){const G=grid(),c=S.cell,amb=S.amb,key=S.gridKey+'|'+amb.toFixed(3);if(S.stKey===key)return;S.stKey=key;
+  function states(){const G=grid(),c=S.cell,amb=S.amb,key=S.gridKey+'|'+amb.toFixed(3)+'|'+S.sunKey;if(S.stKey===key)return;S.stKey=key;
    const {gw,gh,LV,TK}=G,ST=S.ST,LVP=S.LVP,nbA=Math.round((1-amb)*8);
    for(let y=0;y<h;y++){const fy=Math.max(0,Math.min(gh-1,(y+.5)/c-.5)),y0=fy|0,y1=Math.min(gh-1,y0+1),ty=fy-y0;
     for(let x=0;x<w;x++){const p=y*w+x,fx=Math.max(0,Math.min(gw-1,(x+.5)/c-.5)),x0=fx|0,x1=Math.min(gw-1,x0+1),tx=fx-x0;
      const a=LV[y0*gw+x0]+(LV[y0*gw+x1]-LV[y0*gw+x0])*tx,b=LV[y1*gw+x0]+(LV[y1*gw+x1]-LV[y1*gw+x0])*tx,lv=a+(b-a)*ty;
-     const loc=Math.max(0,lv-amb)*S.gain[S.cls[p]]||0,level=Math.min(1,amb+loc);LVP[p]=level;
+     const loc=Math.max(0,lv-amb)*S.gain[S.cls[p]]||0,sl=S.sun[p],level=Math.max(Math.min(1,amb+loc),amb+(1-amb)*sl);LVP[p]=level;
      if(S.unlit[p]){ST[p]=255;continue;}
-     const t1=(BAY[(y&3)*4+(x&3)]+.5)/16,t2=(BAY[((y+2)&3)*4+((x+1)&3)]+.5)/16,fr=amb<1?Math.min(1,loc/(1-amb)):0,nb=Math.min(nbA,Math.floor(nbA*(1-fr)+t1)),ring=Math.min(3,Math.floor(fr*3+t2));
-     ST[p]=nb<<3|ring<<1|(TK[Math.round(fy)*gw+Math.round(fx)]===2?1:0);}}}
+     const t1=(BAY[(y&3)*4+(x&3)]+.5)/16,t2=(BAY[((y+2)&3)*4+((x+1)&3)]+.5)/16,fr=Math.max(sl,amb<1?Math.min(1,loc/(1-amb)):0),nb=Math.min(nbA,Math.floor(nbA*(1-fr)+t1)),sun=sl>0&&sl*S.sunRing>=fr*3-.01,ring=sun?Math.min(3,Math.floor(sl*S.sunRing+t2)):Math.min(3,Math.floor(fr*3+t2));
+     ST[p]=nb<<3|ring<<1|(!sun&&TK[Math.round(fy)*gw+Math.round(fx)]===2?1:0);}}}
   // composição: troca o tom de cada pixel dentro da família do material (tone vem da cena); cache por estado e cor
   S.compose=(ctx,tone,toneKey)=>{if(S.mode==='A')return;if(S.amb>=.999&&S.mode==='B')return;states();
    if(S.mapKey!==toneKey){S.maps=[];S.mapKey=toneKey;}
@@ -213,4 +215,26 @@ LightingSystem.Grid=(()=>{
    ctx.putImageData(id,0,0);};
   return S;}
  return {create};
+})();
+
+/* LightingSystem.Sun (1.80): trajetória do sol para janelas internas e sombras externas.
+   O sol anda numa linha de 0° (nasce na esquerda) a -90° (alto, meio do dia) e -180° (se põe na direita).
+   Direção no chão: d=(cos θ, -sin θ): de manhã a luz e as sombras vão para a direita, ao meio-dia para baixo, no fim da tarde para a esquerda.
+   Altura do sol: até 60° ao meio-dia; o comprimento por unidade de altura é 1/tan(altura), então a luz e as sombras se alongam quando ele baixa. */
+LightingSystem.Sun=(()=>{
+ // h em horas; rise e set em horas. Devolve null quando o sol está abaixo do horizonte
+ function at(h,rise,set){const t=(h-rise)/(set-rise);if(!(t>0&&t<1))return null;const deg=-180*t,r=deg*Math.PI/180,s=Math.sin(-r),el=Math.max(7,60*s);
+  return {deg,t,dx:Math.cos(r),dy:s,len:Math.min(4.5,1/Math.tan(el*Math.PI/180)),str:Math.min(1,t/.07,(1-t)/.12),warm:1-s};}
+ // faixa de sol de uma janela na parede do fundo. win: {a,b,zb,zt,floorY} em px de tela (zb e zt = altura do vidro acima do chão);
+ // cada pixel do chão volta pela direção do sol até a parede; se cair no vidro (fora do caixilho em cruz), recebe sol
+ function shaft(buf,w,h,win,sun,clip){if(!sun||sun.dy<=.02)return;const k=sun.len*16/12,mid=(win.a+win.b)/2,zm=(win.zb+win.zt)/2;
+  const x0=Math.max(0,clip.x0),x1=Math.min(w,clip.x1),y0=Math.max(0,clip.y0),y1=Math.min(h,clip.y1);
+  for(let y=y0;y<y1;y++){const dep=y-win.floorY;if(dep<=0)continue;const z=dep/(sun.dy*k);if(z<win.zb||z>win.zt||Math.abs(z-zm)<.7)continue;
+   const sx=sun.dx*k*z;for(let x=x0;x<x1;x++){const wx=x-sx;if(wx<win.a||wx>=win.b||Math.abs(wx-mid)<1)continue;const p=y*w+x;if(sun.str>buf[p])buf[p]=sun.str;}}}
+ // casca convexa (cadeia monótona), para a sombra de um volume varrido pela direção do sol
+ function hull(P){P=P.slice().sort((a,b)=>a[0]-b[0]||a[1]-b[1]);const cr=(o,a,b)=>(a[0]-o[0])*(b[1]-o[1])-(a[1]-o[1])*(b[0]-o[0]),lo=[],up=[];
+  for(const p of P){while(lo.length>=2&&cr(lo[lo.length-2],lo[lo.length-1],p)<=0)lo.pop();lo.push(p);}
+  for(let i=P.length-1;i>=0;i--){const p=P[i];while(up.length>=2&&cr(up[up.length-2],up[up.length-1],p)<=0)up.pop();up.push(p);}
+  return lo.slice(0,-1).concat(up.slice(0,-1));}
+ return {at,shaft,hull};
 })();
