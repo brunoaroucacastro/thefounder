@@ -2421,7 +2421,7 @@ node.innerHTML='<div class="dice-popup '+kind+'">'+button('×','diceClose','aria
   zap:{c:'#7ccf9c',a:[".kkkkkk.","kwwwwwwk","kwwwwwwk","kwkwwkwk","kwwwwwwk",".kkkkkk.","..kk....","..k....."]}};
  const PH_ICONSVG={};Object.keys(PH_PX).forEach(k=>{PH_ICONSVG[k]=pxArt(PH_PX[k].a);});
  function phIcon(a){const b=phBadge(a),p=PH_PX[a.id];return '<button type="button" class="ph-app" data-ph="'+a.id+'"'+(a.bank?' data-action="bankOpen"':'')+'><span class="ph-ic" style="background:'+(p?p.c:'#8b8fa6')+'">'+(p?PH_ICONSVG[a.id]:a.ic)+'</span>'+(b?'<i class="ph-badge">'+esc(b)+'</i>':'')+'<small>'+a.nm+'</small></button>';}
- function phSize(){const w=$('phone');if(!w)return;const st=$('stage')?.getBoundingClientRect(),top=58,bot=10,H0=innerHeight-top-bot;let left=st&&st.width?st.right+28:innerWidth-340,avail=innerWidth-left-24;
+ function phSize(){const w=$('phone');if(!w)return;const st=$('stage')?.getBoundingClientRect(),top=Math.round(($('hud2')?.querySelector('.h2-tr')?.getBoundingClientRect().bottom||44)+18),bot=10,H0=innerHeight-top-bot;let left=st&&st.width?st.left+st.width*.78+28:innerWidth-340,avail=innerWidth-left-24;
   let H=Math.min(H0,820),W=Math.round(Math.min(avail,H*.56));if(W<280){W=Math.min(320,innerWidth-32);H=Math.min(H0,Math.round(W/.56));left=innerWidth-W-16;avail=W;}
   const x=Math.round(left+(avail-W)/2);w.style.left=x+'px';w.style.top=top+'px';w.style.width=W+'px';w.style.height=H+'px';w.style.setProperty('--phz',((W-44)/256).toFixed(3));w.style.setProperty('--phz2',((W-44)/520).toFixed(3));}
  function phEnsure(){let w=$('phone');if(w)return w;w=document.createElement('div');w.id='phone';w.innerHTML='<div class="ph-body"><i class="ph-spk"></i><div class="ph-screen"><div class="ph-status"><span class="ph-sig"><i></i><i></i><i></i><i></i></span><b>AURORA</b><span class="ph-time" id="ph-time"></span><span class="ph-bat"><i></i></span></div><div class="ph-view" id="ph-view"></div></div><button type="button" class="ph-homebtn" data-ph="home" aria-label="Voltar"><i></i></button></div>';document.body.appendChild(w);
@@ -2439,6 +2439,49 @@ node.innerHTML='<div class="dice-popup '+kind+'">'+button('×','diceClose','aria
   phTrayHome();
   const html=phApp==='loja'?phLoja():phApp==='fin'?phFin():phApp==='cli'?phCli():phApp==='nexus'?phNexus():phApp==='prod'?phProd():phApp==='equipe'?phEquipe():phApp==='notas'?phNotas():phApp==='zap'?phZapApp():phHome();if(!force&&html===phLojaKey)return;phLojaKey=html;const st=v.scrollTop;v.innerHTML=html;v.className='ph-view'+(phApp?' app-'+phApp:' home');try{paintProducts(v);}catch(_){}phNxPaint(v);v.scrollTop=force?0:st;}
  function phClose(){document.body.classList.remove('ph-open');phApp=null;if(PilotWorld.room)PilotWorld.room.phone=false;FX.play('slide');phPaint();try{signature='';render();}catch(_){}}
+ /* ===== 1.72 · HUD em dois painéis (opção A), igual no quarto e na cidade ===== */
+ const H2P={k:'#241d33',y:'#f2a93b',Y:'#f0c33c',o:'#c47d1f',w:'#fff7ea',r:'#c2453f',s:'#f0c39a',h:'#4a3020',b:'#6b4fd8'};
+ function h2px(rows,s){let r='';rows.forEach((row,y)=>[...row].forEach((c,x)=>{if(H2P[c])r+='<rect x="'+x+'" y="'+y+'" width="1" height="1" fill="'+H2P[c]+'"/>';}));return '<svg class="h2-px" width="'+rows[0].length*s+'" height="'+rows.length*s+'" viewBox="0 0 '+rows[0].length+' '+rows.length+'" shape-rendering="crispEdges">'+r+'</svg>';}
+ const H2A={heart:[".kk..kk.","krrkkrrk","krwrrrrk","krrrrrrk",".krrrrk.","..krrk..","...kk...","........"],person:["..kkkk..",".kssssk.",".kshshk.",".kssssk.","..kkkk..",".kbbbbk.","kbbbbbbk","kkkkkkkk"],pause:["kk.kk","kk.kk","kk.kk","kk.kk","kk.kk","kk.kk","kk.kk"],p1:["k....","kk...","kkk..","kkkk.","kkk..","kk...","k...."],gear:["...ww...",".w.ww.w.","..wwww..","www..www","www..www","..wwww..",".w.ww.w.","...ww..."]};
+ H2A.p2=H2A.p1.map(r=>r+'.'+r);H2A.p3=H2A.p1.map(r=>r+'.'+r+'.'+r);
+ const H2MES=['JAN','FEV','MAR','ABR','MAI','JUN','JUL','AGO','SET','OUT','NOV','DEZ'],H2DIA=['SEG','TER','QUA','QUI','SEX','SÁB','DOM'];
+ let h2Last={};
+ function h2Ensure(){let h=$('hud2');if(h)return h;h=document.createElement('div');h.id='hud2';
+  const key=(k,t)=>'<button class="h2-key" data-h2="'+k+'" title="'+t+'">'+h2px(H2A[k],2)+'</button>';
+  h.innerHTML='<div class="h2-tl h2-box"><div class="h2-co"><span class="h2-stamp" id="h2-stamp"></span><span id="h2-name"></span></div>'+
+   '<div class="h2-cash"><small>R$</small><b id="h2-cash"></b><em class="h2-d" id="h2-dcash"></em></div>'+
+   '<div class="h2-stats"><div>'+h2px(H2A.heart,3)+'<span><b id="h2-fol"></b><small>seguidores</small></span><em class="h2-d" id="h2-dfol"></em></div><div>'+h2px(H2A.person,3)+'<span><b id="h2-cli"></b><small>clientes</small></span><em class="h2-d" id="h2-dcli"></em></div></div></div>'+
+   '<div class="h2-tr h2-box"><div class="h2-cal"><i id="h2-mon"></i><b id="h2-dd"></b><u id="h2-wd"></u></div><div class="h2-clk"><b id="h2-time"></b><small id="h2-week"></small>'+
+   '<div class="h2-spd" id="h2-spd">'+key('pause','Pausar')+key('p1','Normal')+key('p2','Rápido')+key('p3','Muito rápido')+key('gear','Ajustes')+'</div>'+
+   '<div class="h2-tw" id="h2-tw"><button class="h2-btn" data-h2tw="tw-phone">CELULAR<i id="h2-twb" hidden></i></button><button class="h2-btn" data-h2tw="tw-home" id="h2-twhome">IR PRO QUARTO</button><button class="h2-btn go" data-h2tw="tw-end">ENCERRAR FIM DE SEMANA</button></div></div></div>'+
+   '<div class="h2-menu h2-box" id="h2-menu" hidden><button class="h2-btn" data-h2m="sound">SOM LIGA/DESLIGA</button><button class="h2-btn" data-h2m="speed-test">VELOCIDADE DE TESTE 20×</button><button class="h2-btn" data-h2m="restart">NOVA EMPRESA</button></div>';
+  document.body.appendChild(h);
+  h.addEventListener('click',e=>{const k=e.target.closest('[data-h2]')?.dataset.h2,tw=e.target.closest('[data-h2tw]')?.dataset.h2tw,m=e.target.closest('[data-h2m]')?.dataset.h2m;const menu=$('h2-menu');
+   if(k==='gear'){menu.hidden=!menu.hidden;try{FX.play('click');}catch(_){}return;}
+   if(k){const id={pause:'pause',p1:'speed-one',p2:'speed-two',p3:'speed-three'}[k];if(k!=='pause'&&g.paused)$('pause')?.click();$(id)?.click();h2Paint(true);return;}
+   if(tw){document.getElementById(tw)?.click();return;}
+   if(m){menu.hidden=true;$(m)?.click();h2Paint(true);}});
+  return h;}
+ function h2Delta(id,d,txt){const e=$(id);if(!e||!d)return;e.textContent=txt;e.classList.toggle('neg',d<0);e.classList.remove('go');void e.offsetWidth;e.classList.add('go');}
+ function h2Paint(force){const h=h2Ensure();const town=typeof Town!=='undefined'&&Town.isOpen&&Town.isOpen(),R=town?Town.debug?.state?.():null;
+  const fe=g.social?.posts||[],fol=Math.round(40+fe.reduce((n,p)=>n+(p.reactions||0),0)*3.2+fe.filter(p=>p.origin==='media').length*55),cli=Object.keys(g.customers||{}).length||(g.sold||0),cash=Math.round(g.cash||0);
+  let wk=1,di=0,time=($('day-time')?.textContent||'08:00').trim();
+  if(R){wk=g.weekly?.reports?.length||1;di=R.day==='sun'?6:5;time=String(Math.floor(R.min/60)).padStart(2,'0')+':'+String(Math.floor(R.min%60)).padStart(2,'0');}
+  else if(g.weekly){const w=g.weekly,fds=!!w.effect?.weekend;di=fds?(w.effect.daysLeft>=2?5:6):w.stage==='work'?w.days%5:w.stage==='weekend'?5:4;wk=Math.max(1,w.stage==='work'&&!fds?(w.reports||[]).length+1:(w.reports||[]).length);}
+  const dt=gameDate(wk,di).split('/'),name=(g.company||'').trim()||'Sua empresa';
+  const S={name,stamp:name.slice(0,1).toUpperCase(),cash:cash.toLocaleString('pt-BR'),fol:fol.toLocaleString('pt-BR'),cli:cli.toLocaleString('pt-BR'),mon:H2MES[(+dt[1]||1)-1],dd:dt[0],wd:H2DIA[di],time,week:R||di>4?'FIM DE SEMANA':'SEMANA '+wk};
+  for(const k in S){if(force||h2Last[k]!==S[k]){const e=$('h2-'+k);if(e)e.textContent=S[k];}}
+  if(h2Last.cashN!=null&&cash!==h2Last.cashN)h2Delta('h2-dcash',cash-h2Last.cashN,(cash>h2Last.cashN?'+':'−')+'R$ '+Math.abs(cash-h2Last.cashN).toLocaleString('pt-BR'));
+  if(h2Last.folN!=null&&fol!==h2Last.folN)h2Delta('h2-dfol',fol-h2Last.folN,(fol>h2Last.folN?'+':'−')+Math.abs(fol-h2Last.folN));
+  if(h2Last.cliN!=null&&cli!==h2Last.cliN)h2Delta('h2-dcli',cli-h2Last.cliN,(cli>h2Last.cliN?'+':'−')+Math.abs(cli-h2Last.cliN));
+  h2Last={...S,cashN:cash,folN:fol,cliN:cli};
+  h.classList.toggle('in-town',!!R);
+  const sel=g.paused?'pause':$('speed-three')?.classList.contains('selected')?'p3':$('speed-two')?.classList.contains('selected')?'p2':'p1';
+  h.querySelectorAll('.h2-key').forEach(b=>b.classList.toggle('on',b.dataset.h2===sel));
+  const st=$('speed-test');const mt=h.querySelector('[data-h2m="speed-test"]');if(mt)mt.hidden=!st||st.hidden;
+  if(R){const hb=document.getElementById('tw-home'),bd=document.getElementById('tw-badge');$('h2-twhome').hidden=!hb||hb.hidden;$('h2-twb').hidden=!bd||bd.hidden;}}
+ setInterval(()=>{try{h2Paint();}catch(_){}},250);
+ try{new ResizeObserver(()=>{try{resize();}catch(_){}}).observe($('world'));}catch(_){}
  /* 1.56 · pausado ninguém mexe: qualquer clique só tira da pausa */
  var pzEat=0,pzMan=false;const pzSkip=t=>t.closest?.('#pause,#estagio,#es-ask'),pzOn=()=>!!(g?.paused&&pzMan);
  document.addEventListener('click',e=>{if(e.target.closest?.('#pause'))setTimeout(()=>{pzMan=!!g?.paused;},0);},true);

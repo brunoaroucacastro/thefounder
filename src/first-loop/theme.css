@@ -4610,3 +4610,56 @@ body.ph-open #tray{visibility:hidden!important}
 #phone .ph-view.tray-in{zoom:var(--phz2,.8);background:#fff7ea}
 #phone #tray .ec{width:auto!important;max-width:none!important;margin:0!important;box-shadow:none!important}
 #phone #tray .ec-x,#phone #tray .ls-close{display:none!important}
+
+/* ===== 1.72 · HUD em dois painéis (opção A) no quarto e na cidade; sem barra em cima nem rodapé ===== */
+#game{grid-template-rows:0 minmax(0,1fr) 0!important}
+#status-bar{height:0!important;min-height:0!important;padding:0!important;border:0!important;background:none!important;box-shadow:none!important;overflow:visible!important}
+#status-bar>*:not(#buffs){display:none!important}
+#workshop-nav{display:none!important}
+.cash-fx{display:none!important}
+#buffs.buffs{top:216px!important;left:22px!important}
+#town .tw-hud{display:none!important}
+#hud2{position:fixed;inset:0;z-index:900;pointer-events:none;font-family:Oficina,var(--q-font);color:#fff7ea}
+body.town-open #hud2{z-index:3500}
+#hud2>*{pointer-events:auto}
+#hud2 .h2-box{position:absolute;background:#24273f;box-shadow:inset 0 0 0 2px #3a3d5c,0 0 0 3px #2a2133,6px 6px 0 rgba(10,8,25,.55)}
+#hud2 .h2-px{display:block;flex:none;image-rendering:pixelated}
+#hud2 .h2-tl{left:22px;top:22px;width:340px;padding:12px 14px}
+#hud2 .h2-co{display:flex;align-items:center;gap:10px;font-size:14px;letter-spacing:1px;white-space:nowrap;overflow:hidden}
+#hud2 .h2-stamp{display:inline-grid;place-items:center;flex:none;width:30px;height:30px;background:#f2a93b;color:#241d33;font-size:18px;box-shadow:0 0 0 3px #2a2133,3px 3px 0 #2a2133}
+#hud2 .h2-cash{position:relative;margin:12px 0 10px;font-size:36px;line-height:1;white-space:nowrap}
+#hud2 .h2-cash small{font-size:18px;color:#f2a93b;margin-right:6px}
+#hud2 .h2-cash b,#hud2 .h2-stats b{font-weight:400}
+#hud2 .h2-stats{display:flex;gap:10px}
+#hud2 .h2-stats>div{position:relative;flex:1;display:flex;align-items:center;gap:8px;background:#2f3352;padding:7px 9px;box-shadow:0 0 0 2px #2a2133}
+#hud2 .h2-stats b{display:block;font-size:17px}
+#hud2 .h2-stats small{display:block;font:700 10px var(--q-font);color:#8b8fa6}
+#hud2 .h2-d{position:absolute;font-style:normal;font-size:14px;color:#7ccf9c;white-space:nowrap;opacity:0;pointer-events:none;text-shadow:2px 2px 0 #2a2133}
+#hud2 .h2-d.neg{color:#ff8a80}
+#hud2 .h2-d.go{animation:h2up 1.8s steps(9) forwards}
+#hud2 .h2-cash .h2-d{right:0;top:-4px}
+#hud2 .h2-stats .h2-d{right:6px;top:-14px}
+@keyframes h2up{0%{opacity:0;transform:translateY(6px)}12%{opacity:1;transform:none}75%{opacity:1;transform:translateY(-6px)}100%{opacity:0;transform:translateY(-10px)}}
+#hud2 .h2-tr{right:22px;top:22px;display:flex;gap:14px;padding:12px 14px}
+#hud2 .h2-cal{width:70px;text-align:center;background:#fff7ea;color:#241d33;box-shadow:0 0 0 3px #2a2133,4px 4px 0 rgba(10,8,25,.55);align-self:flex-start}
+#hud2 .h2-cal i{display:block;font-style:normal;font-size:12px;background:#c2453f;color:#fff7ea;padding:4px 0}
+#hud2 .h2-cal b{display:block;font-weight:400;font-size:32px;line-height:1;padding:5px 0 1px}
+#hud2 .h2-cal u{display:block;text-decoration:none;font-size:11px;padding-bottom:5px}
+#hud2 .h2-clk>b{display:block;font-weight:400;font-size:40px;line-height:1}
+#hud2 .h2-clk>small{display:block;font-size:11px;color:#f2a93b;letter-spacing:1px;margin:5px 0 10px}
+#hud2 .h2-spd{display:flex;gap:9px}
+#hud2 .h2-key{all:unset;display:inline-grid;place-items:center;width:42px;height:30px;background:#fff7ea;box-shadow:0 0 0 3px #2a2133,0 4px 0 #2a2133;cursor:pointer}
+#hud2 .h2-key[data-h2=gear]{background:#2f3352}
+#hud2 .h2-key.on{background:#f2a93b}
+#hud2 .h2-key:active{transform:translateY(2px);box-shadow:0 0 0 3px #2a2133,0 2px 0 #2a2133}
+#hud2 .h2-tw{display:none;flex-direction:column;gap:9px;align-items:stretch}
+#hud2.in-town .h2-spd{display:none}
+#hud2.in-town .h2-tw{display:flex}
+#hud2 .h2-btn{all:unset;position:relative;display:block;text-align:center;font:12px Oficina,var(--q-font);letter-spacing:1px;color:#241d33;background:#fff7ea;padding:7px 10px;box-shadow:0 0 0 3px #2a2133,0 4px 0 #2a2133;cursor:pointer}
+#hud2 .h2-btn.go{background:#f2a93b}
+#hud2 .h2-btn[hidden]{display:none}
+#hud2 .h2-btn:active{transform:translateY(2px);box-shadow:0 0 0 3px #2a2133,0 2px 0 #2a2133}
+#hud2 .h2-btn i{position:absolute;right:-7px;top:-7px;width:12px;height:12px;background:#c2453f;box-shadow:0 0 0 2px #2a2133}
+#hud2 .h2-menu{right:22px;top:190px;display:flex;flex-direction:column;gap:10px;padding:12px}
+#hud2 .h2-menu[hidden]{display:none}
+#bubble.speech{right:auto!important;left:22px!important;bottom:22px!important;top:auto!important}

@@ -1,3 +1,13 @@
+# 1.72 · HUD nova em dois painéis (opção A)
+
+- Sem barra em cima e sem rodapé: o quarto fica no centro e vai até a borda de baixo.
+- Painel da esquerda: nome da empresa com selo, dinheiro, seguidores e clientes. Quando um número muda, sobe um "+R$ 89" ou "+1" ao lado.
+- Painel da direita: folhinha com o dia, hora, semana e botões de velocidade em pixel. Som, nova empresa e o 20× de teste foram para a engrenagem.
+- Na cidade os mesmos painéis ficam na tela o tempo todo, com a data e a hora do passeio; no lugar da velocidade aparecem Celular, Ir pro quarto e Encerrar fim de semana. A barra antiga da cidade saiu.
+- O quarto se reajusta sempre que a área dele muda (antes ficava encostado à esquerda).
+- O celular abre logo abaixo do painel da direita, colado no quarto. O balão de dica foi para o canto de baixo à esquerda.
+- Protótipos das 4 opções ficam em amostras-arte/hud.
+
 # 1.71 · loja de verdade no celular
 
 - O app Loja do celular agora mostra a própria loja virtual do jogo (o navegador com a página do produto e o painel do vendedor), em vez de uma cópia redesenhada.
