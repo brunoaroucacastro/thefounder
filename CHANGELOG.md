@@ -1,3 +1,12 @@
+# 1.75 · cidade com a paleta nova
+
+- Ruas, calçadas, praça, praia, prédios, plantas, carros e os interiores (casa, bar, galeria) passaram para as cores do sistema, por material.
+- Fachadas pintadas com o tom claro de uma família, cada prédio com a sua: farmácia turquesa, padaria e livraria amarelo solar, sua casa e a sorveteria rosa, loja terracota, café verde musgo.
+- Postes, semáforo, grades e lixeiras viraram metal cinza. Vidro e prédio espelhado em turquesa. Telhados e tijolos em terracota, grama e árvores em verde folha.
+- Para não apagar a textura do chão e das fachadas, cada cor guarda a luminosidade original em degraus de um quarto entre os tons da mesma família. Foram 315 cores antigas para 80.
+- Sombras de contato no chão em azul-noite, sem roxo-preto.
+- Ficaram para as próximas etapas: personagens, bichos, ícones do mapa, prêmios, minijogos, céu e a luz do dia.
+
 # 1.74 · quarto com a paleta nova e fonte Nunito Sans
 
 - Quarto pintado por material: chão e móveis em madeira, parede em creme, rodapé e porta em verde musgo, cortina e vaso em terracota, plantas em verde folha, cama em turquesa e creme, tapete em roxo e rosa, caixas de papelão em areia.
