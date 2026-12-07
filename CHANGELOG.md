@@ -1,3 +1,12 @@
+# 1.81 · a impressora imprime a persona antes do quadro
+
+- Entre escolher a persona no Nexus e ver a folha no quadro, agora aparece a impressora do quarto imprimindo.
+  - O monitor mostra "Imprimindo o perfil de...". Depois a impressora solta a folha com o rosto e o nome da pessoa, e a folha vai para o quadro.
+  - Antes, a impressão nem chegava a aparecer: o clique geral do quadro rodava primeiro e pulava direto para o quadro.
+  - A luz verde da impressora pisca sem brilho em volta.
+- A folha no quadro não tem mais a palavra "impresso". Fica só "◍ nexus".
+- Post-it que não cabe mais na planta não fica mais transparente nem bloqueado. A pessoa descobre sozinha ao tentar encaixar, porque a planta mostra onde ele não entra.
+
 # 1.80 · sol pela janela e sombras que seguem o sol
 
 - O sol anda numa linha de 0° a -180° ao longo do dia (`LightingSystem.Sun` em lighting.js).

@@ -3765,7 +3765,6 @@ body.creator-on #tray,body.creator-on #left-rail,body.creator-on #buffs,body.cre
 /* 1.49 · ajustes do primeiro playtest */
 #creator .ck-click::after,#creator .mk-slot::after,#creator .cp-tab::after,#creator .cp-next::after,#creator .cp-go::after,#creator .cp-back::after,#creator .nx-go::after{content:'';position:absolute;left:0;right:0;top:-4px;bottom:-14px;z-index:-1}
 #creator .cp-tab,#creator .cp-next,#creator .cp-go,#creator .cp-back,#creator .nx-go{position:relative}
-#creator .ck-piece.nofit{filter:grayscale(1)!important;opacity:.5!important}
 #creator .ck-planwrap.armed{outline:4px solid var(--p-sol-2);outline-offset:4px;animation:ckArm 1s ease-in-out infinite alternate}
 @keyframes ckArm{to{outline-color:#F4AB2D55}}
 #creator .ck-hint{position:absolute;top:-30px;left:50%;transform:translateX(-50%);padding:3px 10px;background:var(--p-sol-2);color:var(--p-noite-3);font:600 13px var(--q-font);white-space:nowrap;z-index:3}
@@ -4273,8 +4272,8 @@ body.ot-on #cr-back,body.ot-on #cr-quit,body.ot-on #cr-return{display:none!impor
 #creator .pr-dev{position:relative;width:360px;height:330px}
 #creator .pr-body{position:absolute;left:0;right:0;top:0;height:120px;background:linear-gradient(var(--p-creme-2) 0 62%,var(--p-cinza-1) 62% 66%,var(--p-creme-2) 66%);border:4px solid var(--p-noite-3);box-shadow:inset 0 -10px 0 var(--p-cinza-2),6px 8px 0 #151B3045;z-index:2;animation:ppHum .07s linear infinite alternate}
 #creator .pr-body::before{content:'';position:absolute;left:40px;right:40px;top:-26px;height:26px;background:var(--p-noite-2);border:4px solid var(--p-noite-3);border-bottom:0}
-#creator .pr-body em{position:absolute;right:22px;top:24px;width:12px;height:12px;background:var(--p-verde-2);box-shadow:0 0 8px var(--p-verde-2);animation:prLed .2s steps(1) infinite}
-@keyframes prLed{50%{background:var(--p-verde-3);box-shadow:none}}
+#creator .pr-body em{position:absolute;right:22px;top:24px;width:12px;height:12px;background:var(--p-verde-2);animation:prLed .2s steps(1) infinite}
+@keyframes prLed{50%{background:var(--p-verde-3)}}
 #creator .pr-body::after{content:'';position:absolute;left:46px;right:46px;bottom:14px;height:8px;background:var(--p-noite-3)}
 #creator .pr-sheet{position:absolute;left:66px;right:66px;top:100px;height:0;overflow:hidden;z-index:1;background:var(--p-creme-1);border:3px solid var(--p-noite-3);border-top:0;animation:prOut 1.15s steps(14) .1s forwards,prTake .25s 1.3s ease-in forwards}
 #creator .pr-in{position:absolute;left:0;right:0;bottom:0;height:200px;padding:12px 14px;display:flex;flex-direction:column;gap:8px;border-top:5px solid var(--p-ceu-3)}
@@ -4665,3 +4664,7 @@ body.town-open #hud2{z-index:3500}
 #hud2 .h2-menu{right:22px;top:190px;display:flex;flex-direction:column;gap:10px;padding:12px}
 #hud2 .h2-menu[hidden]{display:none}
 #bubble.speech{right:auto!important;left:22px!important;bottom:22px!important;top:auto!important}
+
+/* 1.81 · impressora maior entre a escolha da persona e o quadro; a folha fica um instante antes de ir pro quadro */
+#creator .pr-show .pr-dev{scale:1.35}
+#creator .pr-show .pr-sheet{animation:prOut 1.15s steps(14) .1s forwards,prTake .3s 1.75s ease-in forwards}
