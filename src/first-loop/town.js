@@ -19,7 +19,28 @@ const Town=(()=>{
 
  /* ---------- luz do dia ---------- */
  const KEYS=[[600,{sky:['#8fd0f5','#e3f4fb'],tint:[255,255,255,0],night:0}],[930,{sky:['#8fd0f5','#e3f4fb'],tint:[255,255,255,0],night:0}],[1000,{sky:['#a3d0ec','#fbecd0'],tint:[255,214,150,.06],night:0}],[1060,{sky:['#f4a970','#fddcb8'],tint:[255,160,70,.14],night:0}],[1140,{sky:['#6f62b0','#f09a86'],tint:[90,60,140,.24],night:.5}],[1230,{sky:['#1d2350','#3a3f7a'],tint:[20,25,70,.44],night:1}],[1400,{sky:['#141a3e','#2d3266'],tint:[15,18,55,.5],night:1}]];
- function light(min){let a=KEYS[0],b=KEYS[KEYS.length-1];for(let i=0;i<KEYS.length-1;i++)if(min>=KEYS[i][0]&&min<=KEYS[i+1][0]){a=KEYS[i];b=KEYS[i+1];break;}
+ // 1.77 · luz por material (etapa 6): sem filtro de cor sobre tudo; cada pixel desce ou sobe dentro da própria família
+ const LUZ=(()=>{const T=[[154,215,255,0],[65,173,251,0],[22,118,185,0],[195,214,90,1],[136,165,27,1],[82,107,13,1],[242,238,131,2],[223,220,33,2],[167,165,26,2],[255,212,119,3],[244,171,45,3],[200,117,22,3],[244,154,112,4],[221,93,45,4],[159,60,32,4],[255,245,223,5],[243,227,189,5],[210,185,140,5],[181,138,97,6],[126,85,54,6],[75,48,32,6],[131,196,214,7],[57,131,163,7],[32,86,111,7],[132,145,122,8],[63,76,58,8],[38,48,39,8],[215,199,154,9],[172,153,101,9],[117,97,61,9],[70,81,111,10],[37,45,73,10],[21,27,48,10],[242,154,145,11],[214,83,79,11],[145,55,53,11],[201,172,221,12],[152,118,183,12],[96,69,111,12],[213,217,216,13],[146,156,157,13],[80,92,96,13],[245,217,154,14],[201,155,75,14],[128,92,45,14],[245,193,196,15],[217,133,150,15],[147,78,101,15],[165,230,181,16],[72,184,117,16],[38,115,71,16],[196,174,255,17],[137,105,219,17],[81,58,155,17],[246,217,189,18],[232,185,145,18],[188,134,98,18],[223,167,126,19],[187,128,90,19],[134,83,55,19],[169,111,80,20],[117,70,48,20],[73,45,37,20]],FAM=[[[154,215,255],[65,173,251],[22,118,185]],[[195,214,90],[136,165,27],[82,107,13]],[[242,238,131],[223,220,33],[167,165,26]],[[255,212,119],[244,171,45],[200,117,22]],[[244,154,112],[221,93,45],[159,60,32]],[[255,245,223],[243,227,189],[210,185,140]],[[181,138,97],[126,85,54],[75,48,32]],[[131,196,214],[57,131,163],[32,86,111]],[[132,145,122],[63,76,58],[38,48,39]],[[215,199,154],[172,153,101],[117,97,61]],[[70,81,111],[37,45,73],[21,27,48]],[[242,154,145],[214,83,79],[145,55,53]],[[201,172,221],[152,118,183],[96,69,111]],[[213,217,216],[146,156,157],[80,92,96]],[[245,217,154],[201,155,75],[128,92,45]],[[245,193,196],[217,133,150],[147,78,101]],[[165,230,181],[72,184,117],[38,115,71]],[[196,174,255],[137,105,219],[81,58,155]],[[246,217,189],[232,185,145],[188,134,98]],[[223,167,126],[187,128,90],[134,83,55]],[[169,111,80],[117,70,48],[73,45,37]]],NO2=[37,45,73],NO3=[21,27,48],SOL1=[255,212,119],CEU1=[154,215,255],near=new Map();
+  function fam(r,g,b){const k=r<<16|g<<8|b;let v=near.get(k);if(v!==undefined)return v;let bd=1e9,bi=0;for(let i=0;i<T.length;i++){const t=T[i],d=(t[0]-r)**2+(t[1]-g)**2+(t[2]-b)**2;if(d<bd){bd=d;bi=i;}}v=T[bi][3];near.set(k,v);return v;}
+  const mx=(a,b,t)=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t];
+  function tone(r,g,b,n,w,ring,cool){let c=[r,g,b];const F=FAM[fam(r,g,b)],nn=ring&&!cool?n*(1-ring/3):n;
+   if(nn>0){c=mx(c,F[2],nn*.5);c=mx(c,NO2,nn*.28);c=mx(c,NO3,nn*.15);}
+   if(w>0){const l=(.3*r+.59*g+.11*b)/255;if(l>.5)c=mx(c,SOL1,w*.24*(l-.5)*2);}
+   if(ring)c=mx(c,cool?CEU1:SOL1,(cool?.07:.1)*ring*(n>.2?1:.5));
+   return [Math.round(c[0]),Math.round(c[1]),Math.round(c[2])];}
+  // anéis em degrau: 1 fora, 2 meio, 3 centro; +4 quando é luz de tela
+  function ring(mask,w,h,cx,cy,rx,ry,cool){for(const [k,lv] of [[1,1],[.66,2],[.38,3]]){const a=Math.max(1,Math.round(rx*k)),b=Math.max(1,Math.round(ry*k));
+   for(let y=Math.max(0,cy-b);y<=Math.min(h-1,cy+b);y++){const dy=(y-cy)/(b+.5),half=Math.round(a*Math.sqrt(Math.max(0,1-dy*dy)));for(let x=Math.max(0,cx-half);x<=Math.min(w-1,cx+half);x++){const p=y*w+x,v=lv|(cool?4:0);if((mask[p]&3)<lv)mask[p]=v;}}}}
+  // passada rápida: tabela por estado (noite, tarde, anel) com chave de 24 bits; pixels iguais em sequência reaproveitam o último resultado
+  const maps=[];
+  function pass(ctx,w,h,n,wm,mask){n=Math.round(Math.max(0,Math.min(1,n))*4)/4;wm=Math.round(Math.max(0,Math.min(1,wm))*4)/4;if(n<=0&&wm<=0&&!mask)return;
+   const id=ctx.getImageData(0,0,w,h),u=new Uint32Array(id.data.buffer),base=((n*4)*5+(wm*4))*8;let lastIn=-1,lastM=-1,lastOut=0;
+   for(let p=0,L=u.length;p<L;p++){const px=u[p];if(px<16777216)continue;const m=mask?mask[p]:0;if(px===lastIn&&m===lastM){u[p]=lastOut;continue;}
+    const mp=maps[base+m]||(maps[base+m]=new Map()),k=px&16777215;let o=mp.get(k);if(o===undefined){const v=tone(px&255,(px>>8)&255,(px>>16)&255,n,wm,m&3,m>>2);o=v[0]|(v[1]<<8)|(v[2]<<16);if(mp.size>60000)mp.clear();mp.set(k,o);}
+    lastIn=px;lastM=m;lastOut=((px&4278190080)|o)>>>0;u[p]=lastOut;}
+   ctx.putImageData(id,0,0);}
+  return {pass,ring};})();
+ function light(min){min=Math.floor(min/15)*15;let a=KEYS[0],b=KEYS[KEYS.length-1];for(let i=0;i<KEYS.length-1;i++)if(min>=KEYS[i][0]&&min<=KEYS[i+1][0]){a=KEYS[i];b=KEYS[i+1];break;}
   const t=b[0]===a[0]?0:(min-a[0])/(b[0]-a[0]),A=a[1],B=b[1];
   return {sky:[mix(A.sky[0],B.sky[0],t),mix(A.sky[1],B.sky[1],t)],tint:A.tint.map((v,i)=>v+(B.tint[i]-v)*t),night:A.night+(B.night-A.night)*t,dusk:Math.max(0,1-Math.abs(min-1080)/170)};}
 
@@ -101,7 +122,7 @@ const Town=(()=>{
     P converte para pixels de arte; a altura (z) sobe na tela. Tudo é desenhado numa tela pequena e ampliado sem suavizar. */
  const TT=16,ZH=12,WALL=40;
  let g=null,LOW=null,DARK=null;
- const mkc=(w,h)=>{const k=document.createElement('canvas');k.width=w;k.height=h;const x=k.getContext('2d');x.imageSmoothingEnabled=false;return [k,x];};
+ const mkc=(w,h)=>{const k=document.createElement('canvas');k.width=w;k.height=h;const x=k.getContext('2d',{willReadFrequently:true});x.imageSmoothingEnabled=false;return [k,x];};
  const hsh=(x,y,s=0)=>{let h=(x*374761393+y*668265263+s*1442695041)|0;h=Math.imul(h^(h>>>13),1274126177);return((h^(h>>>16))>>>0)/4294967296;};
  function F(x,y,w,h,col,ctx=g){if(!(w>0&&h>0))return;const x0=Math.round(x),y0=Math.round(y),x1=Math.round(x+w),y1=Math.round(y+h);if(x1<=x0||y1<=y0)return;ctx.fillStyle=col;ctx.fillRect(x0,y0,x1-x0,y1-y0);}
  function O(cx,cy,rx,ry,col,ctx=g){ctx.fillStyle=col;cx=Math.round(cx);cy=Math.round(cy);rx=Math.round(rx);ry=Math.round(ry);for(let dy=-ry;dy<=ry;dy++){const w=Math.round(rx*Math.sqrt(Math.max(0,1-(dy/(ry+.5))**2)));ctx.fillRect(cx-w,cy+dy,w*2+1,1);}}
@@ -141,7 +162,7 @@ const Town=(()=>{
   if(S.paintGround)S.paintGround(x2);
   else if(!S.indoor)for(let y=-2;y<S.h+2;y++)for(let x=-2;x<S.w+2;x++)tile(x2,(x<0||y<0||x>=S.w||y>=S.h)?'grass':S.tile(x,y),x,y);
   else for(let y=0;y<S.h;y++)for(let x=0;x<S.w;x++)tile(x2,S.tile(x,y),x,y);
-  for(const s of S.shades||[])O(s[0],s[1],s[2],s[3],'rgba(21,27,48,'+s[4]+')',x2);
+  for(const s of S.shades||[])O(s[0]+(m==='tarde'?Math.round(s[2]*.25):0),s[1],Math.round(s[2]*(m==='tarde'?1.35:1)),s[3],'rgba(21,27,48,'+s[4]+')',x2);
   for(const s of S.rects||[])F(s[0],s[1],s[2],s[3],'rgba(21,27,48,'+s[4]+')',x2);
   if(S.decor){const pg=g;g=x2;S.decor(m);g=pg;}
   if(S.wall){const pg=g;g=x2;S.wall(m);g=pg;}
@@ -986,17 +1007,11 @@ const Town=(()=>{
    if(mx>=x0-2&&mx<=x1+2&&my>=y0&&my<=y1){const d=h.y+h.d;if(!best||d>best.d)best={hot:h,d};}}
   return best;}
  function lightPass(S,L,lw,lh,cx,cy){
-  const tint=L.tint,nightA=S.warm?.22+L.night*.18:L.night*(S.indoor?.42:.64);
-  if(tint[3]>0&&!S.warm){g.globalCompositeOperation='multiply';g.fillStyle=mix('#ffffff','#'+tint.slice(0,3).map(v=>Math.round(v).toString(16).padStart(2,'0')).join(''),Math.min(.55,tint[3]*(S.indoor?.6:1.25)));g.fillRect(0,0,lw,lh);g.globalCompositeOperation='source-over';}
-  if(S.warm){g.globalCompositeOperation='multiply';g.fillStyle='#f6d6b4';g.fillRect(0,0,lw,lh);g.globalCompositeOperation='source-over';}
-  if(nightA<=.02)return;
-  if(!DARK||DARK[0].width!==lw||DARK[0].height!==lh)DARK=mkc(lw,lh);const [dc,dg]=DARK;
-  dg.globalCompositeOperation='source-over';dg.clearRect(0,0,lw,lh);dg.fillStyle='rgba(14,18,56,'+nightA+')';dg.fillRect(0,0,lw,lh);dg.globalCompositeOperation='destination-out';
-  const on=[];for(const lp of S.lamps){if(lp.win&&(!lp.k||L.night<.35))continue;if(!lp.indoor&&!lp.win&&L.night<.25)continue;const [x,y]=P(lp.x,lp.y,lp.win?0:Math.min(lp.z,.4)),r=Math.round(lp.r*(lp.win?1:.62));if(x-cx<-r||y-cy<-r||x-cx>lw+r||y-cy>lh+r)continue;on.push([Math.round(x-cx),Math.round(y-cy),r,lp.win?lp.col:(lp.indoor?'rgba(255,170,90,.12)':'rgba(255,165,70,.13)')]);}
-  for(const [x,y,r] of on)for(const [k,a] of [[1,.22],[.68,.3],[.4,.42]])O(x,y,Math.max(2,Math.round(r*k)),Math.max(2,Math.round(r*k*.7)),'rgba(0,0,0,'+a+')',dg);
-  g.drawImage(dc,0,0);g.globalCompositeOperation='lighter';
-  for(const [x,y,r,col] of on)O(x,y,Math.round(r*.5),Math.round(r*.34),col||'rgba(255,150,60,.14)');
-  g.globalCompositeOperation='source-over';}
+  // noite: interior com luz acesa escurece menos; bar é sempre quente
+  const n=S.warm?.25+L.night*.25:L.night*(S.indoor?.6:1),wm=S.warm?.6:(S.indoor?0:Math.min(1,L.tint[3]/.14)*(1-L.night));
+  let mask=null;const on=[];for(const lp of S.lamps||[]){if(lp.win&&(!lp.k||L.night<.35))continue;if(!lp.indoor&&!lp.win&&L.night<.25)continue;const [x,y]=P(lp.x,lp.y,lp.win?0:Math.min(lp.z,.4)),r=Math.round(lp.r*(lp.win?1:.62));if(x-cx<-r||y-cy<-r||x-cx>lw+r||y-cy>lh+r)continue;on.push([Math.round(x-cx),Math.round(y-cy),r]);}
+  if(on.length&&(n>0||S.indoor)){mask=new Uint8Array(lw*lh);for(const [x,y,r] of on)LUZ.ring(mask,lw,lh,x,y,r,Math.round(r*.7),false);}
+  LUZ.pass(g,lw,lh,n,wm,mask);}
  function draw(){const S=R.scene,L=R.light||light(R.min),dpr=window.devicePixelRatio||1,W=cv.clientWidth,H=cv.clientHeight;if(cv.width!==Math.round(W*dpr)||cv.height!==Math.round(H*dpr)){cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);}
   const real=cv.getContext('2d'),want=S.indoor?[15,11.5]:[22,13],A=Math.max(2,Math.floor(Math.min(cv.width/(want[0]*TT),cv.height/(want[1]*TT)))),lw=Math.ceil(cv.width/A),lh=Math.ceil(cv.height/A);
   if(!LOW||LOW[0].width!==lw||LOW[0].height!==lh)LOW=mkc(lw,lh);g=LOW[1];R.labels=[];const m=modeOf(L);

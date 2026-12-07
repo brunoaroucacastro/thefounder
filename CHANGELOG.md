@@ -1,3 +1,13 @@
+# 1.77 · luz por material
+
+- Acabou o filtro de cor sobre a cena: o véu roxo do quarto (que ficava até de dia) e a camada azul-escura da cidade à noite saíram.
+- À noite cada material desce para o tom escuro da própria família, esfria com azul-noite e ganha um véu leve. A madeira continua madeira e a fachada rosa continua rosa, só que de noite.
+- No fim da tarde as superfícies claras puxam para amarelo solar claro.
+- Poste, luminária, janela acesa e porta de loja acendem em 3 anéis em degrau que devolvem o tom de dia e esquentam. A tela do computador esfria com azul céu claro.
+- A hora muda a luz em degraus de 15 minutos, no quarto e na cidade.
+- Sombras no chão da cidade ficam mais compridas e caem para o leste no fim da tarde.
+- A passada de luz é feita em baixa resolução, com cache por cor.
+
 # 1.76 · personagens, objetos e ícones com a paleta nova
 
 - Contorno pelo material nos sprites: cada pixel de borda pega o tom escuro da parte que ele contorna. Pele e cabelo ficam em madeira escuro, roupa no escuro do próprio tecido, metal no cinza escuro. Acabou a borda roxo-escura única.

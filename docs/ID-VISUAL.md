@@ -22,7 +22,7 @@ Se algo novo não passa no checklist do fim, não está pronto.
 
 O sistema completo, com amostras e o inventário de cada cor do código, está em `docs/paleta/index.html`.
 Ele está sendo implantado por etapas: HUD e telas, quarto, cidade, personagens e objetos, e por último a luz.
-Até cada etapa ser aprovada, o código daquela parte ainda usa as cores antigas. Feitas: interface (1.73), quarto (1.74), cidade (1.75) e personagens, objetos e ícones (1.76). Falta a luz.
+Até cada etapa ser aprovada, o código daquela parte ainda usa as cores antigas. Feitas: interface (1.73), quarto (1.74), cidade (1.75), personagens, objetos e ícones (1.76) e luz (1.77). Ficam de fora só os minijogos da cidade e as cores dos atributos (paleta segura para daltonismo).
 
 A paleta principal é a regra dominante, não uma prisão. Uma cor de fora só entra quando tem função clara e vai para a camada certa.
 
@@ -87,7 +87,7 @@ Um personagem pode ganhar um tom extra quando precisar. Cabelo usa principalment
 O contorno separa e dá profundidade; não é obrigatório em cada pixel. Em área iluminada, contorno seletivo ou nenhum.
 Num personagem cada parte segue o próprio material (a roupa pode usar o tom escuro do próprio tecido).
 
-### 3.6 Luz e sombra (proposta em validação)
+### 3.6 Luz e sombra (implantada na 1.77: `LUZ` em world.js e town.js)
 
 Não aplicar um filtro de cor sobre o cenário inteiro. Em vez disso:
 1. Forma: cada material usa claro, principal e escuro da própria família (topo, face, sombra). Nada de misturar com preto ou branco.
