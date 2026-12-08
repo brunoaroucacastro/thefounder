@@ -1,3 +1,10 @@
+# 1.89 · ritmo mais longo com tic-tac e contorno da peça de volta
+
+- A barra do ritmo ficou mais longa: começa com 7 segundos e perde meio segundo a cada carta em ritmo, até no mínimo 4,5 segundos.
+- Enquanto a barra corre, toca um tic-tac de relógio que começa lento e acelera até o fim, para dar o aviso pelo som.
+- O contorno da peça voltou a aparecer quando você passa o mouse no quadro: as casas ficam com tracejado escuro e fundo azul-claro.
+- As cartas e a conta de seguidores × mult ficaram mais compactas para caber no quadro mesmo com 5 cartas na mão.
+
 # 1.88 · campanha com ritmo, multiplicador, notas e fogo
 
 - O tabuleiro de marketing ganhou uma conta de seguidores × mult embaixo das cartas:

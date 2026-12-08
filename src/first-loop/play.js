@@ -61,10 +61,10 @@
   const FW=40,FH=34,F=new Uint8Array(FW*FH),PAL=[null,'#913735','#D6534F','#DD5D2D','#F4AB2D','#FFD477','#FFF5DF'];let fc=0;
   function fire(){const cv=q('.jz-fire');if(!cv)return;const x2=cv.getContext('2d'),t=tier(J.mult),lv=!J.active?0:t>=3?7:t===2?3:0;if(!lv&&fc<.05){if(!F.off){x2.clearRect(0,0,FW,FH);F.fill(0);F.off=true;}return;}F.off=false;fc+=(lv-fc)*.25;const base=Math.round(fc);for(let x=0;x<FW;x++){const e=Math.min(x,FW-1-x);F[(FH-1)*FW+x]=e<3?Math.max(0,base-2):base;}for(let y=1;y<FH;y++)for(let x=0;x<FW;x++){const s=y*FW+x,v=F[s];if(!v){F[s-FW]=0;continue;}const d=s-FW-(Math.random()*3|0)+1;F[Math.max(0,d)]=Math.max(0,v-(Math.random()<.3?1:0));}x2.clearRect(0,0,FW,FH);for(let y=0;y<FH;y++)for(let x=0;x<FW;x++){const v=F[y*FW+x];if(v){x2.fillStyle=PAL[Math.min(6,v)];x2.fillRect(x,y,1,1);}}}
   const fireI=setInterval(fire,55);
-  let last=performance.now(),tick=0;
+  let last=performance.now(),tick=0,tac=false;
   function loop(now){if(J.dead)return;if(!q('#bjz')){J.stop();return;}const dt=Math.min(.05,(now-last)/1000);last=now;const bar=q('#jzbar');
    if(J.active&&J.run){bar.style.width='100%';bar.className='';}
-   else if(J.active&&J.tLeft>0){J.tLeft-=dt;const p=Math.max(0,J.tLeft/J.tMax);bar.style.width=(p*100)+'%';bar.className=p<.3?'low':p<.6?'mid':'';if(p<.3){tick+=dt;if(tick>.22){tick=0;T(1400,.03,'square',.025);}}if(J.tLeft<=0)tally();}
+   else if(J.active&&J.tLeft>0){J.tLeft-=dt;const p=Math.max(0,J.tLeft/J.tMax);bar.style.width=(p*100)+'%';bar.className=p<.3?'low':p<.6?'mid':'';tick+=dt;if(tick>=.11+.64*Math.pow(p,1.4)){tick=0;tac=!tac;T(tac?820:1260,.04,'square',.035+(1-p)*.02);}if(J.tLeft<=0)tally();}
    else bar.style.width='0';
    J.raf=requestAnimationFrame(loop);}
   J.raf=requestAnimationFrame(loop);
@@ -78,7 +78,7 @@
     setTimeout(()=>{if(J.dead)return;const e=cell(x);if(!e)return;const[cx,cy]=ctr(e);J.chips+=val;note(J.notes);mnote(J.notes,cx,cy);J.notes++;float('+'+val,cx,cy,per?'big':'');
      if(per){J.mult+=1;chord(J.notes);setTimeout(()=>float('+1 mult',cx,cy-30,'big'),90);shake(3+tier(J.mult)*2,200);paint('#jzm');}else paint('#jzc');},k*gap);});};
   // fim da animação: a barra de tempo começa a correr
-  J.end=()=>{if(!J.active)return;J.run=false;J.tMax=J.tLeft=Math.max(1.8,4.2-(J.seq-1)*.3);};
+  J.end=()=>{if(!J.active)return;J.run=false;J.tMax=J.tLeft=Math.max(4.5,7-(J.seq-1)*.5);tick=0;};
   function tally(done){if(!J.active){done&&done();return;}J.active=false;J.run=false;J.tLeft=0;const gain=Math.round(J.chips*J.mult),tr=tier(J.mult),nn=J.notes;J.chips=0;J.mult=1;J.seq=0;paint();
    if(gain<=0){done&&done();return;}J.total+=gain;
    const box=q('#bjz .jz-row');const[tx,ty]=box?ctr(box):[innerWidth/2,innerHeight/2];const s=document.createElement('div');s.className='jz-slam';s.textContent='+'+fmt(gain);s.style.left=tx+'px';s.style.top=ty+'px';fx.appendChild(s);T(150,.25,'triangle',.3);chord(Math.min(15,nn));shake(4+tr*3,260);

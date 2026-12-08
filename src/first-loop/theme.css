@@ -4757,3 +4757,15 @@ body.town-open #hud2{z-index:3500}
 #board-modal.nb-board.wb .bpanel.ag.mk2.nwc .nwc-strip{align-self:start}
 #board-modal.nb-board.wb .bpanel.ag.mk2.nwc .bhand.mk-hand{grid-auto-rows:auto!important}
 #board-modal.nb-board.wb .bpanel.ag.mk2.nwc .mk-hand .pk-card{min-height:128px!important}
+/* 1.89 · contorno da peça visível no quadro branco */
+#board-modal.nb-board.wb .bpanel.ag.mk2.nwc .bc.prev,#board-modal.nb-board.wb .bpanel.ag.mk2.nwc .bc.k-c.prev:not(.hit):not(.blocked):not(.pick):not(.opp){outline:3px dashed var(--p-noite-2)!important;outline-offset:-6px!important;filter:none!important}
+#board-modal.nb-board.wb .bpanel.ag.mk2.nwc .bc.k-c.prev:not(.hit):not(.blocked):not(.pick):not(.opp){background:var(--p-ceu-1)!important}
+#board-modal.nb-board.wb .bpanel.ag.mk2.nwc .mk-hand .pk-card{min-height:0!important}
+#board-modal.nb-board.wb .bpanel.ag.mk2.nwc .bhand.mk-hand{gap:12px 12px!important;padding-top:8px!important}
+#board-modal.nb-board.wb .bpanel.ag.mk2.nwc .pk-paper{padding:12px 8px 8px!important}
+#board-modal.nb-board.wb .bjz{gap:6px}
+#board-modal.nb-board.wb .bjz .jz-row{height:46px}
+#board-modal.nb-board.wb .bjz .jz-b b{font-size:24px}
+#board-modal.nb-board.wb .bjz.t2 #jzm{font-size:28px}
+#board-modal.nb-board.wb .bjz.t3 #jzm{font-size:32px}
+#board-modal.nb-board.wb .bjz .jz-b small{font-size:10px}
