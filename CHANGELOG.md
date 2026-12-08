@@ -1,3 +1,15 @@
+# 1.90 · combo no alto, total crescendo, energia em destaque e fim de campanha com o tabuleiro à vista
+
+- O aviso de combo de cartas agora desce no alto da tela, entre o caixa e o relógio, e não cobre mais as cartas.
+- A conta do ritmo ganhou o total: seguidores × mult = total. O total vai crescendo ao vivo a cada casa e a cada aumento do mult, e quando a barra acaba ele bate e voa para os seguidores do HUD. A conta subiu para logo abaixo do título da campanha.
+- Energia em destaque logo acima das cartas: um raio grande por ponto, com "2 de 3" ao lado. Passando o mouse ou escolhendo uma carta, os raios que ela vai gastar piscam. Sem energia, aparece "acabou" em vermelho. A caixinha de energia do topo saiu.
+- Fim da campanha sem popup por cima do tabuleiro:
+  - o resultado aparece no lugar das cartas, com o tabuleiro final à vista;
+  - mostra os seguidores ganhos e as cartas que você usou, na ordem, com os combos que fez;
+  - as personas que ficaram de fora piscam no tabuleiro;
+  - em "Dava para fazer diferente", o jogo marca em verde no tabuleiro a jogada que teria pego a persona perdida (ou alcançado mais gente) e dá até três dicas, como jogar em ritmo e desviar do cancelamento.
+- Os post-its não esticam mais para acompanhar a altura dos botões.
+
 # 1.89 · ritmo mais longo com tic-tac e contorno da peça de volta
 
 - A barra do ritmo ficou mais longa: começa com 7 segundos e perde meio segundo a cada carta em ritmo, até no mínimo 4,5 segundos.
