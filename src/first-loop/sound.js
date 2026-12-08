@@ -24,4 +24,6 @@ const Sfx=(()=>{
  function grade(gr){play({exceptional:'crit',great:'good',normal:'good',partial:'bad',critical:'fail'}[gr]);}
  function onceFor(key){if(once.has(key))return false;once.add(key);return true;}
  if(typeof document!=='undefined')bindClicks();
- return{play,roll,week,typing,menu,dice,grade,onceFor,start,get on(){return cfg.music||cfg.sfx;}};})();
+ // 1.88: tons curtos para as notas do tabuleiro de marketing
+ let actx=null;function tone(f,d=.13,type='square',v=.09,when=0){if(!cfg.sfx||!(cfg.sfxVol>0))return;try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();if(actx.state==='suspended')actx.resume();const t=actx.currentTime+when,o=actx.createOscillator(),gn=actx.createGain();o.type=type;o.frequency.setValueAtTime(f,t);gn.gain.setValueAtTime(v*cfg.sfxVol,t);gn.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(gn).connect(actx.destination);o.start(t);o.stop(t+d+.02);}catch(e){}}
+ return{tone,play,roll,week,typing,menu,dice,grade,onceFor,start,get on(){return cfg.music||cfg.sfx;}};})();

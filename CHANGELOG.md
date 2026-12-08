@@ -1,3 +1,19 @@
+# 1.88 · campanha com ritmo, multiplicador, notas e fogo
+
+- O tabuleiro de marketing ganhou uma conta de seguidores × mult embaixo das cartas:
+  - cada pessoa nova alcançada soma +5 seguidores, cada persona soma +20 e +1 no mult, e o cliente do concorrente convertido soma +10. O cancelamento tira 15;
+  - os números pulam da casa alcançada e o tabuleiro treme mais forte conforme o mult sobe.
+- Ritmo:
+  - quando a peça termina de se espalhar, corre uma barra de tempo;
+  - jogar outra carta antes de ela acabar sobe o mult em 0,5, reinicia a barra e conta o ritmo (×2, ×3);
+  - a barra fica mais curta a cada carta e pisca vermelha no fim;
+  - quando ela zera, o total bate no meio da tela, voa até os seguidores do HUD e o número sobe contando.
+- O mult muda de cara conforme cresce: amarelo a partir de 1,5, balançando a partir de 2,5 e pegando fogo em pixel a partir de 4.
+- Notas: cada casa alcançada toca a próxima nota de uma escala que sobe, com uma notinha ♪ subindo da casa. Usa o volume de efeitos do jogo.
+- Os seguidores ganhos no tabuleiro entram de verdade nos seguidores da empresa (HUD e perfil no Nexus).
+- O mural "o que você jogou" saiu do quadro para dar lugar à conta. Os combos de cartas continuam aparecendo no aviso de combo.
+- O protótipo do efeito está em amostras-marketing/juice-campanha.html.
+
 # 1.87 · campanha num quadro branco e TV de volta ao lado da cama
 
 - O tabuleiro de marketing agora é um quadro branco de rodinhas, com caneta e apagador na bandeja:
