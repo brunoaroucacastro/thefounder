@@ -115,13 +115,22 @@ const PilotWorld=(()=>{
    // quadro da prancheta: planta azul e bilhete amarelo da persona
    {const a=AX+3.5*16,b=AX+4.95*16,top=AY-40;cork(a,b,top,19);F(g,a+3,top+3,7,10,'#FFD477');F(g,a+4,top+6,5,1,'#AC9965');F(g,a+4,top+8,4,1,'#AC9965');F(g,a+4,top+10,5,1,'#AC9965');pin(a+6,top+2);
     F(g,a+12,top+4,9,11,'#1676B9');for(let i=0;i<3;i++){F(g,a+12+i*3,top+4,1,11,'#41ADFB');F(g,a+12,top+4+i*4,9,1,'#41ADFB');}F(g,a+13,top+5,2,2,'#D98596');F(g,a+16,top+5,2,2,'#D98596');pin(a+16,top+3,'#88A51B');}
-   // quadro dos concorrentes: o seu produto em laranja e os rivais em post-its
-   {const a=AX+5.05*16,b=AX+6.6*16,top=AY-40;cork(a,b,top,19);[['#F49A70',3,3],['#FFD477',12,3],['#9AD7FF',3,10],['#F5C1C4',12,10]].forEach(([c,dx,dy],i)=>{F(g,a+dx,top+dy,7,6,c);F(g,a+dx+1,top+dy+2,5,1,'#151B3033');F(g,a+dx+1,top+dy+4,3,1,'#151B3033');pin(a+dx+3,top+dy-1,i?'#DD5D2D':'#88A51B');});}}
+   }
   // prateleira de livros sobre o criado-mudo
   F(g,AX+2,AY-20,22,2,'#7E5536');[['#1676B9',3,7],['#DD5D2D',6,6],['#F4AB2D',9,8],['#88A51B',12,5]].forEach(([c,x,h])=>F(g,AX+x,AY-20-h,3,h,c));
   // tapete listrado
   {const [x0,y0]=A(2.4,3),[x1,y1]=A(6.4,6.3);F(g,x0,y0,x1-x0,y1-y0,'#60456F');F(g,x0+2,y0+2,x1-x0-4,y1-y0-4,'#934E65');F(g,x0+5,y0+5,x1-x0-10,y1-y0-10,'#60456F');for(let i=0;i<6;i++)F(g,x0+9+i*10,y0+7,5,y1-y0-14,i%2?'#F49A70':'#FFD477');for(let y=y0+1;y<y1-1;y+=2){F(g,x0-2,y,2,1,'#FFD477');F(g,x1,y,2,1,'#FFD477');}}
   plantPot(g,.45,.75,true,'#DD5D2D');
+  // quadro branco de chão com rodinhas: é onde vai ficar a mecânica de marketing
+  {const [bx0,bt]=A(6.66,2.35,2.05),[bx1,bb]=A(7.84,2.35,.78),yF=A(6.6,2.5,0)[1],xL=bx0+1,xR=bx1-3;
+   F(g,bx0-1,yF-1,bx1-bx0+3,2,'#4B3020');
+   for(const x of [xL,xR]){F(g,x,bt+2,2,yF-bt-3,'#929C9D');F(g,x+1,bt+2,1,yF-bt-3,'#505C60');}
+   F(g,xL-2,yF-3,6,2,'#505C60');F(g,xR-2,yF-3,6,2,'#505C60');
+   for(const x of [xL-2,xL+2,xR-2,xR+2]){F(g,x,yF-1,2,2,'#252D49');F(g,x,yF-1,1,1,'#46516F');}
+   F(g,bx0,bt,bx1-bx0,bb-bt,'#505C60');F(g,bx0+1,bt+1,bx1-bx0-2,bb-bt-2,'#D5D9D8');F(g,bx0+2,bt+2,bx1-bx0-4,bb-bt-5,'#FFF5DF');
+   F(g,bx0+3,bt+3,7,1,'#252D49');F(g,bx0+3,bt+6,4,1,'#1676B9');F(g,bx0+3,bt+8,6,1,'#1676B9');
+   F(g,bx1-9,bt+9,1,2,'#DD5D2D');F(g,bx1-8,bt+8,1,1,'#DD5D2D');F(g,bx1-7,bt+7,1,1,'#DD5D2D');F(g,bx1-6,bt+6,1,1,'#DD5D2D');F(g,bx1-5,bt+5,1,1,'#DD5D2D');F(g,bx1-6,bt+4,2,1,'#DD5D2D');F(g,bx1-4,bt+5,1,2,'#DD5D2D');
+   F(g,bx0+1,bb-3,bx1-bx0-2,2,'#929C9D');F(g,bx0+1,bb-1,bx1-bx0-2,1,'#505C60');F(g,bx0+4,bb-4,3,1,'#1676B9');F(g,bx0+8,bb-4,3,1,'#DD5D2D');}
   // mesa com gaveteiro, teclado, caneca, caderno e luminária
   {const d=B(g,3.4,0,.72,3.1,1.35,.08,'#996F4B');B(g,5.55,.1,0,.85,1.2,.72,'#7E5536');for(const yy of [.42,.62])F(g,A(5.62,1.3,yy)[0],A(5.62,1.3,yy)[1],11,1,'#D2B98C');
    F(g,A(3.5,1.3)[0],A(3.5,1.3,.72)[1],2,9,'#7E5536');void d;
@@ -315,7 +324,7 @@ const PilotWorld=(()=>{
   if(o.border){c.strokeStyle=o.border;c.lineWidth=1.5;c.stroke();}
   if(o.progress!=null){rrect(c,x-w/2+8,y+h/2-6,w-16,3,1.5);c.fillStyle='rgba(36,29,51,.15)';c.fill();rrect(c,x-w/2+8,y+h/2-6,(w-16)*Math.max(0,Math.min(1,o.progress)),3,1.5);c.fillStyle='#F4AB2D';c.fill();}
   c.fillStyle=o.color||'#151B30';c.textAlign='center';c.textBaseline='middle';c.fillText(text,x,y-(o.progress!=null?2:0)+.5);c.textAlign='left';c.textBaseline='alphabetic';c.restore();}
- const SPOTS={bench:{at:[4.8,.5,1.55],w:66,h:56,label:'COMPUTADOR',icon:'💻',tag:[4.8,.5,3.0]},products:{at:[7.35,.3,1.05],w:54,h:70,label:'PRODUTOS',icon:'🏆',tag:[7.35,.3,2.45]},cash:{at:[.36,4.26,.85],w:40,h:40,label:'FINANÇAS',icon:'🐷',tag:[.36,4.26,1.75]},clients:{at:[4.75,0,2.62],w:110,h:44,label:'CLIENTES',icon:'👥',tag:[4.75,0,3.6]}};
+ const SPOTS={bench:{at:[4.8,.5,1.55],w:66,h:56,label:'COMPUTADOR',icon:'💻',tag:[4.8,.5,3.0]},products:{at:[7.35,.3,1.05],w:54,h:70,label:'PRODUTOS',icon:'🏆',tag:[7.35,.3,2.45]},cash:{at:[.36,4.26,.85],w:40,h:40,label:'FINANÇAS',icon:'🐷',tag:[.36,4.26,1.75]},clients:{at:[4.22,0,2.62],w:70,h:44,label:'CLIENTES',icon:'👥',tag:[4.22,0,3.6]}};
  const OFFICE_SPOTS={bench:SPOTS.bench,products:SPOTS.products,
   cash:{at:[.4,1.5,.32],w:44,h:46,label:'FINANÇAS',icon:'💰',tag:[.4,1.5,1.3]},
   history:{at:[3.3,0,2.45],w:66,h:54,label:'DESEMPENHO',icon:'📈',tag:[3.3,0,3.6]},

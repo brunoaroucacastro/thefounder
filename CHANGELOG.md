@@ -1,3 +1,11 @@
+# 1.83 · quarto: um mural só e o quadro branco do marketing
+
+- Atrás do computador fica só o mural de cortiça da criação de produto (a planta azul e o bilhete da persona). O mural dos concorrentes saiu.
+  - O clique de clientes agora fica em cima desse mural, e não mais entre os dois murais, em cima do ícone do computador.
+- Novo quadro branco de chão com rodinhas, no canto direito do quarto, entre a mesa e a estante.
+  - Moldura e pés de metal (cinza), superfície creme, rabiscos de caneta e a bandejinha com dois marcadores.
+  - É onde vai funcionar a mecânica de marketing. Por enquanto ele é só cenário: o tabuleiro de campanha continua abrindo do mesmo jeito.
+
 # 1.82 · música também no fim de semana
 
 - A música parava no fim da semana e só voltava na segunda (regra da 0.69). Como o fim de semana agora é passeio pela cidade, ela ficava em silêncio por lá, e só se ouviam os sons ambientes.
