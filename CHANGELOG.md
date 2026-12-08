@@ -1,3 +1,13 @@
+# 1.86 · mesa com teclado, mural mais alto e TV na parede
+
+- Mesa do computador:
+  - o monitor ficou menor e mais para a frente da mesa;
+  - entrou um teclado de verdade na frente dele, mais largo que a cabeça do personagem, com o mouse ao lado.
+- O mural de cortiça subiu e agora aparece inteiro acima do monitor. O relógio subiu junto, e o ícone do computador desceu para cima do monitor.
+- A estante de livros saiu do quarto. Os produtos continuam no app Produtos do celular.
+- A TV agora fica presa na parede da direita, com a tela virada para o quarto. O videogame fica num rack baixo embaixo dela e um puff roxo fica no chão, na frente, com o controle em cima. À noite a luz da tela cai no quarto.
+- Saíram o rack e a TV do pé da cama.
+
 # 1.85 · estante e TV viradas para quem usa, mural grande e sem pisca-pisca
 
 - A estante agora fica de lado, encostada na parede da direita, com os livros virados para dentro do quarto. Com estoque, os produtos aparecem nas prateleiras dela.
