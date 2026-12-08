@@ -1,3 +1,15 @@
+# 1.87 · campanha num quadro branco e TV de volta ao lado da cama
+
+- O tabuleiro de marketing agora é um quadro branco de rodinhas, com caneta e apagador na bandeja:
+  - a grade é desenhada em caneta azul, com as casas especiais coloridas como antes;
+  - um risco de caneta separa o tabuleiro da campanha;
+  - os títulos ganharam grifo de marca-texto amarelo;
+  - entram rabiscos de brainstorming: uma lâmpada, um gráfico subindo, uma seta apontando para as cartas e riscos de movimento ao lado da grade;
+  - as cartas continuam como post-its com fita, e o desenho de cada uma foi para o canto para o texto não encavalar;
+  - as caixas de alcance, energia e personas e o mural viraram contornos de caneta.
+- A TV voltou a ser a fina, de lado, num rack baixo. Agora ela fica encostada na parede da direita, na altura da cama, com a tela virada para a cama. O puff continua na frente.
+- Para testes, o jogo expõe um atalho que redesenha a tela.
+
 # 1.86 · mesa com teclado, mural mais alto e TV na parede
 
 - Mesa do computador:

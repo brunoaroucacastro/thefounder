@@ -150,12 +150,12 @@ const PilotWorld=(()=>{
   {const [x0,y0]=A(.1,2.25);F(g,x0,y0,10,12,'#3F4C3A');F(g,x0+1,y0+1,8,10,'#84917A');F(g,AX-6,y0-4,6,18,'#7E5536');F(g,AX-6,y0-4,6,1,'#B58A61');F(g,AX-5,y0-3,4,16,'#996F4B');F(g,AX-3,y0+5,2,2,'#C99B4B');}
   // chinelos e livros no chão
   F(g,A(1.55,7.3)[0],A(1.55,7.3)[1],3,5,'#FFD477');F(g,A(1.82,7.35)[0],A(1.82,7.35)[1],3,5,'#FFD477');
-  // TV presa na parede da direita com a tela virada para o quarto, videogame num rack baixo embaixo e um puff na frente (só cenário)
-  {const r=B(g,7.5,2.15,0,.5,.95,.3,'#7E5536',{top:'#996F4B'});const c=B(g,7.6,2.4,.3,.3,.36,.12,'#D5D9D8',{top:'#FFF5DF'});F(g,c.x0,c.bot-2,1,1,'#41ADFB');
-   {const wx=Math.round(AX+128),t0=A(0,2.05,1.75)[1],t1=A(0,3.15,.95)[1];F(g,wx-3,t0+3,3,t1-t0-6,'#505C60');F(g,wx-8,t0,6,t1-t0,'#151B30');F(g,wx-7,t0+1,4,t1-t0-2,'#1676B9');F(g,wx-7,t0+1,1,t1-t0-2,'#41ADFB');
-    F(g,wx-6,t0+3,2,2,'#FFD477');F(g,wx-6,t1-7,3,4,'#88A51B');F(g,wx-5,t1-10,1,2,'#DD5D2D');F(g,wx-6,Math.round((t0+t1)/2)-2,3,1,'#9AD7FF');}
-   const [px,py]=A(6.7,2.75,.32);F(g,px-6,py+4,13,1,'#4B3020');O(g,px,py+2,6,3,'#60456F');O(g,px,py,6,3,'#9876B7');O(g,px-1,py-1,3,1,'#C9ACDD');F(g,px,py-3,1,1,'#60456F');F(g,px-1,py,4,1,'#252D49');F(g,px+2,py-1,1,1,'#DD5D2D');
-   F(g,px+3,py+1,1,1,'#151B30');F(g,px+4,py+2,r.x0-px-4,1,'#151B30');}
+  // TV fina de lado num rack baixo, encostada na parede da direita na altura da cama, com a tela virada para a cama; puff na frente (só cenário)
+  {const r=B(g,7.3,5.55,0,.7,1.25,.3,'#7E5536',{top:'#996F4B'});
+   B(g,7.66,6.05,.3,.18,.3,.1,'#151B30');const tv=B(g,7.64,5.63,.4,.2,1.1,.72,'#252D49',{top:'#46516F'});F(g,tv.x0,tv.top,1,tv.bot-tv.top,'#41ADFB');
+   const c=B(g,7.34,6.37,.3,.24,.3,.1,'#D5D9D8',{top:'#FFF5DF'});F(g,c.x0+1,c.bot-1,1,1,'#41ADFB');
+   const [px,py]=A(6.75,6.15,.32);F(g,px-6,py+4,13,1,'#4B3020');O(g,px,py+2,6,3,'#60456F');O(g,px,py,6,3,'#9876B7');O(g,px-1,py-1,3,1,'#C9ACDD');F(g,px,py-3,1,1,'#60456F');F(g,px-1,py,4,1,'#252D49');F(g,px+2,py-1,1,1,'#DD5D2D');
+   F(g,px+3,py+1,1,1,'#151B30');F(g,px+4,py+2,c.x0-px-4,1,'#151B30');F(g,c.x0,c.bot-1,1,py+3-c.bot,'#151B30');}
   B(g,2.3,.35,0,.36,.27,.07,'#1676B9');B(g,2.32,.37,.07,.31,.24,.06,'#F4AB2D');/* 1.60 · impressora no quarto, num gaveteiro baixo ao lado da mesa */{B(g,2.82,.05,0,.52,.58,.42,'#996F4B');F(g,A(2.86,.63,.3)[0],A(2.86,.63,.3)[1],6,1,'#D2B98C');B(g,2.86,.1,.42,.44,.44,.16,'#D5D9D8',{top:'#929C9D'});B(g,2.93,.13,.58,.3,.22,.02,'#FFF5DF',{edge:false});const [px,py]=A(3.2,.54,.5);F(g,px,py,2,1,'#48B875');F(g,A(2.9,.54,.47)[0],A(2.9,.54,.47)[1],6,1,'#252D49');}}
  function office(g){floorTiles(g);shell(g,'#FFF5DF',null,'#252D49',true);
   {const [x0,y0]=A(2.6,2.7),[x1,y1]=A(6.4,6.4);F(g,x0,y0,x1-x0,y1-y0,'#616C6F');F(g,x0+2,y0+2,x1-x0-4,y1-y0-4,'#717C7F');F(g,x0+5,y0+5,x1-x0-10,1,'#828C8E');}
@@ -225,7 +225,7 @@ const PilotWorld=(()=>{
    R.rect(0,0,AW,AH,{block:1,wall:true,cls:2});R.rect(AX,AY-40,128,40,{block:0,cls:1});R.rect(AX,AY,128,AH-AY,{block:0,cls:0});
    if(office)boxR(R,6.75,0,0,1.2,.55,1.95,.85);boxR(R,5.55,.1,0,.85,1.2,.72,.7);
    if(office){boxR(R,.08,1.2,0,.62,.62,.58,.6);boxR(R,.12,7.3,0,.42,.42,1.32,.6);}
-   else{boxR(R,.05,3.95,0,.62,.62,.6,.6);boxR(R,0,4.75,0,.16,2.3,1.15,.8);boxR(R,7.5,2.15,0,.5,.95,.3,.6);}
+   else{boxR(R,.05,3.95,0,.62,.62,.6,.6);boxR(R,0,4.75,0,.16,2.3,1.15,.8);boxR(R,7.3,5.55,0,.7,1.25,.3,.6);boxR(R,7.64,5.63,.4,.2,1.1,.72,.8);}
    CRATE_SPOTS.slice(0,nCr).forEach(p=>boxR(R,...p,.6));
    // sem luz: telas, cúpula acesa, vidro da janela e lâmpadas do varal mantêm a cor própria
    if(office)R.rect(mx-1,my-18,26,19,{unlit:true});else R.rect(mx-1,my-16,22,17,{unlit:true});if(!cur)R.rect(wa,AY-36,wb-wa,22,{unlit:true});
@@ -235,7 +235,7 @@ const PilotWorld=(()=>{
   L.lights=office?[{id:'tela',type:'tela',x:mx+12,y:my-7,r:44,power:.8,cool:true,on:true},winLight,
     ...Array.from({length:staff},(_,i)=>{const [sx,sy]=A(SEATS[i].x-.5,SEATS[i].y-1.35,.78);return {id:'tela'+i,type:'tela',x:sx+7,y:sy-8,r:30,power:.6,cool:true,on:true};})]
    :[{id:'luminaria',type:'luminária',x:lx-6,y:ly-9,r:84,power:1,on:true},{id:'tela',type:'tela',x:mx+12,y:my-7,r:40,power:.75,cool:true,on:true},winLight,
-    {id:'tv',type:'tela',x:Math.round(AX+7.7*16),y:A(7.7,2.6,1.3)[1],r:40,power:.6,cool:true,on:true}];
+    {id:'tv',type:'tela',x:Math.round(AX+7.55*16),y:A(7.55,6.15,.75)[1],r:36,power:.6,cool:true,on:true}];
   // 1.80 · sol pela janela: faixa no chão que segue o ângulo do sol (0° esquerda, -90° alto, -180° direita); o cômodo fica um degrau abaixo de dia
   const sun=cur?null:LightingSystem.Sun.at(h,6,18.3);
   L.setSun((office?'e':'q')+(sun?Math.round(sun.deg)+':'+Math.round(sun.str*10):'-'),sun?1+Math.round(2*sun.warm):0,sun&&(buf=>LightingSystem.Sun.shaft(buf,AW,AH,{a:wa,b:wb,zb:14,zt:36,floorY:AY},sun,{x0:AX,x1:AX+128,y0:AY,y1:AH})));

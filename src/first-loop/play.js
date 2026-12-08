@@ -1709,12 +1709,12 @@ node.innerHTML='<div class="dice-popup '+kind+'">'+button('×','diceClose','aria
  document.addEventListener('click',e=>{const t=e.target.closest?.('#creator [data-cr="cpconfirm"],#creator [data-cr="cpcancel"]');if(!t)return;e.stopPropagation();cpConfirm=t.dataset.cr==='cpconfirm';crKey='';creatorPaint();},true);
  /* ===== 1.46 · campanha no quadro de cortiça desenhado ===== */
  function nbBoardChrome(){const m=$('board-modal');if(!m||m.hidden||!g.prog)return;m.classList.add('nb-board','bk');const bp=m.querySelector(':scope > .bpanel');if(!bp)return;const W=m.clientWidth||innerWidth,H=m.clientHeight||innerHeight,k=W+'x'+H;if(m.dataset.bk===k&&m.querySelector(':scope > .bk-scene'))return;m.dataset.bk=k;
-  const s=H/372,oy=(-24*s).toFixed(1),Rr=Math.round(W-44*s);let t='<i style="left:0;width:'+(500*s+1).toFixed(1)+'px;background-position:0 '+oy+'px"></i>';
-  for(let x=500*s;x<Rr;x+=330*s)t+='<i style="left:'+x.toFixed(1)+'px;width:'+Math.min(330*s,Rr-x+1).toFixed(1)+'px;background-position:'+(-500*s).toFixed(1)+'px '+oy+'px"></i>';
-  for(let x=Rr+22*s;x<W+20*s;x+=18*s)t+='<i style="left:'+x.toFixed(1)+'px;width:'+(18*s+1).toFixed(1)+'px;background-position:'+(-99*s).toFixed(1)+'px '+oy+'px"></i>';
-  t+='<i class="ck-f" style="left:'+Rr+'px;width:'+(24*s).toFixed(1)+'px;background-position:'+(-118*s).toFixed(1)+'px '+oy+'px"></i>';
-  let sc=m.querySelector(':scope > .bk-scene');if(!sc){sc=document.createElement('div');sc.className='bk-scene';m.prepend(sc);}sc.style.setProperty('--bw',(843*s).toFixed(1)+'px');sc.style.setProperty('--bh',(471*s).toFixed(1)+'px');sc.innerHTML=t;
-  const bx=142*s,by=28*s,bw=Rr-bx,bh=316*s,bs=Math.round(Math.min(bh-24-52,bw*.5));bp.style.setProperty('--bx',bx.toFixed(1)+'px');bp.style.setProperty('--by',by.toFixed(1)+'px');bp.style.setProperty('--bw2',bw.toFixed(1)+'px');bp.style.setProperty('--bh2',bh.toFixed(1)+'px');bp.style.setProperty('--bs',bs+'px');}
+  // 1.87: fundo é a foto do quadro branco; o painel ocupa a área branca e desvia do HUD
+  let hb=0,cl=W;document.querySelectorAll('#hud2 .h2-box').forEach(e=>{const r=e.getBoundingClientRect();if(!r.width||r.top>H*.4)return;hb=Math.max(hb,r.bottom);if(r.left>W/2)cl=Math.min(cl,r.left);});
+  const x0=W*.108,x1=W*.893,y0=H*.094,y1=H*.792,bx=x0+W*.035,by=y0+H*.01,bw=x1-W*.012-bx,bh=y1-H*.022-by,wt=Math.max(0,Math.round(hb+8-by-12)),bs=Math.round(Math.max(160,Math.min(bh-24-wt-8,bw*.46))),dv=bx+16+bs+11;
+  let sc=m.querySelector(':scope > .bk-scene');if(!sc){sc=document.createElement('div');sc.className='bk-scene';m.prepend(sc);}m.classList.add('wb');
+  sc.innerHTML='<i class="wb-bg"></i><i class="wb-d wb-div" style="left:'+dv.toFixed(1)+'px;top:'+(by+wt+14).toFixed(1)+'px;height:'+(bh-wt-24).toFixed(1)+'px"></i><i class="wb-d wb-strk" style="left:'+(x0+6).toFixed(1)+'px;top:'+(by+wt+30).toFixed(1)+'px;height:48px"></i>';
+  bp.style.setProperty('--wtop',wt+'px');bp.style.setProperty('--wcr',Math.max(0,Math.round(bx+bw-cl+10))+'px');bp.style.setProperty('--bx',bx.toFixed(1)+'px');bp.style.setProperty('--by',by.toFixed(1)+'px');bp.style.setProperty('--bw2',bw.toFixed(1)+'px');bp.style.setProperty('--bh2',bh.toFixed(1)+'px');bp.style.setProperty('--bs',bs+'px');}
  addEventListener('resize',()=>{const m=$('board-modal');if(m&&!m.hidden){m.dataset.bk='';nbBoardChrome();}});
  document.addEventListener('click',e=>{const t=e.target.closest?.('#creator [data-cr="mkpick"]');if(!t||t.disabled)return;e.stopPropagation();if(document.querySelector('#creator .mk-slot.picked'))return;t.classList.add('picked');try{Sfx.play('place');}catch(_){}const id=t.dataset.id;setTimeout(()=>dispatch({type:'product',id}),750);},true);
  /* ===== 1.49 · ajustes do primeiro playtest ===== */
@@ -1985,7 +1985,7 @@ node.innerHTML='<div class="dice-popup '+kind+'">'+button('×','diceClose','aria
   if(say!==es.lastSay){es.lastSay=say;es.talkT=performance.now()/1000;}
   o.querySelector('.es-bubble').innerHTML='<small>OTÁVIO · SEU CHEFE</small><p>'+say+'</p>'+(s.btn&&(!need||open)?'<button type="button" class="es-btn es-t" data-es="btn">'+s.btn+'</button>':'');
   o.querySelector('.es-work').innerHTML=open?esPanel(s):'';o.classList.toggle('open',open);}
- try{Object.defineProperty(window,'__g',{get:()=>g,configurable:true});}catch(_){}
+ try{Object.defineProperty(window,'__g',{get:()=>g,configurable:true});}catch(_){}try{Object.defineProperty(window,'__render',{value:()=>{signature='';render();},configurable:true});}catch(_){}
  /* ===== 1.56 · estágio dentro do jogo de verdade: mesmas telas, mesmo dinheiro, mesmas fases; o Otávio fica ao lado guiando ===== */
  var ot=null;
  function esAsk(){if(document.getElementById('es-ask'))return;const d=document.createElement('div');d.id='es-ask';d.setAttribute('role','dialog');d.setAttribute('aria-label','Tutorial');
