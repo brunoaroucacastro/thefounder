@@ -1,3 +1,11 @@
+# 1.84 · quarto reorganizado e TV com videogame
+
+- O quadro branco com rodinhas foi para o canto do fundo, à direita, encostado na parede, no lugar da estante.
+- A estante de produtos foi para o canto da frente, à direita. O ícone de produtos e as prateleiras com o estoque foram junto. No escritório a estante não mudou.
+- Nova TV com videogame no pé da cama, num rack baixo na ponta do tapete. Ela tem um joguinho na tela, o console ao lado e o controle com fio no chão, perto da cama. É só cenário.
+  - À noite a tela continua acesa, como o monitor.
+  - Ela fica acima da área do botão "continuar o projeto", para o botão não cobrir.
+
 # 1.83 · quarto: um mural só e o quadro branco do marketing
 
 - Atrás do computador fica só o mural de cortiça da criação de produto (a planta azul e o bilhete da persona). O mural dos concorrentes saiu.
