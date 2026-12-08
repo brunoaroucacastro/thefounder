@@ -1,3 +1,12 @@
+# 1.85 · estante e TV viradas para quem usa, mural grande e sem pisca-pisca
+
+- A estante agora fica de lado, encostada na parede da direita, com os livros virados para dentro do quarto. Com estoque, os produtos aparecem nas prateleiras dela.
+- A TV fica de lado no pé da cama, num rack baixo, com a tela virada para a cama. É uma tela fina com pezinho; à noite a luz dela cai no tapete, na direção da cama. O videogame fica no rack e o controle com fio no chão, perto da cama.
+- O mural de cortiça atrás do computador ficou quase do tamanho da mesa: ficha da persona, planta azul, post-its e a ficha do produto.
+- O relógio subiu para cima do mural, no meio. O ícone de clientes foi para a direita dele e o do computador desceu um pouco, para não cobrir o relógio.
+- O quadro branco ficou mais largo. A mesa não precisou mudar de lugar.
+- Saiu o pisca-pisca do quarto, junto com a luz dele.
+
 # 1.84 · quarto reorganizado e TV com videogame
 
 - O quadro branco com rodinhas foi para o canto do fundo, à direita, encostado na parede, no lugar da estante.
