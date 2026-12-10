@@ -1,3 +1,12 @@
+# 1.98 · peça neutra, loja com funil e comentários que dizem alguma coisa
+
+- Prancheta: a peça vem sem atributo. Você escolhe a peça, depois o atributo, e encaixa. O botão de trocar atributo saiu.
+- Nexus: cada comentário diz do que a pessoa gostou, do que não gostou ou por que não comprou, sem repetir frase em sequência (`nexus-voice.js`).
+- Nexus: as respostas falam do assunto do comentário. A de graça tem 20% de chance de virar promotor e a que custa um pouco tem 50%. Não responder não tira mais nada.
+- Loja no celular: funil desenhado (viram, entraram, compraram) e estoque no alto. O que não cabe na tela some inteiro, sem cortar no meio.
+- Pedido do cliente durante a venda: aparece no meio da tela, com 15 segundos contados e o efeito de cada resposta escrito no botão.
+- Fim da campanha: saiu o "Dava para fazer diferente".
+
 # 1.97 · textos com cara de gente
 
 - Mais de 200 frases reescritas: avaliações, falas do bairro, concorrentes, tutoriais, resultados do dado e perfis de fundador.

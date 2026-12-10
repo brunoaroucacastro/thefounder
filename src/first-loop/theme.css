@@ -5102,3 +5102,56 @@ body:has([role=dialog][aria-modal=true]:not([hidden])) #moment,body.is-intro #mo
 #moment.done .mm-out{margin-bottom:2px;font-size:16px}
 @media (max-height:700px){#moment{bottom:18px;padding:13px 14px 15px}#moment p{margin:8px 0 9px;font-size:16px}}
 @media (max-height:720px){body:has(#buffs .buff:nth-child(4)) #bubble.speech,body:has(#buffs .buff:nth-child(3)):has(.rail-new) #bubble.speech{display:none!important}}
+
+/* ===== 1.98 ===== */
+/* peça neutra + etiquetas de atributo */
+#creator .ck-piece.pi-post.neu{background:var(--p-creme-1)!important}
+#creator .ck-piece.pi-post.neu .ck-attr span{color:var(--p-cinza-3);font-weight:600}
+#creator .ck-tags{flex:3 1 0;min-width:212px;align-self:center;display:grid;grid-template-columns:1fr 1fr;gap:5px 7px;margin:0 8px 0 14px}
+#creator .ck-tag{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:6px;min-width:0;padding:5px 8px 5px 5px;background:color-mix(in srgb,var(--ax) 30%,var(--p-creme-1));color:var(--p-noite-3);font:700 12.5px/1.1 var(--q-font);box-shadow:2px 3px 0 #252D4955;cursor:pointer}
+#creator .ck-tag i{flex:none;display:grid;place-items:center;width:20px;height:20px;background:var(--ax);color:var(--p-creme-1);font-style:normal;font-size:11px}
+#creator .ck-tag:hover:not(:disabled){translate:0 -2px;background:color-mix(in srgb,var(--ax) 55%,var(--p-creme-1))}
+#creator .ck-tag.on{outline:3px solid var(--p-noite-3);background:color-mix(in srgb,var(--ax) 55%,var(--p-creme-1))}
+#creator .ck-tag:focus-visible{outline:3px solid var(--p-azul-2)}
+#creator .ck-tags.off .ck-tag{opacity:.55;cursor:default}
+#creator .ck-tags.shake{animation:ckShake .3s steps(6)}
+@keyframes ckShake{25%{translate:-6px 0}50%{translate:6px 0}75%{translate:-4px 0}}
+/* loja: funil e estoque no alto; o que não cabe some inteiro, sem cortar no meio */
+#tray .sx-page>div{height:100%;flex-wrap:wrap;align-content:flex-start;overflow:hidden}
+#tray .sx-page>div>*{width:100%;box-sizing:border-box;flex:none}
+#tray .sx-fun{display:grid;gap:3px;padding:0 2px}
+#tray .sx-fr{display:grid;grid-template-columns:1fr 104px;align-items:center;gap:8px}
+#tray .sx-fr span{justify-self:center;display:grid;place-items:center;height:21px;box-sizing:border-box;background:var(--p-ceu-2);box-shadow:inset 0 0 0 2px var(--p-noite-3)}
+#tray .sx-fr.f1 span{background:var(--p-sol-1)}#tray .sx-fr.f2 span{background:var(--p-verde-2)}
+#tray .sx-fr b{font:400 13px/1 Oficina,monospace!important;color:var(--p-noite-3)}
+#tray .sx-fr small{font-size:12px;color:var(--p-cinza-3)}#tray .sx-fr em{font-style:normal;font-weight:800;color:var(--p-noite-3)}
+#tray .sx-voice{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+#tray .sx-voice span,#tray .sx-voice small{display:inline}
+#tray .sx-row:first-child small,#tray .sx-row:first-child b{color:var(--p-noite-3);font-weight:800}
+@media (max-height:760px){#tray .sx-prod{grid-template-columns:54px 1fr!important}#tray .sx-prod .ph-pimg{height:54px}#tray .sx-prod .ph-pimg svg{width:40px;height:40px}#tray #cr-live,#tray .sx-page>div{gap:6px}}
+/* pedido do cliente: no meio da tela, com tempo contado */
+#moment,body.ph-open #moment{left:50%;top:50%;bottom:auto;width:470px;margin-left:0;translate:-50% -50%;padding:18px 20px 20px}
+#moment header b small{display:block;margin-top:4px;font:600 13px/1 var(--q-font);color:var(--p-cinza-3)}
+#moment .mm-time{position:static;height:auto;display:flex;align-items:center;gap:10px;margin:0 0 14px;background:none}
+#moment .mm-time span{flex:1;display:flex;gap:2px;height:12px;padding:2px;background:var(--p-creme-2);box-shadow:0 0 0 2px var(--p-noite-2)}
+#moment .mm-time i{flex:1;height:auto;background:none}#moment .mm-time i.on{background:var(--p-sol-2)}#moment .mm-time.low i.on{background:var(--p-vermelho-2)}
+#moment .mm-time em{min-width:26px;text-align:right;font:400 18px/1 Oficina,monospace}
+#moment .mm-time.low em{color:var(--p-vermelho-2)}
+#moment p{font-size:21px;margin:14px 0}
+#moment .mm-ask{width:100%;margin:8px 0 0;font-size:15px}
+#moment .mm-btns button{font-size:15px}
+#moment .mm-btns button small{display:block;margin-top:4px;font:600 12px/1.2 var(--q-font);color:var(--p-cinza-3)}
+@media (max-height:700px){#moment,body.ph-open #moment{padding:14px 16px 16px;bottom:auto}#moment p{font-size:18px;margin:10px 0}}
+
+/* Nexus: respostas escritas por inteiro */
+.ph-post .nx-reply{display:grid!important;gap:9px;margin:4px 10px 12px!important}
+.ph-post .nx-reply button,#game #social-modal .nx-reply button{all:unset;box-sizing:border-box;display:block;width:100%;padding:7px 9px!important;background:var(--p-creme-1)!important;color:var(--p-noite-3);font:600 12px/1.3 var(--q-font)!important;box-shadow:0 0 0 2px var(--p-noite-3),0 3px 0 2px var(--p-noite-3)!important;cursor:pointer}
+.ph-post .nx-reply button small{display:block;width:auto;margin-top:3px;font:600 11px/1.2 var(--q-font)!important;color:var(--p-cinza-3)}
+.ph-post .nx-reply button:hover{background:var(--p-sol-1)!important}.ph-post .nx-reply button:disabled{opacity:.45;cursor:not-allowed}
+.ph-post .nx-replied{font-size:12px!important}
+/* prancheta: carimbo longe da ficha e o +1 sempre à vista */
+#creator .ck-tags{flex:2.7 1 0;min-width:196px;margin:0 2px 0 10px}
+#creator .ck-piece.pi-post .ck-attr{flex-wrap:wrap}
+.ph-post.gente .ph-nximg,.ph-post.gente .ph-nxpic,.ph-post.gente figure{display:none}
+.ph-post.gente p{font-size:14px!important;line-height:1.35}
+#creator .ck-row .tl-stamp{margin-right:16px}

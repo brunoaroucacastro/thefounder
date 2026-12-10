@@ -39,7 +39,7 @@ const SaleMoments=(()=>{
   if(s.moment){if(s.moment.done){if(s.clock>=s.moment.until)s.moment=null;}else if(s.clock>=s.moment.until||s.stock<1){if(s.moment.kind==='serve')S.streak=0;s.moment=null;s.momentAt=s.clock+gap(s,s.id+':g:'+S.n);}return;}
   if(s.momentAt==null||s.momentAt<(s.sales.windowStart||0)&&(s.sales.fadeWave||0)===0&&s.clock-(s.sales.windowStart||0)<5)s.momentAt=s.clock+35;if(s.momentAt-s.clock>400)s.momentAt=s.clock+60;
   if(s.clock<s.momentAt||s.stock<1)return;s.moment=make(s);}
- const OPTS={serve:[['sim','Serve, pode levar'],['nao','Esse não é pra você']],lote:[['sim','Fechado'],['nao','Manter o preço']],defeito:[['sim','Trocar tudo'],['nao','Pedir desculpas']],criador:[['sim','Mandar 3'],['nao','Agora não']],rival:[['sim','Cobrir: −10% no preço'],['nao','Segurar o preço']]};
+ const OPTS={serve:[['sim','Serve'],['nao','Não serve']],lote:[['sim','Fechado'],['nao','Manter o preço']],defeito:[['sim','Trocar tudo'],['nao','Pedir desculpas']],criador:[['sim','Mandar 3'],['nao','Agora não']],rival:[['sim','Cobrir: −10% no preço'],['nao','Segurar o preço']]};
  function answer(s,choice,{sale,publish}){const m=s.moment;if(!m||m.done)throw Error('Esse pedido já passou.');if(!OPTS[m.kind].some(o=>o[0]===choice))throw Error('Resposta inválida.');
   const S=stat(s),yes=choice==='sim',P=s.prog,out=(tone,text,o={})=>{s.moment={...m,done:true,tone,out:text,...o,until:s.clock+8*speed(s)};s.momentAt=s.clock+gap(s,s.id+':g:'+S.n);};
   if(m.kind==='serve'){const ok=serves(s,m.axis),nm=AX[m.axis].toLowerCase(),right=ok===yes;

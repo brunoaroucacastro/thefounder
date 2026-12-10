@@ -137,18 +137,26 @@ const Progress=(()=>{
    const ask=cat?{id:k+':ask',kind:'cat',cat,week:w,done:false}:s.productId?{id:k+':ask',kind:'version',lineage:s.lineage||s.id,gen:s.generation||1,name:s.name,week:w,done:false}:null;const acat=cat||s.productId,ar=stage2(s)&&RIVALS[acat]?pick(RIVALS[acat],k+'askr'):null;if(ask&&ar){ask.axis=ar.weak;ask.rivalName=ar.name;}
    if(ask){P.fans.asks.push(ask);P.fans.asks=P.fans.asks.slice(-8);publish(s,{id:ask.id,origin:'consumer',fan:true,authorId:'fan-'+who,author:who,context:'Fã da marca',sentiment:'positive',text:(cat?'@'+String(s.company||'').toLowerCase().replace(/[^a-z0-9]/g,'')+' faz um '+G.products.find(p=>p.id===cat).name.toLowerCase()+(ar?' mais '+ADJ[ar.weak]+' que o da '+ar.name:'')+'! Eu compraria no primeiro dia.':'Quero uma nova versão do '+s.name+(ar?' mais '+ADJ[ar.weak]+' que o da '+ar.name:'')+'. Já uso todo dia e dá pra ficar ainda melhor.'),reactions:60+Math.floor(hash(k+'al')*300),comments:['+1','Eu também!','Assino embaixo.']});}}
   // quem reclamou e ficou sem resposta vira cancelamento na próxima campanha
-  const ignored=(s.social?.posts||[]).filter(p=>p.origin==='consumer'&&p.sentiment==='negative'&&!P.fans.replied[p.id]&&p.week===w&&!p.fan&&!p.rivalFan).length;if(ignored)P.fans.bonus.d=Math.min(2,P.fans.bonus.d+1);
+  // 1.98: ignorar comentário não tira mais nada
  }
  // ---------- Nexus: responder posts ----------
- const TONES={thanks:'🙏 Agradecer',explain:'🛠 Explicar',joke:'😄 Brincar'};
- function reply(s,id,tone){const P=ensure(s),post=(s.social?.posts||[]).find(p=>p.id===id);if(!post||!(post.origin==='consumer'||post.provoke))throw Error('Post indisponível.');if(P.fans.replied[id])throw Error('Você já respondeu.');if(!TONES[tone])throw Error('Tom inválido.');
-  if(post.provoke||post.rivalFan)return replyRival(s,post,tone);
-  const good=post.sentiment==='positive'?tone!=='explain':post.sentiment==='negative'?tone==='explain':tone!=='joke';
-  P.fans.replied[id]={tone,good};const lines={thanks:'Opa, obrigado por contar! Mostrei pra equipe toda.',explain:'Você tem razão. Anotei aqui e vou mexer nisso na próxima versão.',joke:'Prometemos que o próximo vem com ainda mais capricho 😄'};
-  post.comments=[...(post.comments||[]),'@'+(s.company||'empresa')+': '+lines[tone],good?(post.author.split(' ')[0]+': Valeu pela resposta!'):(post.author.split(' ')[0]+': Não foi bem isso que eu quis dizer.')];
-  if(good){post.reactions=(post.reactions||0)+5;P.fans.bonus.m=Math.min(3,P.fans.bonus.m+1);}else P.fans.bonus.d=Math.min(3,P.fans.bonus.d+1);return good;}
+ // 1.98: a resposta fala do que a pessoa disse; às vezes ela vira promotora, às vezes só agradece
+ const avgOf=s=>{const R=s.reviews||[];return R.length?R.reduce((n,x)=>n+x.stars,0)/R.length:0;};
+ function tauntLines(s,r){return{thanks:'Tem cliente pra todo mundo. Boa semana aí!',explain:'Nossa nota média é '+avgOf(s).toFixed(1).replace('.',',')+'. E a de vocês?',joke:'Fica tranquila, '+r.name+', a gente deixa um espacinho pra vocês na prateleira 😄'};}
+ function replyOptions(s,post){const P=ensure(s);if(P.fans.replied[post.id]||!(post.origin==='consumer'||post.provoke)||post.week!=null&&post.week<week(s)-1)return[];
+  if(post.provoke){const r=allRivals().find(x=>x.id===post.provoke),L=tauntLines(s,r);return[{id:'thanks',text:L.thanks,hint:'+5% de conversão, sem risco'},{id:'explain',text:L.explain,hint:'+8% se a sua nota for maior que a dela, senão −6%'},{id:'joke',text:L.joke,hint:'+12% com nota 4,2 ou mais, senão −8%'}];}
+  return Voice().options(s,post);}
+ const Voice=()=>typeof NexusVoice!=='undefined'?NexusVoice:require('./nexus-voice.js');
+ function reply(s,id,choice){const P=ensure(s),post=(s.social?.posts||[]).find(p=>p.id===id);if(!post||!(post.origin==='consumer'||post.provoke))throw Error('Post indisponível.');if(P.fans.replied[id])throw Error('Você já respondeu.');
+  const o=replyOptions(s,post).find(x=>x.id===choice);if(!o)throw Error('Esse comentário já é antigo.');if(post.provoke)return replyRival(s,post,choice);
+  if(o.cost){if(s.cash<o.cost)throw Error('Falta caixa para isso.');s.cash=Math.round((s.cash-o.cost)*100)/100;s.operatingCost=Math.round(((s.operatingCost||0)+o.cost)*100)/100;}
+  const good=hash(id+':resp:'+choice)<o.chance,first=post.author.split(' ')[0];P.fans.replied[id]={tone:choice,good};
+  post.comments=[...(post.comments||[]),'@'+(s.company||'empresa')+': '+o.text,first+': '+pick(Voice().THANKS[good?'good':'mid'],id+':volta')];
+  if(good){post.reactions=(post.reactions||0)+5;P.fans.bonus.m=Math.min(3,P.fans.bonus.m+1);}
+  if(post.rivalFan){const r=allRivals().find(x=>x.id===post.rivalFan);if(r){P.rivals.k[r.id].weak=true;if(good)P.rivals.conv[r.cat]=(P.rivals.conv[r.cat]||0)+4;}}
+  return good;}
  function countPost(s,post){const P=s.prog;if(P&&post.origin==='consumer'&&post.sentiment==='positive'&&!post.fan)P.fans.pos++;}
- function consumerComments(s,sentiment,rand){const r=(RIVALS[s.productId]||[]);if(r.length&&sentiment!=='positive'&&rand('rival')<.45){const x=pick(r,s.id+':'+s.sold+':rc');return[{economy:'Comprei o da '+x.name+', era mais barato.',quality:'O da '+x.name+' tem acabamento melhor.',performance:'O da '+x.name+' responde mais rápido.',durability:'O meu da '+x.name+' já tem dois anos.',versatility:'O da '+x.name+' funciona em tudo.',practicality:'O da '+x.name+' é só ligar e usar.'}[x.focus]];}return rand('comment')<.4?['Valeu por contar como foi no uso.']:[];}
+ function consumerComments(s,topic,sentiment,rand){const axis=topic==='price'?'economy':topic,x=(RIVALS[s.productId]||[]).find(r=>r.focus===axis);if(!x||sentiment==='positive'||rand('rival')>=.5)return[];return[{economy:'Comprei o da '+x.name+', era mais barato.',quality:'O da '+x.name+' tem acabamento melhor.',performance:'O da '+x.name+' responde mais rápido.',durability:'O meu da '+x.name+' já tem dois anos.',versatility:'O da '+x.name+' funciona em tudo.',practicality:'O da '+x.name+' é só ligar e usar.'}[axis]];}
  // ---------- bônus da comunidade para a próxima campanha ----------
  function boardBonus(s){const P=s.prog;if(!P)return{m:0,d:0,inf:0,free:0};return{m:P.fans.bonus.m,d:P.fans.bonus.d,inf:P.fans.bonus.inf,free:Math.min(3,Math.floor(Math.max(0,P.fans.pos-P.fans.posUsed)/5))};}
  function useBoard(s,board,graded){const P=s.prog;if(!P)return;if(board){P.combos??={};for(const c of board.combos||[])P.combos[c]=(P.combos[c]||0)+1;if(['great','exceptional'].includes(graded))P.great=(P.great||0)+1;}const b=boardBonus(s);P.fans.posUsed+=b.free*5;P.fans.bonus={m:0,d:0,inf:0};}
@@ -242,7 +250,7 @@ const Progress=(()=>{
   if(post.provoke){const r=allRivals().find(x=>x.id===post.provoke),revs=s.reviews||[],avg=revs.length?revs.reduce((n,x)=>n+x.stars,0)/revs.length:0;let fx;
    if(tone==='thanks'){good=true;fx=['elegancia','🎩','Resposta elegante',1.05];}else if(tone==='explain'){good=avg>=r.rating;fx=good?['numeros','📊','Respondeu com números',1.08]:['pegoumal','😬','Pegou mal',.94];}else{good=avg>=4.2;fx=good?['viral','🔥','Resposta viralizou',1.12]:['pegoumal','😬','Pegou mal',.92];}
    addFx(s,{id:'resp-'+fx[0],kind:fx[3]>=1?'buff':'debuff',icon:fx[1],name:fx[2],eff:'Conversão '+(fx[3]>=1?'+':'−')+Math.round(Math.abs(fx[3]-1)*100)+'% em toda a empresa',src:'Resposta à provocação da '+r.name,mult:fx[3],weeks:2,scope:'all'});
-   post.comments=[...(post.comments||[]),co+{thanks:'Tem cliente pra todo mundo. Boa semana aí!',explain:'Nossa nota média está em '+avg.toFixed(1).replace('.',',')+'. Os clientes respondem por nós.',joke:'Fica tranquila, '+r.name+', a gente deixa um espacinho pra vocês na prateleira 😄'}[tone],good?'Mandou bem!':'Eita, essa doeu… em vocês.'];
+   post.comments=[...(post.comments||[]),co+tauntLines(s,r)[tone],good?'Mandou bem!':'Eita, essa doeu… em vocês.'];
    P.fans.replied[post.id]={tone,good,fx:fx[2]};if(good)post.reactions=(post.reactions||0)+40;return good;}
   const r=allRivals().find(x=>x.id===post.rivalFan);good=tone!=='joke';
   post.comments=[...(post.comments||[]),co+{thanks:'Poxa, que chato. Se quiser testar o nosso, me chama.',explain:'O nosso aguenta bem isso aí. Te mando o teste que a gente fez?',joke:'Clássico da '+r.name+' 😂'}[tone],good?post.author.split(' ')[0]+': Vou dar uma olhada no de vocês.':post.author.split(' ')[0]+': Não achei graça.'];
@@ -257,6 +265,6 @@ const Progress=(()=>{
   const t=reveal(s,'Fofoca do Seu Zé');return t?'Conserto muita coisa aqui, sabe? '+t:'Dos concorrentes, já te contei tudo o que eu sei.';}
  function deduceRival(s,rid,axis){const slot=deduceSlot(s);if(!slot.ok)throw Error(slot.why);const r=allRivals().find(x=>x.id===rid),K=ensure(s).rivals.k[rid];if(!r)throw Error('Concorrente indisponível.');if(!AXIS[axis])throw Error('Escolha um atributo.');if(K.weak)throw Error('Já sabemos o ponto fraco.');if(K.wrong.includes(axis))throw Error('Esse atributo já foi descartado.');s.prog.tried[slot.window.id]=true;const ok=r.weak===axis;if(ok){K.weak=true;K.focus=true;}else K.wrong.push(axis);return ok;}
  function tagCandidates(s,list){if(!stage2(s)||!list?.length)return;const cats=(s.unlocked||[]).filter(c=>RIVALS[c]);if(!cats.length||hash(s.id+':cand:'+(s.team?.seq||0))>=.3)return;const cat=pick(cats,s.id+':cc:'+(s.team?.seq||0)),r=pick(RIVALS[cat],s.id+':cr:'+(s.team?.seq||0));list[0].ex={id:r.id,name:r.name};}
- return{hash,pick,RIVAL_AT,boardStage,boardScene,startLevel,devCostNew,nextGoal,ALL_PIECES,STARTER_PIECES,ALL_CARDS,STARTER_CARDS,CARD_NAMES,RIVALS,ACH,TONES,RESEARCH_COST,CREDIT_AT,LINE_KIND,LINE_SYM,AXIS,ensure,research,finishLab,onLaunch,onWeek,addFx,effects,factor,fit,achieve,checkAch,reply,countPost,consumerComments,boardBonus,useBoard,ranking,truth,deduceSlot,deduce,bookStats,townAct,onHire,allRivals,rivalPrices,avgRivalPrice,nearestRival,priceComp,matIndex,matPrice,onBuy,onDay,onReview,onBoard,boardPress,deduceRival,tagCandidates,catSold,stage2,nextSecret,lockedPieces,lockedCards,lockedCats,week};
+ return{hash,pick,RIVAL_AT,boardStage,boardScene,startLevel,devCostNew,nextGoal,ALL_PIECES,STARTER_PIECES,ALL_CARDS,STARTER_CARDS,CARD_NAMES,RIVALS,ACH,replyOptions,RESEARCH_COST,CREDIT_AT,LINE_KIND,LINE_SYM,AXIS,ensure,research,finishLab,onLaunch,onWeek,addFx,effects,factor,fit,achieve,checkAch,reply,countPost,consumerComments,boardBonus,useBoard,ranking,truth,deduceSlot,deduce,bookStats,townAct,onHire,allRivals,rivalPrices,avgRivalPrice,nearestRival,priceComp,matIndex,matPrice,onBuy,onDay,onReview,onBoard,boardPress,deduceRival,tagCandidates,catSold,stage2,nextSecret,lockedPieces,lockedCards,lockedCats,week};
 })();
 if(typeof module!=='undefined')module.exports=Progress;

@@ -21,7 +21,7 @@ for(let seed=1;seed<=30;seed++){
  reviews+=events.filter(e=>e.reviewed).length;
  posts+=events.filter(e=>e.posted).length;
  both+=events.filter(e=>e.reviewed&&e.posted).length;
- for(const post of s.social.posts.filter(p=>p.origin==='consumer')){
+ for(const post of s.social.posts.filter(p=>p.origin==='consumer'&&p.purchaseId)){
   const experience=s.social.purchases[post.purchaseId];
   assert(experience.posted);
   assert.equal(post.sentiment,experience.sentiment);
