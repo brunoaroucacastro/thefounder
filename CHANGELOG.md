@@ -1,3 +1,8 @@
+# 1.99 · sem atributo, a peça não encaixa
+
+- Prancheta: a planta fica travada até você escolher o atributo da peça, e as etiquetas ganham destaque. Saiu o texto "sem atributo".
+- Planta cheia com empate entre atributos: o +1 vai para o atributo da primeira peça colocada entre os empatados. Antes ia para o primeiro da lista, quase sempre Qualidade.
+
 # 1.98 · peça neutra, loja com funil e comentários que dizem alguma coisa
 
 - Prancheta: a peça vem sem atributo. Você escolhe a peça, depois o atributo, e encaixa. O botão de trocar atributo saiu.

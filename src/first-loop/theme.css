@@ -5155,3 +5155,7 @@ body:has([role=dialog][aria-modal=true]:not([hidden])) #moment,body.is-intro #mo
 .ph-post.gente .ph-nximg,.ph-post.gente .ph-nxpic,.ph-post.gente figure{display:none}
 .ph-post.gente p{font-size:14px!important;line-height:1.35}
 #creator .ck-row .tl-stamp{margin-right:16px}
+
+/* 1.99: sem atributo, a planta fica travada e as etiquetas chamam */
+#creator .ck-planwrap.lock .ck-plan{opacity:.55}#creator .ck-planwrap.lock .cr-cell{cursor:not-allowed}
+#creator .ck-tags.ask{outline:3px solid var(--p-sol-2);outline-offset:7px}
