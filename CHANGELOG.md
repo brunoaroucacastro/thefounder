@@ -1,3 +1,16 @@
+# 1.96 · pedidos na venda, metas à vista e campanhas que mudam
+
+Medido com robôs de quatro perfis, em partidas de 20 semanas, antes e depois.
+
+- Durante a venda, chega gente com um pedido ("É presente. Não posso passar vergonha."). Você decide se o seu produto serve. Acertar vende, errar custa caixa e um cancelamento na próxima campanha. Três acertos seguidos dão um promotor (`moments.js`).
+- Mais tarde chegam também pedidos de lote com desconto, defeitos, criadores de vídeo e promoções dos concorrentes.
+- Painel da esquerda: a próxima meta fica sempre à vista, com barra e prêmio. São 23 metas, antes eram 6.
+- Quadro de campanha: o tamanho agora acompanha quantas campanhas você já fez. Antes voltava ao quadro de iniciante a cada produto novo.
+- Cada campanha acontece num dia diferente: feira, feriado, praça ocupada, verba extra. Muda onde as pessoas estão e quanta energia você tem.
+- Prancheta: produtos novos passam a nascer em níveis maiores depois de 4 e de 10 campanhas. A estrela e o conflito entre Qualidade e Economia aparecem mais cedo e são explicados na ficha.
+- Concorrentes reagem a partir da quarta campanha, sem esperar os R$ 100 mil.
+- O caixa continua apertado: a nota da campanha agora pesa no resultado e pedido errado custa dinheiro.
+
 # 1.95 · avaliações mais variadas e Finanças com um título só
 
 - Avaliações: cada pista agora tem quatro jeitos de ser dita, e o elogio de abertura aparece em metade delas. Antes quase todas abriam e fechavam com a mesma frase.

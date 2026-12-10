@@ -20,13 +20,45 @@ const Progress=(()=>{
  const WEAK_LINE={durability:(n,p)=>'Meu '+p+' da '+n+' quebrou de novo. Terceiro em um ano.',economy:(n,p)=>'O '+p+' da '+n+' é bom, mas o preço está um absurdo.',quality:(n,p)=>'O acabamento do '+p+' da '+n+' é fraquinho, descascou todo.',performance:(n,p)=>'O '+p+' da '+n+' é lento demais pro que eu preciso.',practicality:(n,p)=>'Configurar o '+p+' da '+n+' é um parto.',versatility:(n,p)=>'O '+p+' da '+n+' só funciona num aparelho. Que raiva.'};
  const allRivals=()=>Object.entries(RIVALS).flatMap(([cat,l])=>l.map(r=>({...r,cat})));
  const ACH=[
-  {id:'sold100',icon:'📦',name:'Cem unidades',text:'Venda 100 unidades no total.',reward:'piece'},
+  {id:'sold25',icon:'📦',name:'As primeiras 25',text:'Venda 25 unidades no total.',reward:'piece',v:s=>soldAll(s),goal:25},
+  {id:'serve3',icon:'💬',name:'Bom de ouvido',text:'Acerte 3 pedidos de clientes seguidos.',reward:'piece',v:s=>s.prog.serve?.best||0,goal:3},
+  {id:'combo1',icon:'⛓',name:'Primeiro combo',text:'Faça um combo de cartas numa campanha.',reward:'card',v:s=>Object.keys(s.prog.combos||{}).length,goal:1},
+  {id:'sold100',icon:'📦',name:'Cem unidades',text:'Venda 100 unidades no total.',reward:'piece',v:s=>soldAll(s),goal:100},
   {id:'five',icon:'⭐',name:'Cinco estrelas',text:'Receba a primeira avaliação de 5 estrelas.',reward:'piece'},
-  {id:'rev50',icon:'💰',name:'R$ 50 mil',text:'Fature R$ 50 mil no total.',reward:'card'},
-  {id:'nv6',icon:'🛠',name:'Nível 3',text:'Leve um produto ao nível 3.',reward:'piece'},
-  {id:'twoCats',icon:'🗂',name:'Duas frentes',text:'Lance produtos de duas categorias diferentes.',reward:'card'},
-  {id:'fans10',icon:'💬',name:'Comunidade',text:'Junte 10 posts positivos de clientes no Nexus.',reward:'piece'}];
+  {id:'book1',icon:'🔍',name:'Primeira pista',text:'Decifre uma fala no livro.',reward:'piece',v:s=>bookDone(s),goal:1},
+  {id:'per3',icon:'👥',name:'Três públicos',text:'Venda para 3 personas diferentes.',reward:'card',v:s=>people(s),goal:3},
+  {id:'great3',icon:'📣',name:'Boca no mundo',text:'Faça 3 campanhas bem direcionadas.',reward:'card',v:s=>s.prog.great||0,goal:3},
+  {id:'fans10',icon:'💬',name:'Comunidade',text:'Junte 10 posts positivos de clientes no Nexus.',reward:'piece',v:s=>s.prog.fans?.pos||0,goal:10},
+  {id:'twoCats',icon:'🗂',name:'Duas frentes',text:'Lance produtos de duas categorias diferentes.',reward:'card',v:s=>new Set(s.prog.cats||[]).size,goal:2},
+  {id:'rev50',icon:'💰',name:'R$ 50 mil',text:'Fature R$ 50 mil no total.',reward:'card',v:s=>revAll(s),goal:50000},
+  {id:'nv6',icon:'🛠',name:'Nível 3',text:'Leve um produto ao nível 3.',reward:'piece',v:s=>(s.level||4)-3,goal:3},
+  {id:'combo4',icon:'⛓',name:'Quatro combos',text:'Descubra 4 combos diferentes.',reward:'piece',v:s=>Object.keys(s.prog.combos||{}).length,goal:4},
+  {id:'serve8',icon:'💬',name:'Vendedor nato',text:'Acerte 8 pedidos seguidos.',reward:'piece',v:s=>s.prog.serve?.best||0,goal:8},
+  {id:'book4',icon:'🔍',name:'Detetive',text:'Decifre 4 falas no livro.',reward:'piece',v:s=>bookDone(s),goal:4},
+  {id:'sold500',icon:'📦',name:'Quinhentas na rua',text:'Venda 500 unidades no total.',reward:'piece',v:s=>soldAll(s),goal:500},
+  {id:'pass1',icon:'🏆',name:'Ultrapassagem',text:'Venda mais que um concorrente por 4 semanas.',reward:'piece',v:s=>Object.keys(s.prog.rivals?.passed||{}).length,goal:1},
+  {id:'per6',icon:'👥',name:'Seis públicos',text:'Venda para 6 personas diferentes.',reward:'piece',v:s=>people(s),goal:6},
+  {id:'rev250',icon:'💰',name:'R$ 250 mil',text:'Fature R$ 250 mil no total.',reward:'piece',v:s=>revAll(s),goal:250000},
+  {id:'nv8',icon:'🛠',name:'Nível 5',text:'Leve um produto ao nível 5.',reward:'piece',v:s=>(s.level||4)-3,goal:5},
+  {id:'combo8',icon:'⛓',name:'Todos os combos',text:'Descubra os 8 combos.',reward:'piece',v:s=>Object.keys(s.prog.combos||{}).length,goal:8},
+  {id:'book12',icon:'🔍',name:'Lê pensamento',text:'Decifre 12 falas no livro.',reward:'piece',v:s=>bookDone(s),goal:12},
+  {id:'sold2000',icon:'📦',name:'Duas mil',text:'Venda 2.000 unidades no total.',reward:'piece',v:s=>soldAll(s),goal:2000}];
+ // a próxima meta é a mais adiantada entre as três primeiras que faltam
+ function nextGoal(s){const P=s.prog;if(!P)return null;const L=ACH.filter(a=>!P.ach[a.id]&&a.v).slice(0,3).map((a,i)=>{const v=Math.min(a.goal,Math.max(0,a.v(s)));return{id:a.id,icon:a.icon,name:a.name,text:a.text,reward:a.reward,v,goal:a.goal,p:v/a.goal,i};});return L.sort((a,b)=>b.p-a.p||a.i-b.i)[0]||null;}
  const week=s=>s.weekly?.reports?.length||0;
+ // ---------- evolução pela experiência da empresa (1.96) ----------
+ // Antes o quadro seguia só o nível do produto: produto novo voltava para o quadro de iniciante.
+ const RIVAL_AT=4,BENCH=[0,4,10];
+ const boardStage=s=>{const e=s.marketingExp||0;return Math.max(Math.min(3,Math.floor(Math.max(0,(s.level||4)-3)/2)),e<2?0:e<5?1:e<9?2:3);};
+ // a cidade de cada campanha: a primeira é neutra, e nunca repete a anterior
+ const boardScene=(s,stage=boardStage(s))=>{const e=s.marketingExp||0;if(!s.prog||e<1)return null;const B=R.Board.scenes,at=n=>{const L=Object.keys(B).filter(k=>B[k].min<=stage);return L[Math.floor(hash(s.id+':cena:'+n)*L.length)];};let x=at(e),p=e>1?at(e-1):null;if(x===p){const L=Object.keys(B).filter(k=>B[k].min<=stage);x=L[(L.indexOf(x)+1)%L.length];}return x;};
+ // bancada: com mais campanhas no currículo, o produto novo já nasce um nível acima
+ const startLevel=s=>4+BENCH.filter((n,i)=>i&&(s.marketingExp||0)>=n).length;
+ const devCostNew=s=>s.prog&&(s.generation||1)===1?({5:5500,6:9000}[s.level]||4000):4000;
+ // ---------- metas: a mais próxima fica sempre à vista ----------
+ const people=s=>new Set([...(s.history||[]).filter(h=>(h.sold||0)>0&&h.clientId).map(h=>h.productId+h.clientId),...((s.sold||0)>0&&s.clientId?[s.productId+s.clientId]:[])]).size;
+ const soldAll=s=>(s.history||[]).filter(h=>h.cycle!==s.cycle).reduce((n,h)=>n+(h.sold||0),0)+(s.sold||0);
+ const revAll=s=>s.prog?.rev||0,bookDone=s=>Object.values(s.prog?.book||{}).reduce((n,b)=>n+b.filter(x=>x.ok).length,0);
  function hash(k){let h=2166136261;for(const c of String(k)){h^=c.charCodeAt(0);h=Math.imul(h,16777619);}h^=h>>>16;h=Math.imul(h,2246822507);h^=h>>>13;return(h>>>0)/4294967296;}
  function fill(P){P.mat??={v:1,hist:[1]};const R=P.rivals??={};R.posted??={};R.m??={};R.k??={};R.hist??={};R.snap??={};R.conv??={};R.press??={};R.passed??={};R.lastCamp??={};if(R.poach===undefined)R.poach=null;for(const r of allRivals()){R.m[r.id]??={cut:0,under:0,out:0,camp:0,lost:0};R.k[r.id]??={focus:false,weak:false,react:false,wrong:[]};}return P;}
  function ensure(s){
@@ -47,7 +79,7 @@ const Progress=(()=>{
   // peças menores saem primeiro: a sorte escolhe dentro do nível de raridade mais baixo ainda bloqueado, com uma chance de pular um nível
   const tiers=[...new Set(L.map(i=>U.gridShapes[i].t))].sort((a,b)=>a-b),t=tiers[Math.min(tiers.length-1,hash(k+'t')<.3?1:0)],pool=L.filter(i=>U.gridShapes[i].t===t),n=pick(pool,k);
   s.prog.pieces.push(n);news(s,{kind:'piece',piece:n,icon:'🧩',title:'Nova peça na bancada',text:'Peça '+tierName(U.gridShapes[n].t)+' de '+U.gridShapes[n].c.length+' casas. '+why});return n;}
- function grantCard(s,why,k){const L=lockedCards(s);if(!L.length)return null;const c=pick(L,k);s.prog.cards.push(c);news(s,{kind:'card',card:c,icon:'🃏',title:'Nova carta no baralho: '+CARD_NAMES[c],text:why});return c;}
+ function grantCard(s,why,k){const L=lockedCards(s);if(!L.length)return lockedPieces(s).length?grantPiece(s,why,k):null;const c=pick(L,k);s.prog.cards.push(c);news(s,{kind:'card',card:c,icon:'🃏',title:'Nova carta no baralho: '+CARD_NAMES[c],text:why});return c;}
  function grantCat(s,why,k){const L=lockedCats(s);if(!L.length)return null;const c=pick(L,k);s.unlocked.push(c);const p=G.products.find(x=>x.id===c);news(s,{kind:'cat',cat:c,icon:p.icon,title:'Nova categoria: '+p.name,text:why});return c;}
  // ---------- pesquisa: 1 ponto por produto novo lançado; o resultado chega no fim da semana ----------
  function research(s,kind){const P=ensure(s);if(!['cat','piece','card','rival'].includes(kind))throw Error('Pesquisa inválida.');if(P.lab)throw Error('Já existe uma pesquisa em andamento.');if(kind==='rival'){if(!nextSecret(s))throw Error('Você já sabe tudo dos concorrentes liberados.');if(s.cash<1500)throw Error('Estudar um concorrente custa R$ 1.500.');s.cash=Math.round((s.cash-1500)*100)/100;s.operatingCost=(s.operatingCost||0)+1500;P.lab={kind,week:week(s)};if(!s.weekly)finishLab(s);return;}if(P.pts<1)throw Error('Lance um produto novo para ganhar um ponto de pesquisa.');
@@ -68,7 +100,7 @@ const Progress=(()=>{
   // pedidos atendidos
   for(const a of P.fans.asks)if(!a.done&&w-a.week<=6&&(a.kind==='cat'?a.cat===cat:a.lineage===(s.lineage||s.id)&&(s.generation||1)>a.gen)){a.done=true;const beat=a.axis&&(s.attributes?.[a.axis]||0)>=3;if(beat)P.rivals.conv[cat]=(P.rivals.conv[cat]||0)+8;addFx(s,{id:'comunidade',kind:'buff',icon:'🤝',name:'Ouviu sua comunidade',eff:'Conversão +'+(beat?15:10)+'% em toda a empresa',src:beat?'Atendeu o pedido e superou a '+a.rivalName+' em '+AXIS[a.axis].toLowerCase():'Atendeu um pedido dos fãs no Nexus',mult:beat?1.15:1.1,weeks:4,scope:'all'});news(s,{kind:'fx',icon:'🤝',title:'Você ouviu sua comunidade',text:beat?'Pediram melhor que a '+a.rivalName+' em '+AXIS[a.axis].toLowerCase()+' e você entregou. +15% de conversão por 4 semanas, e clientes da '+a.rivalName+' trocaram de marca.':a.axis?'Você lançou o que pediram, mas sem superar a '+a.rivalName+' em '+AXIS[a.axis].toLowerCase()+' (precisava de 3 ou mais). +10% por 4 semanas.':'Quem pediu no Nexus viu o lançamento. Buff de +10% de conversão por 4 semanas.'});}
   // parece cópia: seu atributo principal é exatamente o foco de um rival da categoria
-  if(s.office){const top=Object.entries(s.attributes||{}).sort((a,b)=>b[1]-a[1])[0],r=(RIVALS[cat]||[]).find(x=>top&&top[1]>0&&x.focus===top[0]);if(r)addFx(s,{id:'copia-'+cat,kind:'debuff',icon:'🪞',name:'Parece cópia',eff:'Conversão −10% em '+G.products.find(p=>p.id===cat).name.toLowerCase(),src:'Seu foco em '+AXIS[top[0]].toLowerCase()+' é o mesmo da '+r.name,mult:.9,weeks:3,scope:cat,rival:r.id});const alt=(RIVALS[cat]||[]).find(x=>top&&top[1]>0&&x.weak===top[0]);if(alt)addFx(s,{id:'alt-'+cat,kind:'buff',icon:'🧭',name:'Alternativa à '+alt.name,eff:'Conversão +8% em '+G.products.find(p=>p.id===cat).name.toLowerCase(),src:'Seu foco em '+AXIS[top[0]].toLowerCase()+' é o ponto fraco da '+alt.name,mult:1.08,weeks:3,scope:cat,rival:alt.id});}
+  if(stage2(s)){const top=Object.entries(s.attributes||{}).sort((a,b)=>b[1]-a[1])[0],r=(RIVALS[cat]||[]).find(x=>top&&top[1]>0&&x.focus===top[0]);if(r)addFx(s,{id:'copia-'+cat,kind:'debuff',icon:'🪞',name:'Parece cópia',eff:'Conversão −10% em '+G.products.find(p=>p.id===cat).name.toLowerCase(),src:'Seu foco em '+AXIS[top[0]].toLowerCase()+' é o mesmo da '+r.name,mult:.9,weeks:3,scope:cat,rival:r.id});const alt=(RIVALS[cat]||[]).find(x=>top&&top[1]>0&&x.weak===top[0]);if(alt)addFx(s,{id:'alt-'+cat,kind:'buff',icon:'🧭',name:'Alternativa à '+alt.name,eff:'Conversão +8% em '+G.products.find(p=>p.id===cat).name.toLowerCase(),src:'Seu foco em '+AXIS[top[0]].toLowerCase()+' é o ponto fraco da '+alt.name,mult:1.08,weeks:3,scope:cat,rival:alt.id});}
  }
  function addFx(s,f){const P=ensure(s);P.fx=P.fx.filter(x=>x.id!==f.id);P.fx.push({...f,until:week(s)+f.weeks});}
  // efeitos guardados e calculados, no formato da coluna de buffs
@@ -85,7 +117,8 @@ const Progress=(()=>{
   return{id:'almost',icon:'😐',kind:'neutral',name:'Quase lá',eff:'Exigência atendida, mas faltou capricho no que '+persona.name+' valoriza.'};}
  // ---------- conquistas ----------
  function achieve(s,id){const P=ensure(s),a=ACH.find(x=>x.id===id);if(!a||P.ach[id])return;P.ach[id]=week(s)+1;const why='Conquista: '+a.name+'.';if(a.reward==='piece')grantPiece(s,why,s.id+':ach:'+id);else grantCard(s,why,s.id+':ach:'+id);}
- function checkAch(s,revenue){const P=ensure(s),sold=(s.history||[]).filter(h=>h.cycle!==s.cycle).reduce((n,h)=>n+(h.sold||0),0)+(s.sold||0);if(sold>=100)achieve(s,'sold100');if((s.reviews||[]).some(r=>r.stars===5))achieve(s,'five');if(revenue>=50000)achieve(s,'rev50');if((s.level||0)>=6)achieve(s,'nv6');if(P.fans.pos>=10)achieve(s,'fans10');
+ function checkAch(s,revenue){const P=ensure(s);P.rev=Math.round(revenue);if((s.reviews||[]).some(r=>r.stars===5))achieve(s,'five');for(const a of ACH)if(a.v&&!P.ach[a.id]&&a.v(s)>=a.goal){achieve(s,a.id);break;}
+  const lv=startLevel(s);if(lv>(P.bench||4)){P.bench=lv;news(s,{kind:'fx',icon:'🛠',title:'Sua bancada melhorou',text:'Produtos novos já nascem no nível '+(lv-3)+', com a prancheta maior.'});}
   if(!P.ach.credit&&s.productId&&s.cash<3000){P.ach.credit=week(s);news(s,{kind:'credit',icon:'📞',title:'O gerente do banco ligou',text:'Viu que o caixa está apertado e liberou crédito para você. Ele fica em Finanças.'});}
   if(!P.ach.credit&&revenue>=CREDIT_AT){P.ach.credit=week(s)+1;news(s,{kind:'credit',icon:'🏦',title:'Crédito liberado',text:'Por conta do seu faturamento de R$ 20 mil, o Banco do Bairro liberou crédito para você. Ele fica em Finanças.'});}}
  // ---------- semana: pesquisa termina, rivais se mexem, fãs pedem, quem ficou sem resposta reclama ----------
@@ -101,7 +134,7 @@ const Progress=(()=>{
  market(s,publish,k,w);
   // pedidos dos fãs: com uma base de posts positivos, alguém pede uma categoria ou uma nova versão
   if(P.fans.pos>=5&&hash(k+'ask')<.35&&!P.fans.asks.some(a=>!a.done&&w-a.week<=6)){const locked=G.products.filter(p=>!P.cats.includes(p.id)),cat=locked.length&&hash(k+'kind')<.5?pick(locked,k+'ac').id:null,who=pick(['Lu Ferraz','Caio M.','Dani Rocha','Bruna T.','Jorge Lima','Paty S.'],k+'who');
-   const ask=cat?{id:k+':ask',kind:'cat',cat,week:w,done:false}:s.productId?{id:k+':ask',kind:'version',lineage:s.lineage||s.id,gen:s.generation||1,name:s.name,week:w,done:false}:null;const acat=cat||s.productId,ar=s.office&&RIVALS[acat]?pick(RIVALS[acat],k+'askr'):null;if(ask&&ar){ask.axis=ar.weak;ask.rivalName=ar.name;}
+   const ask=cat?{id:k+':ask',kind:'cat',cat,week:w,done:false}:s.productId?{id:k+':ask',kind:'version',lineage:s.lineage||s.id,gen:s.generation||1,name:s.name,week:w,done:false}:null;const acat=cat||s.productId,ar=stage2(s)&&RIVALS[acat]?pick(RIVALS[acat],k+'askr'):null;if(ask&&ar){ask.axis=ar.weak;ask.rivalName=ar.name;}
    if(ask){P.fans.asks.push(ask);P.fans.asks=P.fans.asks.slice(-8);publish(s,{id:ask.id,origin:'consumer',fan:true,authorId:'fan-'+who,author:who,context:'Fã da marca',sentiment:'positive',text:(cat?'@'+String(s.company||'').toLowerCase().replace(/[^a-z0-9]/g,'')+' faz um '+G.products.find(p=>p.id===cat).name.toLowerCase()+(ar?' mais '+ADJ[ar.weak]+' que o da '+ar.name:'')+'! Eu compraria no primeiro dia.':'Quero uma nova versão do '+s.name+(ar?' mais '+ADJ[ar.weak]+' que o da '+ar.name:'')+'. Já uso todo dia e dá pra ficar ainda melhor.'),reactions:60+Math.floor(hash(k+'al')*300),comments:['+1','Eu também!','Assino embaixo.']});}}
   // quem reclamou e ficou sem resposta vira cancelamento na próxima campanha
   const ignored=(s.social?.posts||[]).filter(p=>p.origin==='consumer'&&p.sentiment==='negative'&&!P.fans.replied[p.id]&&p.week===w&&!p.fan&&!p.rivalFan).length;if(ignored)P.fans.bonus.d=Math.min(2,P.fans.bonus.d+1);
@@ -118,7 +151,7 @@ const Progress=(()=>{
  function consumerComments(s,sentiment,rand){const r=(RIVALS[s.productId]||[]);if(r.length&&sentiment!=='positive'&&rand('rival')<.45){const x=pick(r,s.id+':'+s.sold+':rc');return[{economy:'Comprei o da '+x.name+', era mais barato.',quality:'O da '+x.name+' tem acabamento melhor.',performance:'O da '+x.name+' responde mais rápido.',durability:'O meu da '+x.name+' já tem dois anos.',versatility:'O da '+x.name+' funciona em tudo.',practicality:'O da '+x.name+' é só ligar e usar.'}[x.focus]];}return rand('comment')<.4?['Valeu por contar como foi no uso.']:[];}
  // ---------- bônus da comunidade para a próxima campanha ----------
  function boardBonus(s){const P=s.prog;if(!P)return{m:0,d:0,inf:0,free:0};return{m:P.fans.bonus.m,d:P.fans.bonus.d,inf:P.fans.bonus.inf,free:Math.min(3,Math.floor(Math.max(0,P.fans.pos-P.fans.posUsed)/5))};}
- function useBoard(s){const P=s.prog;if(!P)return;const b=boardBonus(s);P.fans.posUsed+=b.free*5;P.fans.bonus={m:0,d:0,inf:0};}
+ function useBoard(s,board,graded){const P=s.prog;if(!P)return;if(board){P.combos??={};for(const c of board.combos||[])P.combos[c]=(P.combos[c]||0)+1;if(['great','exceptional'].includes(graded))P.great=(P.great||0)+1;}const b=boardBonus(s);P.fans.posUsed+=b.free*5;P.fans.bonus={m:0,d:0,inf:0};}
  // ---------- ranking ----------
  function rankingOld(s,cat=s.productId){const r=RIVALS[cat];if(!r)return[];const w=Math.max(1,week(s)),own=(s.history||[]).filter(h=>h.productId===cat&&h.cycle!==s.cycle).reduce((n,h)=>n+(h.sold||0),0)+(s.productId===cat?s.sold||0:0)+(s.portfolio||[]).filter(p=>p.productId===cat).reduce((n,p)=>n+(p.sold||0),0);
   const rows=[...r.map(x=>({name:x.name,units:Math.round(x.pace*(8+w)),rival:true})),{name:s.company||'Você',units:own,you:true}],total=rows.reduce((n,x)=>n+x.units,0)||1;return rows.map(x=>({...x,share:Math.round(x.units/total*100)})).sort((a,b)=>b.units-a.units);}
@@ -142,7 +175,7 @@ const Progress=(()=>{
   else throw Error('Ação indisponível.');}
  function onHire(s,person){if(person?.ex){const R=ensure(s).rivals,r=allRivals().find(x=>x.id===person.ex.id);if(r){R.k[r.id].focus=true;R.k[r.id].weak=true;R.m[r.id].camp=2;R.press[r.cat]=Math.min(2,(R.press[r.cat]||0)+1);news(s,{kind:'fx',icon:'🕵',title:(person.name||'Quem chegou')+' veio da '+r.name,text:'Contou que o foco deles é '+AXIS[r.focus].toLowerCase()+' e o ponto fraco é '+AXIS[r.weak].toLowerCase()+'. Está no livro. A '+r.name+' não gostou e entrou em campanha.'});}}if(person?.area==='product')grantPiece(s,(person.name||'Quem chegou')+' trouxe uma peça do antigo emprego.',s.id+':hire:'+person.id);else if(person?.area==='marketing')grantCard(s,(person.name||'Quem chegou')+' trouxe uma carta que usava no antigo emprego.',s.id+':hire:'+person.id);}
  // ================= CONCORRENTES (1.17) =================
- const charm=p=>Math.max(9.9,Math.round(p/10)*10-.1),stage2=s=>!!s.office,matIndex=s=>s.prog?.mat?.v??1,pn=c=>G.products.find(x=>x.id===c).name.toLowerCase();
+ const charm=p=>Math.max(9.9,Math.round(p/10)*10-.1),stage2=s=>!!s.office||(s.marketingExp||0)>=RIVAL_AT,matIndex=s=>s.prog?.mat?.v??1,pn=c=>G.products.find(x=>x.id===c).name.toLowerCase();
  // preço do rival: preço de partida da categoria × perfil do foco × bolsa (raiz de 0,4) × corte de preço
  function rivalPrice(s,r,cat){const m=s.prog?.rivals?.m?.[r.id]||{cut:0};return charm(CAT_PRICE[cat]*(r.mult||FOCUS_MULT[r.focus]*.75)*Math.pow(matIndex(s),.4)*(1-(m.cut||0)));}
  function rivalPrices(s,cat=s.productId){return(RIVALS[cat]||[]).map(r=>({id:r.id,name:r.name,price:rivalPrice(s,r,cat),cut:s.prog?.rivals?.m?.[r.id]?.cut||0,out:!!s.prog?.rivals?.m?.[r.id]?.out,known:s.prog?.rivals?.k?.[r.id]||{}}));}
@@ -224,6 +257,6 @@ const Progress=(()=>{
   const t=reveal(s,'Fofoca do Seu Zé');return t?'Conserto muita coisa aqui, sabe? '+t:'Dos concorrentes, já te contei tudo o que eu sei.';}
  function deduceRival(s,rid,axis){const slot=deduceSlot(s);if(!slot.ok)throw Error(slot.why);const r=allRivals().find(x=>x.id===rid),K=ensure(s).rivals.k[rid];if(!r)throw Error('Concorrente indisponível.');if(!AXIS[axis])throw Error('Escolha um atributo.');if(K.weak)throw Error('Já sabemos o ponto fraco.');if(K.wrong.includes(axis))throw Error('Esse atributo já foi descartado.');s.prog.tried[slot.window.id]=true;const ok=r.weak===axis;if(ok){K.weak=true;K.focus=true;}else K.wrong.push(axis);return ok;}
  function tagCandidates(s,list){if(!stage2(s)||!list?.length)return;const cats=(s.unlocked||[]).filter(c=>RIVALS[c]);if(!cats.length||hash(s.id+':cand:'+(s.team?.seq||0))>=.3)return;const cat=pick(cats,s.id+':cc:'+(s.team?.seq||0)),r=pick(RIVALS[cat],s.id+':cr:'+(s.team?.seq||0));list[0].ex={id:r.id,name:r.name};}
- return{ALL_PIECES,STARTER_PIECES,ALL_CARDS,STARTER_CARDS,CARD_NAMES,RIVALS,ACH,TONES,RESEARCH_COST,CREDIT_AT,LINE_KIND,LINE_SYM,AXIS,ensure,research,finishLab,onLaunch,onWeek,addFx,effects,factor,fit,achieve,checkAch,reply,countPost,consumerComments,boardBonus,useBoard,ranking,truth,deduceSlot,deduce,bookStats,townAct,onHire,allRivals,rivalPrices,avgRivalPrice,nearestRival,priceComp,matIndex,matPrice,onBuy,onDay,onReview,onBoard,boardPress,deduceRival,tagCandidates,catSold,stage2,nextSecret,lockedPieces,lockedCards,lockedCats,week};
+ return{hash,pick,RIVAL_AT,boardStage,boardScene,startLevel,devCostNew,nextGoal,ALL_PIECES,STARTER_PIECES,ALL_CARDS,STARTER_CARDS,CARD_NAMES,RIVALS,ACH,TONES,RESEARCH_COST,CREDIT_AT,LINE_KIND,LINE_SYM,AXIS,ensure,research,finishLab,onLaunch,onWeek,addFx,effects,factor,fit,achieve,checkAch,reply,countPost,consumerComments,boardBonus,useBoard,ranking,truth,deduceSlot,deduce,bookStats,townAct,onHire,allRivals,rivalPrices,avgRivalPrice,nearestRival,priceComp,matIndex,matPrice,onBuy,onDay,onReview,onBoard,boardPress,deduceRival,tagCandidates,catSold,stage2,nextSecret,lockedPieces,lockedCards,lockedCats,week};
 })();
 if(typeof module!=='undefined')module.exports=Progress;
