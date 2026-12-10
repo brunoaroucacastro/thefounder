@@ -1,3 +1,14 @@
+# 1.91 · minigames com barra fina no lugar do HUD grande
+
+- Em todo minigame, as duas caixas do HUD (caixa e calendário) viram uma barra fina no topo, e a tela do minigame começa embaixo dela. Nada fica mais por cima de nada.
+  - Na esquerda da barra: voltar (↩) e "desistir do produto".
+  - Na direita: caixa, hora, pausa e configurações. Na campanha aparecem também os seguidores, porque o total voa para lá.
+  - O nome da empresa, os clientes, o calendário, as velocidades e a aba do celular somem durante o minigame e voltam ao sair.
+- Vale para: escolha do produto, nexus (personas), prancheta de montagem, comparador e preço, quadro de campanha e os minigames da cidade (sinuca, vôlei e garrinha).
+- Ganho ou gasto de dinheiro aparece ao lado do caixa, dentro da barra.
+- Quadro de campanha maior, com alcance e personas em uma linha só. As cinco cartas cabem dentro da moldura, também em janela menor.
+- Corrigido: o computador do nexus às vezes abria pequeno, com uma moldura clara borrada em volta.
+
 # 1.90 · combo no alto, total crescendo, energia em destaque e fim de campanha com o tabuleiro à vista
 
 - O aviso de combo de cartas agora desce no alto da tela, entre o caixa e o relógio, e não cobre mais as cartas.

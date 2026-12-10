@@ -4820,3 +4820,47 @@ body.town-open #hud2{z-index:3500}
 #board-modal.nb-board.wb .bpanel.ag.mk2.nwc .bc.alt,#board-modal.nb-board.wb .bpanel.ag.mk2.nwc .bc.k-c.alt:not(.hit):not(.blocked):not(.pick):not(.opp){outline:3px dashed var(--p-verde-3)!important;outline-offset:-5px!important}
 #board-modal.nb-board.wb .bpanel.ag.mk2.nwc .bc.k-c.alt:not(.hit):not(.blocked):not(.pick):not(.opp){background:var(--p-verde-1)!important}
 #board-modal.nb-board.wb .bpanel.ag.mk2.nwc .nwc-strip>.bhand{align-self:start!important}
+
+/* 1.91 · minigames: o HUD vira uma barra fina no topo e a tela do jogo começa embaixo dela.
+   Vale para qualquer tela nova: basta entrar na lista do :is() abaixo e começar em --hud-mini */
+:root{--hud-mini:48px}
+body:has(:is(#creator,#board-modal,#tw-mini):not([hidden])) #hud2{inset:0 0 auto 0;height:var(--hud-mini);display:flex;align-items:center;justify-content:flex-end;gap:22px;padding:0 14px;box-sizing:border-box;background:var(--p-noite-2);border-bottom:3px solid var(--p-noite-3)}
+body:has(:is(#creator,#board-modal,#tw-mini):not([hidden])) #hud2 :is(.h2-tl,.h2-tr){position:static;width:auto;padding:0;background:none;box-shadow:none;display:flex;align-items:center;gap:22px}
+body:has(:is(#creator,#board-modal,#tw-mini):not([hidden])) #hud2 :is(.h2-co,.h2-cal,.h2-week,#h2-week,.h2-tw,[data-h2=p1],[data-h2=p2],[data-h2=p3],.h2-stats>div:last-child,.h2-stats small){display:none}
+body:has(:is(#creator,#board-modal,#tw-mini):not([hidden])) #hud2 .h2-cash{margin:0;font-size:24px}
+body:has(:is(#creator,#board-modal,#tw-mini):not([hidden])) #hud2 .h2-cash small{font-size:14px}
+body:has(:is(#creator,#board-modal,#tw-mini):not([hidden])) #hud2 .h2-stats{display:none}
+body:has(#board-modal:not([hidden])) #hud2 .h2-stats{display:flex}
+body:has(#board-modal:not([hidden])) #hud2 .h2-stats>div{background:none;box-shadow:none;padding:0}
+body:has(#board-modal:not([hidden])) #hud2 .h2-stats b{font-size:24px;line-height:1}
+body:has(:is(#creator,#board-modal,#tw-mini):not([hidden])) #hud2 .h2-clk{display:flex;align-items:center;gap:16px}
+body:has(:is(#creator,#board-modal,#tw-mini):not([hidden])) #hud2 .h2-clk>b{font-size:24px}
+body:has(:is(#creator,#board-modal,#tw-mini):not([hidden])) #hud2 .h2-key{width:34px;height:26px}
+body:has(:is(#creator,#board-modal,#tw-mini):not([hidden])) #hud2 .h2-d{top:34px;right:0}
+body:has(:is(#creator,#board-modal,#tw-mini):not([hidden])) #hud2 .h2-menu{top:58px;right:14px}
+#cr-back,#cr-quit{top:8px;height:30px;box-sizing:border-box;display:inline-flex;align-items:center;padding:0 12px;box-shadow:0 2px 0 var(--p-noite-3)}
+#cr-back{left:14px;justify-content:center}
+#cr-quit{left:70px}
+#board-modal.nb-board.bk{inset:var(--hud-mini) 0 0 0!important}
+#town #tw-mini{padding-top:calc(var(--hud-mini) + 10px)}
+/* campanha: sem o HUD por cima, o título e o placar cabem numa faixa só */
+#board-modal.nb-board.wb .bpanel.ag.mk2.nwc .nwc-camp{padding-right:0!important}
+#board-modal.nb-board.wb .bpanel.ag.mk2.nwc .mk-top h2{display:none!important}
+#board-modal.nb-board.wb .bpanel.ag.mk2.nwc .mk-top p{display:block!important;font-size:15px!important}
+#board-modal.nb-board.wb .combo-pop{top:calc(var(--hud-mini) + 6px)!important;padding:4px 18px 6px!important;gap:0}
+#board-modal.nb-board.wb .combo-pop small{display:none}
+#board-modal.nb-board.wb .combo-pop b{font-size:18px}
+/* a aba do celular também sai da frente durante o minigame */
+body:has(:is(#creator,#board-modal,#tw-mini):not([hidden])) #ph-peek{display:none!important}
+/* o quadro chega mais perto (a foto volta à proporção dela) e sobra altura para as cartas */
+#board-modal.wb>.bk-scene>i.wb-bg{top:-4.5%;height:110%}
+/* a variação de caixa aparece ao lado do número, dentro da barra */
+body:has(:is(#creator,#board-modal,#tw-mini):not([hidden])) #hud2 .h2-cash .h2-d{top:5px;right:calc(100% + 12px)}
+@media (max-height:740px){#board-modal.nb-board.wb .bpanel.ag.mk2.nwc .mk-top p{font-size:13px!important}#board-modal.nb-board.wb .bpanel.ag.mk2.nwc .pk-paper{padding:10px 7px 6px!important}#board-modal.nb-board.wb .bpanel.ag.mk2.nwc .bhand.mk-hand{gap:8px 10px!important;padding-top:4px!important}#board-modal.nb-board.wb .bpanel.ag.mk2.nwc .pk-box b{font-size:13px!important;line-height:1.1!important}#board-modal.nb-board.wb .bpanel.ag.mk2.nwc .pk-box small{display:none!important}#board-modal.nb-board.wb .bjz .jz-row{height:46px}}
+/* alcance e personas em uma linha só */
+#board-modal.nb-board.wb .bpanel.ag.mk2.nwc .mk-score>div{display:flex!important;align-items:center!important;gap:10px!important;min-height:0!important;padding:4px 10px!important}
+#board-modal.nb-board.wb .bpanel.ag.mk2.nwc .mk-score>div:nth-child(2){display:none!important}
+#board-modal.nb-board.wb .bpanel.ag.mk2.nwc .pk-box b{font-size:14px!important;line-height:1.12!important}
+@media (max-height:740px){#board-modal.nb-board.wb .bpanel.ag.mk2.nwc .pk-box b{font-size:13px!important;line-height:1.08!important}#board-modal.nb-board.wb .bpanel.ag.mk2.nwc .pk-paper{padding:8px 7px 4px!important}#board-modal.nb-board.wb .bpanel.ag.mk2.nwc .pk-nm{line-height:1.05!important}}
+#board-modal.nb-board.wb .bjz .jz-t b{font-size:26px}
+@media (max-height:740px){#board-modal.nb-board.wb .bpanel.ag.mk2.nwc .mk-hand .pk-card{min-height:92px!important}#board-modal.nb-board.wb .bpanel.ag.mk2.nwc .pk-win{bottom:8px}}
