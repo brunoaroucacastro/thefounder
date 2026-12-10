@@ -1,3 +1,9 @@
+# 2.00 · post-its destravados na campanha
+
+- Campanha: os pontos grátis dos fãs travavam todos os post-its até serem usados, e o aviso ficava escondido atrás da mensagem do dia. Agora os post-its ficam livres, os pontos podem ser usados antes ou depois, e a mensagem de abertura avisa.
+- Campanha: os pontos grátis viraram um selo ao lado da energia. Antes eram cartões que empurravam os post-its para fora do quadro.
+- Campanha: promotor alcançado sem casa livre por perto não trava mais a jogada.
+
 # 1.99 · sem atributo, a peça não encaixa
 
 - Prancheta: a planta fica travada até você escolher o atributo da peça, e as etiquetas ganham destaque. Saiu o texto "sem atributo".

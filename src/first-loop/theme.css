@@ -5159,3 +5159,6 @@ body:has([role=dialog][aria-modal=true]:not([hidden])) #moment,body.is-intro #mo
 /* 1.99: sem atributo, a planta fica travada e as etiquetas chamam */
 #creator .ck-planwrap.lock .ck-plan{opacity:.55}#creator .ck-planwrap.lock .cr-cell{cursor:not-allowed}
 #creator .ck-tags.ask{outline:3px solid var(--p-sol-2);outline-offset:7px}
+
+/* 2.00: pontos grátis ao lado da energia */
+.ben-free{margin-left:8px;padding:4px 7px;background:var(--p-verde-2);color:var(--p-noite-3);font:800 13px/1 var(--q-font);text-decoration:none;white-space:nowrap;box-shadow:2px 2px 0 var(--p-noite-3)}
