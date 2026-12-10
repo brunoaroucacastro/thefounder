@@ -1,3 +1,9 @@
+# 1.97 · textos com cara de gente
+
+- Mais de 200 frases reescritas: avaliações, falas do bairro, concorrentes, tutoriais, resultados do dado e perfis de fundador.
+- Saíram as palavras vagas ("experiência", "solução", "rotina", "propósito"), as frases de efeito e as construções do tipo "não é isto, é aquilo". Entraram detalhes concretos.
+- Tutoriais do livro, do P&D e do Nexus ficaram com cerca de metade do tamanho.
+
 # 1.96 · pedidos na venda, metas à vista e campanhas que mudam
 
 Medido com robôs de quatro perfis, em partidas de 20 semanas, antes e depois.
