@@ -1,3 +1,9 @@
+# 1.95 · avaliações mais variadas e Finanças com um título só
+
+- Avaliações: cada pista agora tem quatro jeitos de ser dita, e o elogio de abertura aparece em metade delas. Antes quase todas abriam e fechavam com a mesma frase.
+- Finanças: o título aparecia três vezes na mesma tela. Ficou um.
+- Fim de campanha: os seguidores ganhos aparecem em verde, não em vermelho.
+
 # 1.94 · o dado ganhou peso, seguidores trazem gente e telas no tamanho certo
 
 - Dado refeito em pixel art: a régua de 20 casas mostra a chance de cada resultado, o ponteiro corre e freia até o número, e o dado cai com tranco e muda de cor (vermelho quebrou, amarelo falhou, verde subiu, dourado excelente).

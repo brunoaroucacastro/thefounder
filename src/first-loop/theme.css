@@ -4805,7 +4805,7 @@ body.town-open #hud2{z-index:3500}
 #board-modal .br2 .ag-tag{font:700 12px Oficina,var(--q-font);letter-spacing:.1em;color:var(--p-ceu-3)}
 #board-modal .br2>b{font:800 30px/1.1 var(--q-font);color:var(--p-noite-2);background:linear-gradient(transparent 58%,var(--p-sol-1) 58% 88%,transparent 88%);padding:0 4px}
 #board-modal .br2 .ag-line{font:600 15px var(--q-font);color:var(--p-noite-2)}
-#board-modal .br2 .br-fol{font-style:normal;font-weight:800;color:var(--p-vermelho-2)}
+#board-modal .br2 .br-fol{font-style:normal;font-weight:800;color:var(--p-verde-3)}
 #board-modal .br2 .br-h{margin-top:6px;font:700 12px Oficina,var(--q-font);letter-spacing:.08em;text-transform:uppercase;color:var(--p-ceu-3)}
 #board-modal .br2 .br-cards{display:flex;flex-wrap:wrap;gap:10px}
 #board-modal .br2 .br-pk{display:flex;align-items:center;gap:6px;padding:8px 12px 8px 8px;background:var(--pk-paper);font:800 15px var(--q-font);color:var(--p-noite-2);box-shadow:3px 3px 0 #151B302e;transform:rotate(-1deg)}
@@ -5062,3 +5062,4 @@ input[type=range]::-moz-range-thumb{width:12px;height:18px;background:var(--p-so
 @media (prefers-reduced-motion:reduce){#dice-modal .dice-popup .die,#dice-modal .dice-popup .die b,.dice-popup.quake{animation:none!important}}
 :is(body,#game) #dice-modal .dice-popup .modal-roll button.die.die.die{border:0!important;background:none!important;box-shadow:none!important}
 #dice-modal .dice-popup{width:min(540px,100%)}
+#workshop-info .cr-top:not(:has(h3)){justify-content:flex-start!important}
