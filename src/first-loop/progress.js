@@ -23,7 +23,7 @@ const Progress=(()=>{
   {id:'sold100',icon:'📦',name:'Cem unidades',text:'Venda 100 unidades no total.',reward:'piece'},
   {id:'five',icon:'⭐',name:'Cinco estrelas',text:'Receba a primeira avaliação de 5 estrelas.',reward:'piece'},
   {id:'rev50',icon:'💰',name:'R$ 50 mil',text:'Fature R$ 50 mil no total.',reward:'card'},
-  {id:'nv6',icon:'🛠',name:'Nível 6',text:'Leve um produto ao nível 3.',reward:'piece'},
+  {id:'nv6',icon:'🛠',name:'Nível 3',text:'Leve um produto ao nível 3.',reward:'piece'},
   {id:'twoCats',icon:'🗂',name:'Duas frentes',text:'Lance produtos de duas categorias diferentes.',reward:'card'},
   {id:'fans10',icon:'💬',name:'Comunidade',text:'Junte 10 posts positivos de clientes no Nexus.',reward:'piece'}];
  const week=s=>s.weekly?.reports?.length||0;

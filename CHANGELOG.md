@@ -1,3 +1,15 @@
+# 1.93 · fim dos emojis, fechamento da semana numa folha só e telas sem borrão
+
+- 97 ícones novos em pixel art no lugar dos emojis, no jogo inteiro: menus, cartas, efeitos, tutoriais, quarto e cidade (`src/first-loop/pixel-icons.js`).
+- Quarto: as bolinhas brilhantes em cima dos objetos viraram plaquinhas de pixel. Os avisos de progresso (montagem, campanha, pesquisa) seguem o mesmo desenho, com barra.
+- Fechamento da semana refeito, sem rolagem e sem texto cortado: lucro em destaque, receita, gastos, clientes e componentes, vendas por dia e fatia de mercado em barra. O histórico virou uma tabela.
+- Comparador: colunas com espaço, gráfico da bolsa inteiro, textos maiores e cantos retos.
+- Nexus: campo de busca arrumado. As laterais borradas do cenário do computador sumiram.
+- Caderno de projetos: preço dentro da elipse, em uma linha.
+- Livro: "Concorrentes" ganhou aba própria, e nenhuma aba rola mais. A aba aberta fica marcada.
+- Quadro de campanha: legenda reta, com o botão de fechar à vista.
+- Corrigido: níveis internos (NV4, NV5) apareciam nas versões do produto; a conquista "Nível 6" pedia nível 3; textos cortados no app Equipe.
+
 # 1.92 · loja nova no celular, avaliações mais justas e jogo que não trava na virada da semana
 
 - Loja refeita no desenho dos outros apps do celular, sem rolagem: faturamento, quem viu, entrou e comprou, por que o resto não comprou, campanha, retorno e estoque em barras. Os botões aparecem só quando fazem sentido (repor, campanha, preço, programar, evoluir, encerrar).
