@@ -1,3 +1,15 @@
+# 1.92 · loja nova no celular, avaliações mais justas e jogo que não trava na virada da semana
+
+- Loja refeita no desenho dos outros apps do celular, sem rolagem: faturamento, quem viu, entrou e comprou, por que o resto não comprou, campanha, retorno e estoque em barras. Os botões aparecem só quando fazem sentido (repor, campanha, preço, programar, evoluir, encerrar).
+- Depois das vendas, a loja mostra o preço de cada próximo passo: evoluir, refazer e outro produto. Antes o dinheiro saía sem aviso.
+- "Nova campanha" abre o comparador, e não mais a tela antiga de preço.
+- O celular não cobre mais nenhuma janela (relatório, descobertas, repor estoque, minigames).
+- Corrigido: um pedido dos fãs podia quebrar a virada da semana e travar o jogo.
+- Quem não compra agora diz o motivo de verdade: preço, encaixe ou momento. Antes quase todos diziam "vou comprar mais pra frente".
+- Avaliações: o cliente compara o produto com o que existe naquele nível. Antes, um produto perfeito de nível 1 não passava de 2,4 estrelas. Agora chega a 3,5 e sobe com o nível.
+- Painel da esquerda: produto à venda e efeitos ficam embaixo do caixa, na mesma largura, sem texto cortado. O ganho e o gasto não passam mais por cima do número.
+- Descoberta virou um cartão curto, com botão "Legal".
+
 # 1.91 · minigames com barra fina no lugar do HUD grande
 
 - Em todo minigame, as duas caixas do HUD (caixa e calendário) viram uma barra fina no topo, e a tela do minigame começa embaixo dela. Nada fica mais por cima de nada.
