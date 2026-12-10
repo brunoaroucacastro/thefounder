@@ -1,3 +1,9 @@
+# 2.01 · promotores mais raros e mais simples
+
+- Campanha: o tabuleiro não sorteia mais promotores ♥ sozinho. Só aparecem os que você ganhou, no máximo 2 por campanha (3 no dia "Cidade apaixonada").
+- Campanha: alcançar um promotor soma +5 nos seguidores da jogada (+10 com o Influenciador). Não precisa mais colocar pontos perto dele.
+- Nexus: a chance de virar promotor caiu para 15% na resposta grátis e 35% na paga.
+
 # 2.00 · post-its destravados na campanha
 
 - Campanha: os pontos grátis dos fãs travavam todos os post-its até serem usados, e o aviso ficava escondido atrás da mensagem do dia. Agora os post-its ficam livres, os pontos podem ser usados antes ou depois, e a mensagem de abertura avisa.

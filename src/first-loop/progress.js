@@ -152,7 +152,7 @@ const Progress=(()=>{
   if(o.cost){if(s.cash<o.cost)throw Error('Falta caixa para isso.');s.cash=Math.round((s.cash-o.cost)*100)/100;s.operatingCost=Math.round(((s.operatingCost||0)+o.cost)*100)/100;}
   const good=hash(id+':resp:'+choice)<o.chance,first=post.author.split(' ')[0];P.fans.replied[id]={tone:choice,good};
   post.comments=[...(post.comments||[]),'@'+(s.company||'empresa')+': '+o.text,first+': '+pick(Voice().THANKS[good?'good':'mid'],id+':volta')];
-  if(good){post.reactions=(post.reactions||0)+5;P.fans.bonus.m=Math.min(3,P.fans.bonus.m+1);}
+  if(good){post.reactions=(post.reactions||0)+5;P.fans.bonus.m=Math.min(2,P.fans.bonus.m+1);}
   if(post.rivalFan){const r=allRivals().find(x=>x.id===post.rivalFan);if(r){P.rivals.k[r.id].weak=true;if(good)P.rivals.conv[r.cat]=(P.rivals.conv[r.cat]||0)+4;}}
   return good;}
  function countPost(s,post){const P=s.prog;if(P&&post.origin==='consumer'&&post.sentiment==='positive'&&!post.fan)P.fans.pos++;}
@@ -254,7 +254,7 @@ const Progress=(()=>{
    P.fans.replied[post.id]={tone,good,fx:fx[2]};if(good)post.reactions=(post.reactions||0)+40;return good;}
   const r=allRivals().find(x=>x.id===post.rivalFan);good=tone!=='joke';
   post.comments=[...(post.comments||[]),co+{thanks:'Poxa, que chato. Se quiser testar o nosso, me chama.',explain:'O nosso aguenta bem isso aí. Te mando o teste que a gente fez?',joke:'Clássico da '+r.name+' 😂'}[tone],good?post.author.split(' ')[0]+': Vou dar uma olhada no de vocês.':post.author.split(' ')[0]+': Não achei graça.'];
-  if(good){P.fans.bonus.m=Math.min(3,P.fans.bonus.m+1);R.conv[r.cat]=(R.conv[r.cat]||0)+4;R.k[r.id].weak=true;}else P.fans.bonus.d=Math.min(3,P.fans.bonus.d+1);
+  if(good){P.fans.bonus.m=Math.min(2,P.fans.bonus.m+1);R.conv[r.cat]=(R.conv[r.cat]||0)+4;R.k[r.id].weak=true;}else P.fans.bonus.d=Math.min(3,P.fans.bonus.d+1);
   P.fans.replied[post.id]={tone,good};return good;}
  // segredos dos rivais: ponto fraco primeiro, depois o jeito de reagir a preço
  function nextSecret(s){const R=s.prog?.rivals;if(!R?.k)return null;const cats=[s.productId,...(s.unlocked||[])].filter((c,i,a)=>c&&RIVALS[c]&&a.indexOf(c)===i);for(const c of cats)for(const r of RIVALS[c]){const K=R.k[r.id]||{};if(!K.weak)return{r,cat:c,item:'weak'};}for(const c of cats)for(const r of RIVALS[c]){const K=R.k[r.id]||{};if(!K.react)return{r,cat:c,item:'react'};}return null;}

@@ -44,7 +44,7 @@ const NexusVoice=(()=>{
   ask:['Anotei aqui. Se sair, você fica sabendo primeiro.','Me conta como seria o seu. Te mando um brinde pela ideia.'],
   rival:['Poxa, que chato. O nosso aguenta bem isso aí.','Te mando o nosso pra você comparar.']};
  const THANKS={good:['Gente, me responderam! Comprem deles.','Agora ganharam um fã.','Já mandei o link no grupo da família.','Assim dá gosto. Vou indicar.'],mid:['Beleza, obrigado por responder.','Tá bom, valeu.','Ok, vou ver.','Entendi. Obrigado.']};
- const FREE=.2,PAID=.5,r2=v=>Math.round(v*100)/100;
+ const FREE=.15,PAID=.35,r2=v=>Math.round(v*100)/100;
  // o ponto fraco do produto que mais pesa para esta pessoa
  function weakOf(s,person){const W=person.weights||{},L=Object.keys(W).filter(a=>W[a]>0&&LOST[a]).sort((a,b)=>W[b]*(5-(s.attributes?.[b]||0))-W[a]*(5-(s.attributes?.[a]||0)));return L[0]||null;}
  const parts=t=>String(t).toLowerCase().split(/[.!?]+/).map(x=>x.trim()).filter(x=>x.length>14);
