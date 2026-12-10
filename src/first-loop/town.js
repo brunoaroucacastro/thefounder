@@ -1134,7 +1134,7 @@ const Town=(()=>{
   dificil:{name:'Difícil',err:()=>gauss()*.0042,bank:.04,cut:1.05,cw:260,safe:true,sim:true}};
  let poolLevel='facil';
  function gauss(){let u=0,v=0;while(!u)u=Math.random();while(!v)v=Math.random();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v);}
- function pool(opp){const {mc,ctx:x}=miniOpen('🎱 Sinuca mata-mata contra '+opp,'Mire com o mouse e segure para dar força. No disco à direita, escolha onde o taco bate na branca: em cima ela segue, no meio para, embaixo volta, dos lados faz curva. Encaçapou a sua cor, joga de novo. Errou a bola ou bateu primeiro na do adversário: ele escolhe uma bola dele para tirar da mesa.');
+ function pool(opp){const {mc,ctx:x}=miniOpen('🎱 Sinuca mata-mata contra '+opp,'Mire com o mouse e segure para dar força. Encaçapou a sua cor, joga de novo. Errou: ele tira uma bola dele da mesa.');
   const T={x:300,y:36,w:170,h:340},BR=8,PR=13,cx=T.x+T.w/2,cy=T.y+T.h/2,SPIN={x:632,y:150,r:58};
   const pockets=[[T.x,T.y],[T.x+T.w,T.y],[T.x-2,cy],[T.x+T.w+2,cy],[T.x,T.y+T.h],[T.x+T.w,T.y+T.h]];
   const balls=[{x:cx,y:cy,vx:0,vy:0,k:'cue'}];
@@ -1296,7 +1296,7 @@ const Town=(()=>{
    // textos nítidos por cima
    x.fillStyle='#f2efe2';x.font='800 15px '+FONT;x.fillText('VOCÊ',62,80);x.fillText(opp.toUpperCase(),62,152);x.font='700 10px '+FONT;x.fillStyle='#b9c9bc';x.fillText('bolas',62,94);x.fillText('bolas',62,166);x.fillText('partidas',62,108);x.fillText('partidas',62,180);
    x.font='800 13px '+FONT;x.fillStyle=st.flash>0?'#ffe46b':'#fff';const words=st.msg.split(' ');let line='',ly=272;for(const w2 of words){if(x.measureText(line+w2).width>214){x.fillText(line,36,ly);line='';ly+=17;}line+=w2+' ';}x.fillText(line,36,ly);
-   x.fillStyle='#f2efe2';x.font='800 12px '+FONT;x.textAlign='center';x.fillText('EFEITO NA BRANCA',SPIN.x,72);x.font='700 11px '+FONT;x.fillStyle='#e8dcc0';
+   x.fillStyle='#f2efe2';x.font='800 12px '+FONT;x.textAlign='center';x.fillText('EFEITO NA BRANCA',SPIN.x,60);x.font='700 11px '+FONT;x.fillStyle='#e8dcc0';
    x.fillText('segue ▲',SPIN.x,SPIN.y-SPIN.r-12+4);x.fillText('volta ▼',SPIN.x,SPIN.y+SPIN.r+22);x.fillText('◀ curva',SPIN.x-SPIN.r-38,SPIN.y+4);x.fillText('curva ▶',SPIN.x+SPIN.r+38,SPIN.y+4);
    const sy2=st.spin.y,sx2=st.spin.x;x.fillStyle='#fff';x.font='800 12px '+FONT;x.fillText(Math.abs(sy2)<.15&&Math.abs(sx2)<.15?'centro: a branca para':sy2>=.15?'em cima: a branca segue':sy2<=-.15?'embaixo: a branca volta':'',SPIN.x,SPIN.y+SPIN.r+42);if(Math.abs(sx2)>=.15)x.fillText(sx2>0?'com curva para a direita':'com curva para a esquerda',SPIN.x,SPIN.y+SPIN.r+58);
    if(st.charging){x.fillText('FORÇA',SPIN.x,236);}x.textAlign='left';
@@ -1311,7 +1311,7 @@ const Town=(()=>{
     bem embaixo dela você levanta, um pouco atrás você devolve para o outro lado, à frente dela a bola vai para trás.
     Bola levantada pelo seu time pode ser cortada: segure o pulo perto dela e solte quando a linha vermelha apontar para a quadra deles.
     Ninguém toca duas vezes seguidas. Dois do mesmo time embaixo da bola: ela sai para qualquer lado. "Minha!" e "Sua!" combinam quem vai. */
- function volley(opp){const {mc,ctx:x}=miniOpen('🏐 Vôlei em duplas contra '+opp,'Setas ← → andam. O toque é automático: bem embaixo da bola você levanta, um pouco atrás dela você devolve, e se estiver à frente dela ela vai para trás. Bola levantada pelo seu time: chegue perto, segure ESPAÇO (ou PULO) e solte quando a linha vermelha apontar para a quadra deles. Colado na rede, o pulo levanta os braços e bloqueia. Ninguém toca duas vezes seguidas. Seta ↑ grita "Minha!", seta ↓ grita "Sua!". No saque, aperte ESPAÇO para jogar a bola e de novo com a bolinha no azul (se ela voltar para a mão, errou). SHIFT troca quem fica na frente e quem fica atrás. Quem fizer 5 pontos vence.');
+ function volley(opp){const {mc,ctx:x}=miniOpen('🏐 Vôlei em duplas contra '+opp,'← → anda. ESPAÇO saca, e segurar e soltar ataca. SHIFT troca de jogador. ↑ grita "Minha!", ↓ grita "Sua!". Quem fizer 5 pontos vence.');
   const G=.26,FLOOR=360,NET=380,NETTOP=FLOOR-96,CL=30,CR=730,BTOP=FLOOR-92,BBOT=FLOOR-24,REACH=50,UNDER=21,SPK=11,JUMP=80;
   const opK=opp==='Duda'?PEOPLE.duda.k:{shirt:'#6c8fd1',trim:'#4a6bb0',hair:'#5a3b26',skin:'#edbd97',pants:'#2d2a4a',style:'short'};
   const mk=(id,team,name,k,home,front,back)=>({id,team,name,k,x:home,home,front,back,hit:0,jump:0,jmax:1,blockIn:-1,err:0,plan:null,walk:0,moving:false});
@@ -1468,7 +1468,7 @@ const Town=(()=>{
  function clawItems(){const c=(life().flags||{}).claw;if(c&&c.week===R.week&&Array.isArray(c.items))return c.items.map(it=>({...it,t:prizeOf(it.id),h:0}));
   const items=Array.from({length:9},(_,i)=>({id:PRIZES[Math.floor(Math.random()*PRIZES.length)].id,x:+(.27+i*.08+Math.random()*.03).toFixed(3),z:+(.1+Math.random()*.8).toFixed(3)}));
   save({flags:{claw:{week:R.week,items}}});return items.map(it=>({...it,t:prizeOf(it.id),h:0}));}
- function claw(){const {mc,ctx:x}=miniOpen('🕹 Garrinha','Use as setas (na tela ou no teclado) para mover a garra: para os lados, para o fundo e para a frente. Ela desliza um pouco e balança quando anda, então espere parar. Aperte PEGAR (ou espaço) para descer. Em 30 segundos ela desce sozinha.');
+ function claw(){const {mc,ctx:x}=miniOpen('🕹 Garrinha','Mova a garra com as setas e espere ela parar de balançar. PEGAR (ou ESPAÇO) desce.');
   document.getElementById('tw-mini-help').textContent='';
   const items=clawItems();
   const FX0=40,FW=348,SX0=470,SW=150,RAIL=48,REST=44;

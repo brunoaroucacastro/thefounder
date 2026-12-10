@@ -135,7 +135,7 @@ const MarketReach=(()=>{
   const novelty=.25+.75*Math.exp(-(growthWeek(s)-segment.firstWeek)/8);
   const saturation=Math.sqrt(segment.available/capacity);
   const weekRoom=segment.week===growthWeek(s)?segment.allowance-segment.used:Math.floor(segment.available*.12);
-  const base= (600+.4*audience)*distribution*(.5+reputation/100)/1.2*novelty*saturation*grade*(options.criticalSuccess?1.1:1)/1.35;
+  const base= (600+.4*audience+3*Math.sqrt(s.campFollowers||0))*distribution*(.5+reputation/100)/1.2*novelty*saturation*grade*(options.criticalSuccess?1.1:1)/1.35;
   const total=Math.max(0,Math.min(segment.available,weekRoom,Math.round(base*multiplier*(options.fade||1))));
   const persona=G.personas(s).find(p=>p.id===s.clientId);
   const weights=demography.map((d,i)=>d*(.25+.75*(persona?.ages[i]??.25)));

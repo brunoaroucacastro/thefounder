@@ -1,3 +1,13 @@
+# 1.94 · o dado ganhou peso, seguidores trazem gente e telas no tamanho certo
+
+- Dado refeito em pixel art: a régua de 20 casas mostra a chance de cada resultado, o ponteiro corre e freia até o número, e o dado cai com tranco e muda de cor (vermelho quebrou, amarelo falhou, verde subiu, dourado excelente).
+- Corrigido: o tutorial dizia que seguidores aumentam o alcance, mas os seguidores ganhos no quadro de campanha não entravam na conta. Agora entram: 1.500 seguidores dão perto de 19% mais visitantes, com ganho cada vez menor (`3*Math.sqrt(campFollowers)` em `market-reach.js`).
+- Preço: os nomes dos concorrentes ficavam ilegíveis embaixo da régua. Voltou a ser só o triângulo na cor de cada um.
+- Cantos redondos e brilhos trocados por cantos retos e sombra dura em cerca de 400 regras de estilo. Barras de arrastar também ficaram quadradas.
+- Telas de 1366×650: a última fala da persona não corta mais na prancheta, e o monitor não aparece repetido nas laterais.
+- Celular: Notas ganhou "Concorrentes" e as linhas não atravessam mais o texto.
+- Sinuca, vôlei e garrinha: instruções de até cinco linhas viraram uma ou duas.
+
 # 1.93 · fim dos emojis, fechamento da semana numa folha só e telas sem borrão
 
 - 97 ícones novos em pixel art no lugar dos emojis, no jogo inteiro: menus, cartas, efeitos, tutoriais, quarto e cidade (`src/first-loop/pixel-icons.js`).
