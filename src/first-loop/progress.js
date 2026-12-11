@@ -49,7 +49,7 @@ const Progress=(()=>{
  // ---------- evolução pela experiência da empresa (1.96) ----------
  // Antes o quadro seguia só o nível do produto: produto novo voltava para o quadro de iniciante.
  const RIVAL_AT=4,BENCH=[0,4,10];
- const boardStage=s=>{const e=s.marketingExp||0;return Math.max(Math.min(3,Math.floor(Math.max(0,(s.level||4)-3)/2)),e<2?0:e<5?1:e<9?2:3);};
+ const boardStage=s=>{const e=s.marketingExp||0,x=e<3?0:e<8?1:e<15?2:3;/* 2.02: cresce mais devagar; nível do produto adianta no máximo uma fase */return Math.max(x,Math.min(3,x+1,Math.floor(Math.max(0,(s.level||4)-3)/2)));};
  // a cidade de cada campanha: a primeira é neutra, e nunca repete a anterior
  const boardScene=(s,stage=boardStage(s))=>{const e=s.marketingExp||0;if(!s.prog||e<1)return null;const B=R.Board.scenes,at=n=>{const L=Object.keys(B).filter(k=>B[k].min<=stage);return L[Math.floor(hash(s.id+':cena:'+n)*L.length)];};let x=at(e),p=e>1?at(e-1):null;if(x===p){const L=Object.keys(B).filter(k=>B[k].min<=stage);x=L[(L.indexOf(x)+1)%L.length];}return x;};
  // bancada: com mais campanhas no currículo, o produto novo já nasce um nível acima

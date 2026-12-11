@@ -1,3 +1,18 @@
+# 2.02 · primeira leva do feedback da 2.01
+
+- Cliente na loja: o resultado do pedido some em 5 segundos, ou na hora se você clicar nele. Antes podia ficar preso na tela.
+- Banco: o botão de negociar leva ao banco. Antes reabria a última janela escondida, que costumava ser a vitrine.
+- Computador: durante as vendas, abre o resultado semana a semana. Os apps ficam no celular.
+- Celular: desce sozinho quando abre a campanha, a prancheta ou outra janela grande.
+- Vitrine antiga: saiu. No lugar dela abre o app Produtos.
+- Preço: + e − mudam 1 centavo e aceleram enquanto você segura. A troca de preço durante as vendas ganhou os mesmos botões.
+- Preço: a barra vai até 70% de margem.
+- Prancheta: peça sem atributo agora é lilás.
+- Campanha: o tabuleiro cresce mais devagar (na 4ª, na 9ª e na 16ª campanha; antes era na 3ª, na 6ª e na 10ª). Produto de nível alto adianta no máximo uma fase.
+- Campanha: quando aparece um tipo novo de casa, o jogo mostra só ela e explica o que faz.
+- Quarto: o relógio da parede marca a hora do jogo.
+- Saiu o aviso "Catálogo · unidades anteriores".
+
 # 2.01 · promotores mais raros e mais simples
 
 - Campanha: o tabuleiro não sorteia mais promotores ♥ sozinho. Só aparecem os que você ganhou, no máximo 2 por campanha (3 no dia "Cidade apaixonada").

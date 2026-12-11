@@ -109,7 +109,7 @@ const PilotWorld=(()=>{
  function bedroom(g){floorWood(g);shell(g,'#D2B98C','#84917A','#252D49',false);windowWall(g,.7,2.6,true);
   for(const x of [AX+.7*16-8,AX+2.6*16+1]){F(g,x,AY-40,7,32,'#DD5D2D');for(let k=1;k<7;k+=2)F(g,x+k,AY-40,1,32,'#9F3C20');}F(g,AX+.7*16-10,AY-41,2.6*16-.7*16+20,2,'#4B3020');
   // relógio e mural de clientes de cortiça
-  {const cx=Math.round(AX+4.775*16),cy=AY-36;O(g,cx,cy,4,4,'#7E5536');O(g,cx,cy,3,3,'#FFF5DF');F(g,cx,cy-3,1,3,'#252D49');F(g,cx,cy,2,1,'#252D49');}
+  {const cx=Math.round(AX+4.775*16),cy=AY-36;O(g,cx,cy,4,4,'#7E5536');O(g,cx,cy,3,3,'#FFF5DF');}
   {const cork=(a,b,top,h)=>{F(g,a,top,b-a,h,'#7E5536');F(g,a+1,top+1,b-a-2,h-2,'#B58A61');for(let i=0;i<(b-a)*h/9;i++)F(g,a+2+(i*7)%(b-a-4),top+2+(i*5)%(h-4),1,1,'#996F4B');},pin=(x,y,c)=>{F(g,x,y,2,2,c||'#DD5D2D');F(g,x,y,1,1,'#F49A70');};
    // mural da criação de produto, quase do tamanho da mesa: ficha da persona, planta azul, post-its e a ficha do produto
    {const a=Math.round(AX+3.3*16),b=Math.round(AX+6.25*16),top=AY-31;cork(a,b,top,20);
@@ -279,7 +279,7 @@ const PilotWorld=(()=>{
   screenPx(g,s,t,v);shelfPx(g,s);
   const a=(v.actors&&v.actors[0])||goal(s),sitting=!a.moving&&Math.hypot(a.x-DESK.x,a.y-DESK.y)<.05,typing=!!s.job||DESIGN.includes(s.phase)||RESEARCH.includes(s.phase)||s.phase==='selling',k=colors(s);
   const items=[{y:5.9,d:()=>crates(g,s)}];
-  if(!isOffice)items.push({y:5.6,d:()=>{catPx(g,t);catHeart(g,t);}});if(!isOffice&&!ROOM.phone)items.push({y:1.0,d:()=>deskPhone(g,t)});
+  if(!isOffice)items.push({y:5.6,d:()=>{catPx(g,t);catHeart(g,t);}});if(!isOffice)items.push({y:-1,d:()=>wallClock(g,s)});if(!isOffice&&!ROOM.phone)items.push({y:1.0,d:()=>deskPhone(g,t)});
   const wk=isOffice?-1:bankWalk(t),sw=isOffice||wk>=0?-1:sleepWalk(t),cm=s.crew?0:(wk>=0?wk:sw>=0?sw:commute(s));if(cm>0){const T=wk>=0?BDOOR:isOffice?DOOR:BEDSIDE,px=DESK.x+(T.x-DESK.x)*cm,py=DESK.y+(T.y-DESK.y)*cm,fr=cm<1?[1,0,2,0][Math.floor(t*8)%4]:0;items.push({y:2.1,d:()=>chairBack(g,DESK.x,DESK.y,'#46516F')});if(cm<.97)items.push({y:py,d:()=>person(g,k,px,py,(sw>=0&&ROOM.sleepBack)?(Math.abs(T.x-DESK.x)>Math.abs(T.y-DESK.y)?(T.x<DESK.x?'right':'left'):'up'):Math.abs(T.x-DESK.x)>Math.abs(T.y-DESK.y)?(T.x<DESK.x?'left':'right'):'down',fr,true)});else if(!isOffice&&wk<0)items.push({y:6,d:()=>{const [zx,zy]=A(1.4,5.2,1.2);const zz=Math.floor(t*2)%3;for(let i=0;i<=zz;i++){F(g,zx+i*4,zy-i*4,3,1,'#FFF5DF');F(g,zx+i*4+2,zy-i*4+1,1,1,'#FFF5DF');F(g,zx+i*4,zy-i*4+2,3,1,'#FFF5DF');}}});}
   else if(sitting&&ROOM.phone&&!isOffice)items.push({y:2.1,d:()=>{person(g,k,DESK.x,DESK.y,'up',0,true,3);chairBack(g,DESK.x,DESK.y,'#46516F');const [sx,sy]=A(DESK.x,DESK.y);F(g,Math.round(sx)+6,Math.round(sy)-17,2,4,'#151B30');}});
   else if(sitting)items.push({y:2.1,d:()=>{const fr=typing?(Math.floor(t*10)%2?1:2):0;person(g,k,DESK.x,DESK.y,'up',fr,true,3);chairBack(g,DESK.x,DESK.y,'#46516F');}});
@@ -377,6 +377,7 @@ const PilotWorld=(()=>{
 function sleepWalk(t){if(ROOM.sleepReq){ROOM.sleepT=t;ROOM.sleepReq=0;ROOM.sleepRet='';ROOM.sleepRT=null;ROOM.sleepBack=false;}if(ROOM.sleepT==null)return -1;const e=t-ROOM.sleepT;if(ROOM.sleepRet==='game'){ROOM.sleepT=null;ROOM.sleepRet='';return -1;}if(ROOM.sleepRet==='self'){if(ROOM.sleepRT==null)ROOM.sleepRT=t;const b=(t-ROOM.sleepRT)/1.2;ROOM.sleepBack=true;if(b<1)return Math.max(.001,1-b);ROOM.sleepT=null;ROOM.sleepRet='';ROOM.sleepBack=false;return -1;}return e<1.2?Math.max(.001,e/1.2):1;}
 function bankWalk(t){if(ROOM.walkReq){ROOM.walkT=t;ROOM.walkReq=0;}if(ROOM.walkT==null)return -1;return Math.max(.001,Math.min(1,(t-ROOM.walkT)/1.25));}
  // 1.66 · celular em cima da mesa
+function wallClock(g,s){const w=s.weekly,h=w&&w.stage==='work'?8+((w.minute||0)+Math.min(1,(w.elapsed||0)/.4))*10/60:hourOf(s)+(w?0:0),cx=Math.round(AX+4.775*16),cy=AY-36,hand=(a,n,c)=>{for(let i=1;i<=n;i++)F(g,cx+Math.round(Math.sin(a)*i),cy-Math.round(Math.cos(a)*i),1,1,c);};hand(h/12*Math.PI*2,2,'#9F3C20');hand((h%1)*Math.PI*2,3,'#252D49');F(g,cx,cy,1,1,'#252D49');}
 function deskPhone(g,t){const [px,py]=A(5.7,1.0,.8),x=Math.round(px),y=Math.round(py);F(g,x,y,5,7,'#151B30');F(g,x+1,y+1,3,4,'#252D49');F(g,x+2,y+6,1,1,'#929C9D');if(Math.floor(t*1.5)%2)F(g,x+1,y+1,3,1,'#9AD7FF');}
 function phoneHit(x,y){const X=x/K,Y=y/K,[px,py]=A(5.7,1.0,.8);return X>px-4&&X<px+10&&Y>py-5&&Y<py+11;}
 function decorHit(x,y){const X=x/K,Y=y/K;if(Math.hypot(X-(AX+4.775*16),Y-(AY-36))<6)return 'clock';const [cx,cy]=A(2.3,5.55,.66);if(X>cx-12&&X<cx+10&&Y>cy-15&&Y<cy+2)return 'cat';

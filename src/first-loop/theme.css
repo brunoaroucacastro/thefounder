@@ -5162,3 +5162,14 @@ body:has([role=dialog][aria-modal=true]:not([hidden])) #moment,body.is-intro #mo
 
 /* 2.00: pontos grátis ao lado da energia */
 .ben-free{margin-left:8px;padding:4px 7px;background:var(--p-verde-2);color:var(--p-noite-3);font:800 13px/1 var(--q-font);text-decoration:none;white-space:nowrap;box-shadow:2px 2px 0 var(--p-noite-3)}
+
+/* ===== 2.02 ===== */
+#creator .ck-piece.pi-post.neu{background:#D9CCF5!important}
+#creator .ck-piece.pi-post.neu .ck-attr span{color:#513A9B}
+#ask-pop .pe-row{display:flex;align-items:center;justify-content:center;gap:8px}
+#ask-pop .pe-pm{all:unset;box-sizing:border-box;width:40px;height:40px;display:grid;place-items:center;font:600 24px/1 Oficina,monospace;background:var(--p-sol-2);color:var(--p-noite-3);box-shadow:0 0 0 3px var(--p-noite-2),0 4px 0 3px var(--p-noite-2);cursor:pointer;user-select:none;touch-action:none}
+#ask-pop .pe-pm:active{transform:translateY(3px);box-shadow:0 0 0 3px var(--p-noite-2),0 1px 0 3px var(--p-noite-2)}
+#moment.done{cursor:pointer}
+#creator [data-pp]{touch-action:none;user-select:none}
+#board-modal #blegend li[hidden]{display:none!important}
+#board-modal #blegend h3{background:var(--p-noite-3)!important;color:var(--p-creme-1)!important;padding:6px 14px!important;width:max-content;margin-left:auto!important;margin-right:auto!important}
