@@ -100,7 +100,7 @@ const Town=(()=>{
   c.strokeStyle='#9F3C20';c.lineWidth=.9;c.lineCap='round';c.beginPath();c.arc(4.4,-41.3,1.6,.2,Math.PI-.2);c.stroke();c.lineCap='butt';
   c.restore();}
  // retrato grande para o diálogo, em pixel art: o mesmo sprite do bairro visto de perto (20×20 pixels de arte ampliados)
- function portrait(cv2,k,mood){const x=cv2.getContext('2d'),W=cv2.width,H=cv2.height,S2=Math.max(1,Math.floor(Math.min(W,H)/20)),[pc,pg]=mkc(20,20),bg=lit(k.shirt||'#8A6AA5',.62);
+ function portrait(cv2,k,mood){if(globalThis.LowPoly?.retrato){LowPoly.retrato(cv2,k,mood==='happy');return;}const x=cv2.getContext('2d'),W=cv2.width,H=cv2.height,S2=Math.max(1,Math.floor(Math.min(W,H)/20)),[pc,pg]=mkc(20,20),bg=lit(k.shirt||'#8A6AA5',.62);
   F(0,0,20,20,bg,pg);for(let y=0;y<20;y+=4)for(let xx=(y/4)%2*2;xx<20;xx+=4)F(xx,y,1,1,lit(bg,.35),pg);F(0,17,20,3,lit(k.shirt||'#8A6AA5',.35),pg);
   pg.drawImage(charSprite(k,'down',0),1,2);if(mood==='happy')for(const [a2,b,w] of [[14,2,1],[16,2,1],[13,3,5],[14,4,3],[15,5,1]])F(a2,b,w,1,'#E36C3E',pg);
   x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,W,H);x.imageSmoothingEnabled=false;x.drawImage(pc,0,0,20*S2,20*S2);}
@@ -658,6 +658,7 @@ const Town=(()=>{
   S.cars=[{x:-3,y:13.5,dir:1,col:'#E47770'},{x:40,y:14.4,dir:-1,col:'#2C92DA'},{x:20,y:36.5,dir:1,col:'#F4AB2D'},{x:CW+2,y:37.4,dir:-1,col:'#F3E3BD'},{x:55,y:13.5,dir:1,col:'#3983A3'}];
   return S;}
  function snack(cost,icon,log,line,name){if(spend(cost)){advance(15);diary(icon,log);say('',line,null,{name});}}
+ const PXF={B:['XXX','X.X','XX.','X.X','XXX'],A:['.X.','X.X','XXX','X.X','X.X'],R:['XX.','X.X','XX.','X.X','X.X']};
  function buildBar(g0,L){const S=newScene('bar',11,9,'Bar da Praça');S.warm=true;S.tile=()=>'darkwood';S.sideDoors=[{y:6.6,d:1.1,col:'#252D49'}];
   interior(S,'#9A704C','#4B3020',{wains:'#7E5536',extra:m=>{
    // prateleiras de garrafas
@@ -725,6 +726,9 @@ const Town=(()=>{
   S.hot({id:'home',x:0,y:2,w:1,d:3,h:1.3,label:'Casa & Cia',stand:[1,3],use:homeShop});
   S.hot({id:'exit',x:0,y:6.6,w:.2,d:1.1,h:1.95,label:'Sair para a rua',stand:[0,7],use:()=>go('street',{x:66,y:23})});
   return S;}
+ // 2.04 · cada peça da rua também entra numa lista, que o low poly usa para montar a cidade em 3D
+ const anota=(n,f)=>(S,...a)=>{(S.pecas||(S.pecas=[])).push([n,...a]);return f(S,...a);};
+ igreja=anota('igreja',igreja);predio=anota('predio',predio);shopping=anota('shopping',shopping);alambrado=anota('alambrado',alambrado);balanco=anota('balanco',balanco);bench=anota('bench',bench);cityLamp=anota('cityLamp',cityLamp);pontoOnibus=anota('pontoOnibus',pontoOnibus);semaforo=anota('semaforo',semaforo);lixeira=anota('lixeira',lixeira);mesaBar=anota('mesaBar',mesaBar);chafariz=anota('chafariz',chafariz);coreto=anota('coreto',coreto);banca=anota('banca',banca);flowers=anota('flowers',flowers);railH=anota('railH',railH);railV=anota('railV',railV);guardaSol=anota('guardaSol',guardaSol);carroV=anota('carroV',carroV);palm=anota('palm',palm);quiosque=anota('quiosque',quiosque);salvaVidas=anota('salvaVidas',salvaVidas);redeVolei=anota('redeVolei',redeVolei);bush=anota('bush',bush);pine=anota('pine',pine);tree=anota('tree',tree);
  const BUILD={home:buildHome,street:buildStreet,bar:buildBar,gallery:buildGallery};
 
 
@@ -913,7 +917,7 @@ const Town=(()=>{
   if(h?.npc){const n=h.npc;n.path=[];if(Math.hypot(n.x-R.p.x,n.y-R.p.y)<1.8){useNpc(n);return;}const cell=near(n.x,n.y);if(cell)walkTo(cell,()=>useNpc(n));return;}
   if(h?.cat){const ct=h.cat;if(Math.hypot(ct.x-R.p.x,ct.y-R.p.y)<1.6){petCat();return;}const cell=near(ct.x,ct.y);if(cell)walkTo(cell,petCat);return;}
   if(h?.hot){const st=h.hot.stand;if(Math.hypot(st[0]+.5-R.p.x,st[1]+.5-R.p.y)<.6){h.hot.use();return;}walkTo(st,()=>h.hot.use());return;}
-  const [mx,my]=screenOf(e),[x,y]=inv(mx,my),cx=Math.floor(x),cy=Math.floor(y);if(R.scene.free(cx,cy)){walkTo([cx,cy]);R.particles.push({kind:'ring',x:cx+.5,y:cy+.5,z:0,life:.6});}}
+  const r3=T3()&&cv.getBoundingClientRect(),ch3=r3&&LowPoly.cidadeChao((e.clientX-r3.left)/r3.width,(e.clientY-r3.top)/r3.height);if(r3&&!ch3)return;const [mx,my]=r3?[0,0]:screenOf(e),[x,y]=r3?ch3:inv(mx,my),cx=Math.floor(x),cy=Math.floor(y);if(R.scene.free(cx,cy)){walkTo([cx,cy]);R.particles.push({kind:'ring',x:cx+.5,y:cy+.5,z:0,life:.6});}}
 
  /* ---------- laço do mundo ---------- */
  function update(dt){const S=R.scene;R.light=light(R.min);
@@ -1003,7 +1007,7 @@ const Town=(()=>{
 
  /* ---------- quadro ---------- */
  function screenOf(e){const r=cv.getBoundingClientRect(),k=R.view;return [(e.clientX-r.left)/k.s-k.ox,(e.clientY-r.top)/k.s-k.oy];}
- function pick(e){if(busy())return null;const [mx,my]=screenOf(e);
+ function pick(e){if(busy())return null;if(T3())return pick3(e);const [mx,my]=screenOf(e);
   for(const n of R.scene.npcs){if(!present(n))continue;const [sx,sy]=P(n.x,n.y);if(Math.abs(mx-sx)<9&&my>sy-27&&my<sy+3)return {npc:n};}
   const cat=R.scene.cat;if(cat){const [sx,sy]=P(cat.x,cat.y);if(Math.abs(mx-sx)<11&&my>sy-16&&my<sy+3)return {cat};}
   let best=null;for(const h of R.scene.hots){let x0=h.x*TT,x1=(h.x+h.w)*TT;if(x1-x0<12){x0-=6;x1+=6;}const y0=h.y*TT-h.h*ZH-2,y1=(h.y+h.d)*TT+2;
@@ -1038,7 +1042,30 @@ const Town=(()=>{
    if(SUNK!==key){SUNK=key;SUNB=new Float32Array(lw*lh);for(const [a,b] of S.windows)LightingSystem.Sun.shaft(SUNB,lw,lh,{a:a*TT-cx,b:b*TT-cx,zb:12,zt:34,floorY:-cy},sun,{x0:-cx,x1:S.w*TT-cx,y0:-cy,y1:S.h*TT-cy});}
    const lv=2+Math.round(sun.warm);mask=mask||new Uint8Array(lw*lh);for(let p=0;p<SUNB.length;p++)if(SUNB[p]>.3&&(mask[p]&3)<lv)mask[p]=lv;}
   LUZ.pass(g,lw,lh,n,wm,mask);}
- function draw(){const S=R.scene,L=R.light||light(R.min),dpr=window.devicePixelRatio||1,W=cv.clientWidth,H=cv.clientHeight;if(cv.width!==Math.round(W*dpr)||cv.height!==Math.round(H*dpr)){cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);}
+ /* 2.04 · quadro low poly: o desenho vem de lowpoly.js e os textos ficam nítidos por cima */
+ const T3=()=>globalThis.LowPoly&&LowPoly.cidade;
+ function draw3D(){const S=R.scene,L=lightRaw(R.min),dpr=window.devicePixelRatio||1,q=Math.min(1.5,dpr),W=cv.clientWidth,H=cv.clientHeight,w=Math.round(W*q),h=Math.round(H*q);if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h;}const real=cv.getContext('2d');R.labels=[];
+  const tl=(x,y,z)=>{const p=LowPoly.cidadeTela(x,y,z);return [p[0]*W,p[1]*H];},alto=S.indoor?2.15:1.65,gente=S.npcs.filter(present);
+  let bola=null;if(S.id==='street'&&R.min<19*60){const b=(R.t*.9)%2,f=b<1?b:2-b;bola=[8.2+f*3.4,Math.sin(f*Math.PI)*1.9+1,43.6+f*.9];}
+  LowPoly.cidade(real,w,h,{S,mapa:S.id==='street'?cityData():null,pecas:S.pecas,icones:[CICONS,CIPAL],vida:life(),roupas:Object.values(OUTFITS),min:R.min,t:R.t,night:L.night,dusk:L.dusk,sky:L.sky,tvOn:!!R.tvOn,coffee:R.coffee,cars:S.cars,pigeons:S.pigeons,cat:S.cat,bola,
+   p:{k:pal(),x:R.p.x,y:R.p.y,dir:facing(R.p,R.p.x,R.p.y,false),move:R.p.walk},npcs:gente.map(n=>({id:n.id,k:n.k,x:n.x,y:n.y,dir:n.sit?'down':facing(n,n.x,n.y,true),move:!!n.walking,sit:!!n.sit,fase:n.k.seed||0,escala:/^kid/.test(n.id)?.78:1}))});
+  real.setTransform(q,0,0,q,0,0);const lb=(x,y,z,o)=>{const p=tl(x,y,z);R.labels.push({...o,x:p[0],y:p[1]+(o.dy||0)});};
+  for(const n of gente){if(n.emoteT>0)lb(n.x,n.y,alto,{emoji:n.emote,size:18,a:Math.min(1,n.emoteT),dy:-10-(2.2-n.emoteT)*14});else if(R.plan&&R.plan.who===n.id&&R.plan.place===S.id)lb(n.x,n.y,alto,{emoji:'⭐',size:16,a:1,dy:-12+Math.sin(R.t*4)*4});if(R.hover?.npc===n&&n.name)lb(n.x,n.y,alto,{text:n.name,dy:-16,o:{border:PEOPLE[n.id].col}});}
+  if(S.cat&&R.hover?.cat)lb(S.cat.x,S.cat.y,.9,{text:'Biscoito',o:{border:'#f2a93b'}});
+  for(const s of S.signs){const x=s.x/TT,y=s.y/TT;if(S.indoor)lb(x,Math.max(0,y),y>0?1.9:3.2,{text:s.text,o:{bg:s.bg||'#fff7ea',size:11}});else{const base=(S.pecas.find(([n,a,b])=>n==='predio'&&x>=a.tx&&x<=a.tx+a.fw&&y<a.base&&y>a.base-8)||[])[1],shop=!base&&y<17;lb(x,(base?base.base+1:shop?(x>60?23:17):y+1),base?(base.ground==='casa'?4.2:3.75):shop&&x>60?4.4:2.35,{text:s.text,o:{bg:s.bg||'#fff7ea',size:11}});}}
+  if(S.id==='street')lb(31.5,24,2.25,{text:'Pipoca',o:{size:9,bg:'#FFF5DF'}});if(S.id==='gallery'&&R.productShelf)lb(8,1.5,1.9,{text:'★ '+R.productShelf,o:{bg:'#F4AB2D',size:10}});
+  if(R.hover?.hot){const h2=R.hover.hot;lb(h2.x+h2.w/2,h2.y+h2.d/2,h2.h+.35,{text:h2.label,o:{border:'#7b5cd6'}});}
+  for(const p of R.particles){const [x,y]=tl(p.x,p.y,p.z),a=Math.min(1,p.life);if(p.kind==='leaf'){real.save();real.globalAlpha=a;real.translate(x,y);real.rotate(p.rot);real.fillStyle=p.col;real.fillRect(-4,-2,8,4);real.restore();}else if(p.kind==='note')R.labels.push({emoji:'♪',x:x+Math.sin(p.life*5)*8,y,size:16,a});else if(p.kind==='heart')R.labels.push({emoji:'❤️',x,y:y-26,size:16,a});}
+  if(R.p.path.length){const t=R.p.path[R.p.path.length-1],a=Math.floor(t.x),b=Math.floor(t.y),e=.12+Math.sin(R.t*8)*.04;real.fillStyle='rgba(255,240,170,.85)';for(const [i,j] of [[0,0],[1,0],[1,1],[0,1]]){const u=i?-1:1,v=j?-1:1,k=(p,r)=>tl(a+i+u*(e+p),b+j+v*(e+r),.03);real.beginPath();[k(0,0),k(.3,0),k(.3,.08),k(.08,.08),k(.08,.3),k(0,.3)].forEach(([X,Y],n)=>n?real.lineTo(X,Y):real.moveTo(X,Y));real.fill();}}
+  if(R.fade>0){real.fillStyle='rgba(15,16,32,'+R.fade+')';real.fillRect(0,0,W,H);}
+  const prev=c;c=real;for(const l of R.labels){if(l.x<-80||l.x>W+80||l.y<-30||l.y>H+30)continue;c.setTransform(q,0,0,q,l.x*q,l.y*q);if(l.emoji)emoji(0,0,l.emoji,l.size,l.a);else label(0,0,l.text,l.o||{});}c.setTransform(1,0,0,1,0,0);c=prev;}
+ function pick3(e){const r=cv.getBoundingClientRect(),mx=e.clientX-r.left,my=e.clientY-r.top,S=R.scene,tl=(x,y,z)=>{const p=LowPoly.cidadeTela(x,y,z);return [p[0]*r.width,p[1]*r.height];};
+  const perto=(x,y,h,w)=>{const a=tl(x,y,0),b=tl(x,y,h),u=Math.abs(tl(x+1,y,0)[0]-a[0]);return Math.abs(mx-a[0])<u*w&&my>b[1]-4&&my<a[1]+6;};
+  for(const n of S.npcs)if(present(n)&&perto(n.x,n.y,S.indoor?1.95:1.5,.42))return {npc:n};
+  if(S.cat&&perto(S.cat.x,S.cat.y,.7,.5))return {cat:S.cat};
+  let best=null;for(const h of S.hots){let x0=h.x,x1=h.x+h.w;if(x1-x0<.75){x0-=.4;x1+=.4;}const k=[];for(const x of [x0,x1])for(const y of [h.y,h.y+h.d])for(const z of [0,h.h])k.push(tl(x,y,z));const X=k.map(p=>p[0]),Y=k.map(p=>p[1]);if(mx>=Math.min(...X)&&mx<=Math.max(...X)&&my>=Math.min(...Y)-4&&my<=Math.max(...Y)+4){const d=h.y+h.d;if(!best||d>best.d)best={hot:h,d};}}
+  return best;}
+ function draw(){if(T3()){draw3D();return;}const S=R.scene,L=R.light||light(R.min),dpr=window.devicePixelRatio||1,W=cv.clientWidth,H=cv.clientHeight;if(cv.width!==Math.round(W*dpr)||cv.height!==Math.round(H*dpr)){cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);}
   const real=cv.getContext('2d'),want=S.indoor?[15,11.5]:[22,13],A=Math.max(2,Math.floor(Math.min(cv.width/(want[0]*TT),cv.height/(want[1]*TT)))),lw=Math.ceil(cv.width/A),lh=Math.ceil(cv.height/A);
   if(!LOW||LOW[0].width!==lw||LOW[0].height!==lh)LOW=mkc(lw,lh);g=LOW[1];R.labels=[];const m=modeOf(L);
   // câmera: segue você na rua; dentro de casa, enquadra o cômodo
@@ -1566,7 +1593,7 @@ const Town=(()=>{
  /* gancho de teste: avança a visita sem depender do requestAnimationFrame */
  // protótipo de luz: L alterna A a E na rua
  document.addEventListener('keydown',e=>{if(!R||R.mini||e.repeat||e.code!=='KeyL'||!window.LightingSystem||R.scene?.id!=='street'||/INPUT|TEXTAREA/.test(document.activeElement?.tagName||''))return;LightingSystem.cycle();});
- const debug={state:()=>R,step:(sec=1)=>{for(let i=0;i<sec*20&&R;i++){R.t+=.05;if(!R.mini)update(.05);}if(R)draw();},click:(cx,cy)=>{const k=R.view,r=cv.getBoundingClientRect();onClick({clientX:r.left+(cx+k.ox)*k.s,clientY:r.top+(cy+k.oy)*k.s});},P,
+ const debug={state:()=>R,step:(sec=1)=>{for(let i=0;i<sec*20&&R;i++){R.t+=.05;if(!R.mini)update(.05);}if(R)draw();},click:(cx,cy)=>{if(T3()){const r=cv.getBoundingClientRect(),p=LowPoly.cidadeTela(cx/TT,cy/TT,0);onClick({clientX:r.left+p[0]*r.width,clientY:r.top+p[1]*r.height});return;}const k=R.view,r=cv.getBoundingClientRect();onClick({clientX:r.left+(cx+k.ox)*k.s,clientY:r.top+(cy+k.oy)*k.s});},P,
   poolLevel:k=>{if(k)poolLevel=k;return poolLevel;},poolLevels:()=>POOL_LEVELS,mini:(kind,opp)=>{if(M)miniClose();({pool,volley,claw})[kind](opp||'Téo');},closeMini:()=>miniClose(),M:()=>M,go,bedroomDoor,phone:callMom,openPhone,invite,petCat,waterPlant,setMin:m=>{R.min=m;R.light=light(m);}};
  return {open,close,isOpen:()=>!!R,debug};
 })();

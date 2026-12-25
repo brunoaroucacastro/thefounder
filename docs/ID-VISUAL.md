@@ -5,18 +5,19 @@ Se algo novo não passa no checklist do fim, não está pronto.
 
 ## 1. A ideia
 
-- O jogo é **pixel art 2D top-down**, aconchegante, com cara de jogo de fazendinha (Stardew Valley como sensação), mas com arte própria.
-- Tudo o que aparece faz parte **do mesmo mundo pixelado**: o quarto, os objetos, as telas e os menus.
-- Uma tela nova é um **objeto do mundo** (prancheta, caderno, quadro de cortiça, celular), não um site ou um app de verdade colado em cima do jogo.
-- Inspiração de produto real (monday, WhatsApp, Instagram, iPhone) vale só para **o que a tela faz e como se organiza**. O visual é sempre o do jogo.
+- Desde a 2.04 o jogo é **low poly com cara de PS1**: poucos polígonos, textura pintada, luz quente, fundo azul-noite liso.
+- A cidade é tropical: praia, palmeira, céu azul, cores vivas. O quarto fica num prédio e não tem praia na janela.
+- Os menus são **objetos do mundo** (mural, planta azul, papel pautado, post-it, quadro branco, celular). Nada de botão ou cartão de interface solto na cena.
+- Papéis e objetos da mesma tela seguem um estilo só.
+- Nada com cara de idle game. Nada de visual de app real.
 
-## 2. Pixel
+## 2. Como a cena é feita
 
-- Tiles de 16 px. A cena é desenhada em baixa resolução e ampliada 3× (`K=3` em `world.js`).
-- Nada de anti-aliasing: `image-rendering: pixelated` em imagens e canvas, `shape-rendering="crispEdges"` em SVG.
-- Ícones novos são **pixel art 8×8 ou 16×16** desenhados com `pxArt([...])` e a paleta `PXPAL` (`play.js`).
-- Emoji só como apoio pequeno dentro de texto. Nunca como ícone principal de um objeto, de um app ou de um botão novo.
-- Personagens e retratos finais o Bruno desenha à mão. O código desenha só sprites pequenos, cenário e objetos.
+- Modelos em `src/lowpoly`: `quarto.js` (base e quarto), `salas.js` (pessoas, escritório, Atlas), `cidade.js` (rua), `casas.js` (casa, bar, galeria), `fotos.js` (fundos, rostos e ícones). `scripts/build-lowpoly.cjs` gera `src/first-loop/lowpoly.js`.
+- Textura pintada em 32 px por unidade, sem suavização. Resolução cheia, sem desfoque.
+- Rosto e ícone de produto saem dos modelos 3D (`LowPoly.rosto`, `LowPoly.icone`), não de desenho separado.
+- Peça de post-it sempre encaixa na grade 3 x 3, com as casas vazias à vista.
+- Sem WebGL, a versão antiga em pixel art aparece no lugar. As regras de luz da seção 3.6 valem para ela.
 
 ## 3. Sistema de cores
 
@@ -117,9 +118,9 @@ Rua da cidade: `LightingSystem` em lighting.js (1.78, protótipo em aprovação)
 
 ## 5. Tipografia
 
-- **Oficina** (fonte pixel da casa) em títulos, botões, rótulos, números de destaque, relógio e etiquetas.
-- **Nunito Sans** (`--q-font`) em todos os outros textos: frases, textos longos, botões com frase e listas. O arquivo fica embutido no jogo (`src/first-loop/assets/fonts`, licença SIL OFL), nada vem da internet.
-- Nenhuma terceira fonte: nada de Oswald, Caveat, Tahoma, Helvetica, Arial, San Francisco, Georgia ou fonte de letra de mão.
+- **Press Start 2P** (chamada de Oficina no CSS) em títulos, botões curtos, relógio e números de destaque.
+- **Galmuri9** (`--q-font`) em todos os outros textos.
+- Nenhuma terceira fonte.
 
 ## 6. Botões e interação
 
@@ -148,11 +149,11 @@ Rua da cidade: `LightingSystem` em lighting.js (1.78, protótipo em aprovação)
 
 ## Checklist antes de entregar
 
-1. Está em pixel (sem curva lisa, sem desfoque, sem brilho)?
+1. Está em low poly com textura pintada (sem curva lisa, sem desfoque, sem brilho)?
 2. As cores saíram do sistema de cores (3.1 a 3.4), na camada certa (identidade, complementar, funcional ou pele)?
 3. Títulos, botões e números estão em Oficina?
 4. O contorno segue o material (3.5), nunca preto, e a sombra é dura?
-5. Os ícones novos são pixel art, não emoji?
+5. Os ícones de produto e rostos saem dos modelos 3D?
 6. Parece um objeto do mundo do jogo, e não um app real colado?
 7. O personagem continua natural na cena?
 8. A luz respeita a arte: sem círculo visível, halo, bloom ou blur, com oclusão coerente e emissivos acesos?

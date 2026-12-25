@@ -1,0 +1,4 @@
+import './quarto.js';
+import './salas.js';
+import './fotos.js';
+import './cidade.js';

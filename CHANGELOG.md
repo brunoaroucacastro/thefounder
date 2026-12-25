@@ -1,3 +1,13 @@
+# 2.04 · o jogo inteiro em low poly
+
+- Cidade nova em 3D: rua, praia, praça, lojas, carros, palmeiras, sol com sombra de verdade, pôr do sol e janelas acesas à noite. Clicar para andar, conversar e entrar continua igual.
+- Casa, bar e galeria refeitos por dentro.
+- Escritório e sala do Atlas em 3D, com a equipe trabalhando nas mesas.
+- Computador, quadro branco da campanha e caderno de projetos agora ficam em cenas low poly.
+- Rostos dos clientes, da equipe e do Otávio, e os desenhos dos produtos, saem dos mesmos modelos 3D.
+- Celular com carcaça nova. Títulos do caderno, do computador e do quadro na letra Fliperama.
+- Corrigido: o bar travava em navegador sem WebGL.
+
 # 2.03 · quarto e mural em low poly
 
 - O quarto virou 3D low poly com cara de PS1. A janela muda com a hora, o relógio marca o horário do jogo, a luz cai à noite, as caixas crescem com o estoque e o fundador digita, anda e dorme.
