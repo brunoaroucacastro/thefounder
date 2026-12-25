@@ -320,6 +320,7 @@ setTimeout(()=>{if(typingIn('tray')||typingIn('work-order'))return;if(typingPaus
   const closeTut=()=>{n.remove();if(n.dataset.resume&&g.paused&&!document.getElementById('tut-pop'))dispatch({type:'pause'});};
   n.addEventListener('click',e=>{const b=e.target.closest('[data-tut]');if(!b){if(e.target===n)closeTut();return;}const k=b.dataset.tut;if(k==='close'||(k==='next'&&page===T.pages.length-1)){closeTut();return;}page+=k==='next'?1:-1;draw();});
   draw();document.body.appendChild(n);if(id==='vitrine'){const r=document.getElementById('left-rail');if(r){r.classList.add('rail-hint');setTimeout(()=>r.classList.remove('rail-hint'),12000);}}return true;}
+ document.addEventListener('keydown',e=>{const n=document.getElementById('tut-pop');if(!n||e.repeat||!['Space','Enter'].includes(e.code))return;const b=[...n.querySelectorAll('[data-tut=next],[data-tut=close]')].pop();if(b){e.preventDefault();e.stopPropagation();b.click();}},true);
  window.TheFounderTutorial=openTutorial; // permite reabrir um tutorial pelo console ou por botões futuros
  const helpSeen=START_FRESH?{}:(()=>{try{return JSON.parse(localStorage.getItem('the-founder-help')||'{}');}catch{return{};}})();
  const helpButton=topic=>'<button type="button" class="help-btn" data-help="'+topic+'" aria-label="Como funciona">?</button>';
@@ -2545,9 +2546,9 @@ node.innerHTML='<div class="dice-popup '+kind+'">'+button('×','diceClose','aria
   zap:{c:'#A5E6B5',a:[".kkkkkk.","kwwwwwwk","kwwwwwwk","kwkwwkwk","kwwwwwwk",".kkkkkk.","..kk....","..k....."]}};
  const PH_ICONSVG={};Object.keys(PH_PX).forEach(k=>{PH_ICONSVG[k]=pxArt(PH_PX[k].a);});
  function phIcon(a){const b=phBadge(a),p=PH_PX[a.id];return '<button type="button" class="ph-app" data-ph="'+a.id+'"'+(a.bank?' data-action="bankOpen"':'')+'><span class="ph-ic" style="background:'+(p?p.c:'#929c9d')+'">'+(p?PH_ICONSVG[a.id]:a.ic)+'</span>'+(b?'<i class="ph-badge">'+esc(b)+'</i>':'')+'<small>'+a.nm+'</small></button>';}
- function phSize(){const w=$('phone');if(!w)return;const st=$('stage')?.getBoundingClientRect(),top=Math.round(($('hud2')?.querySelector('.h2-tr')?.getBoundingClientRect().bottom||44)+18),bot=10,H0=innerHeight-top-bot;let left=st&&st.width?st.left+st.width*.78+28:innerWidth-340,avail=innerWidth-left-24;
-  let H=Math.min(H0,820),W=Math.round(Math.min(avail,H*.56));if(W<280){W=Math.min(320,innerWidth-32);H=Math.min(H0,Math.round(W/.56));left=innerWidth-W-16;avail=W;}
-  const x=Math.round(left+(avail-W)/2);w.style.left=x+'px';w.style.top=top+'px';w.style.width=W+'px';w.style.height=H+'px';w.style.setProperty('--phz',((W-44)/256).toFixed(3));w.style.setProperty('--phz2',((W-44)/520).toFixed(3));}
+ function phSize(){const w=$('phone');if(!w)return;const st=$('stage')?.getBoundingClientRect(),top=22,bot=10,H0=innerHeight-top-bot;let left=st&&st.width?st.left+st.width*.78+28:innerWidth-340,avail=innerWidth-left-24;
+  let H=Math.min(H0,820),W=Math.round(Math.min(avail,H*.56,348));if(W<280){W=Math.min(320,innerWidth-32);H=Math.min(H0,Math.round(W/.56));left=innerWidth-W-16;avail=W;}
+  const x=Math.round(left+(avail-W)/2);w.style.left=x+'px';w.style.top=top+'px';w.style.width=W+'px';w.style.height=H+'px';{const ds=document.documentElement.style;ds.setProperty('--celx',x+'px');ds.setProperty('--celw',W+'px');}w.style.setProperty('--phz',((W-44)/256).toFixed(3));w.style.setProperty('--phz2',((W-44)/520).toFixed(3));}
  function phEnsure(){let w=$('phone');if(w)return w;w=document.createElement('div');w.id='phone';w.innerHTML='<div class="ph-body"><i class="ph-spk"></i><div class="ph-screen"><div class="ph-status"><span class="ph-sig"><i></i><i></i><i></i><i></i></span><b>AURORA</b><span class="ph-time" id="ph-time"></span><span class="ph-bat"><i></i></span></div><div class="ph-view" id="ph-view"></div></div><button type="button" class="ph-homebtn" data-ph="home" aria-label="Voltar"><i></i></button></div>';document.body.appendChild(w);
   const pk=document.createElement('button');pk.type='button';pk.id='ph-peek';pk.setAttribute('aria-label','Pegar o celular');pk.innerHTML='<i class="ph-spk"></i><i class="ph-dot" hidden></i>';document.body.appendChild(pk);phSize();return w;}
  addEventListener('resize',()=>phSize());
@@ -2572,19 +2573,21 @@ node.innerHTML='<div class="dice-popup '+kind+'">'+button('×','diceClose','aria
  let h2Last={};
  function h2Ensure(){let h=$('hud2');if(h)return h;h=document.createElement('div');h.id='hud2';
   const key=(k,t)=>'<button class="h2-key" data-h2="'+k+'" title="'+t+'">'+h2px(H2A[k],2)+'</button>';
-  h.innerHTML='<div class="h2-tl h2-box"><div class="h2-co"><span class="h2-stamp" id="h2-stamp"></span><span id="h2-name"></span></div>'+
+  h.innerHTML='<div class="h2-cel" id="h2-cel"><i class="ph-spk"></i><i class="ph-dot" id="h2-dot" hidden></i><div class="h2-live" id="h2-live"><div class="h2-tl h2-box"><div class="h2-co"><span class="h2-stamp" id="h2-stamp"></span><span id="h2-name"></span></div>'+
    '<div class="h2-cash"><small>R$</small><b id="h2-cash"></b><em class="h2-d" id="h2-dcash"></em></div>'+
    '<div class="h2-stats"><div>'+h2px(H2A.heart,3)+'<span><b id="h2-fol"></b><small>seguidores</small></span><em class="h2-d" id="h2-dfol"></em></div><div>'+h2px(H2A.person,3)+'<span><b id="h2-cli"></b><small>clientes</small></span><em class="h2-d" id="h2-dcli"></em></div></div><div class="h2-goal" id="h2-goal" hidden></div></div>'+
    '<div class="h2-tr h2-box"><div class="h2-cal"><i id="h2-mon"></i><b id="h2-dd"></b><u id="h2-wd"></u></div><div class="h2-clk"><b id="h2-time"></b><small id="h2-week"></small>'+
    '<div class="h2-spd" id="h2-spd">'+key('pause','Pausar')+key('p1','Normal')+key('p2','Rápido')+key('p3','Muito rápido')+key('gear','Ajustes')+'</div>'+
-   '<div class="h2-tw" id="h2-tw"><button class="h2-btn" data-h2tw="tw-phone">CELULAR<i id="h2-twb" hidden></i></button><button class="h2-btn" data-h2tw="tw-home" id="h2-twhome">IR PRO QUARTO</button><button class="h2-btn go" data-h2tw="tw-end">ENCERRAR FIM DE SEMANA</button></div></div></div>'+
+   '<div class="h2-tw" id="h2-tw"><button class="h2-btn" data-h2tw="tw-phone">CELULAR<i id="h2-twb" hidden></i></button><button class="h2-btn" data-h2tw="tw-home" id="h2-twhome">IR PRO QUARTO</button><button class="h2-btn go" data-h2tw="tw-end">ENCERRAR</button></div></div></div></div></div>'+
    '<div class="h2-menu h2-box" id="h2-menu" hidden><button class="h2-btn" data-h2m="sound">SOM LIGA/DESLIGA</button><button class="h2-btn" data-h2m="speed-test">VELOCIDADE DE TESTE 20×</button><button class="h2-btn" data-h2m="restart">NOVA EMPRESA</button></div>';
   document.body.appendChild(h);
   h.addEventListener('click',e=>{const k=e.target.closest('[data-h2]')?.dataset.h2,tw=e.target.closest('[data-h2tw]')?.dataset.h2tw,m=e.target.closest('[data-h2m]')?.dataset.h2m;const menu=$('h2-menu');
    if(k==='gear'){menu.hidden=!menu.hidden;try{FX.play('click');}catch(_){}return;}
    if(k){const id={pause:'pause',p1:'speed-one',p2:'speed-two',p3:'speed-three'}[k];if(k!=='pause'&&g.paused)$('pause')?.click();$(id)?.click();h2Paint(true);return;}
    if(tw){document.getElementById(tw)?.click();return;}
-   if(m){menu.hidden=true;$(m)?.click();h2Paint(true);}});
+   if(m){menu.hidden=true;$(m)?.click();h2Paint(true);return;}
+   // tocar no celular meio aberto pega ele de vez
+   if(e.target.closest('#h2-cel')&&!e.target.closest('#tw-phone-ui')){if(document.body.classList.contains('town-open'))document.getElementById('tw-phone')?.click();else if(!document.body.classList.contains('ph-open'))$('ph-peek')?.click();}});
   return h;}
  function h2Delta(id,d,txt){const e=$(id);if(!e||!d)return;e.textContent=txt;e.classList.toggle('neg',d<0);e.classList.remove('go');void e.offsetWidth;e.classList.add('go');}
  let h2Gl={};
@@ -2606,6 +2609,7 @@ node.innerHTML='<div class="dice-popup '+kind+'">'+button('×','diceClose','aria
   h.classList.toggle('in-town',!!R);h2Goal();
   const sel=g.paused?'pause':$('speed-three')?.classList.contains('selected')?'p3':$('speed-two')?.classList.contains('selected')?'p2':'p1';
   h.querySelectorAll('.h2-key').forEach(b=>b.classList.toggle('on',b.dataset.h2===sel));
+  {const cel=$('h2-cel'),ui=document.getElementById('tw-phone-ui');if(ui&&ui.parentNode!==cel)cel.appendChild(ui);const dot=$('ph-peek')?.querySelector('.ph-dot'),bd=document.getElementById('tw-badge');$('h2-dot').hidden=R?(!bd||bd.hidden):(!dot||dot.hidden);const lh=$('h2-live').offsetHeight;if(lh)document.documentElement.style.setProperty('--liveh',lh+'px');}
   const st=$('speed-test');const mt=h.querySelector('[data-h2m="speed-test"]');if(mt)mt.hidden=!st||st.hidden;
   if(R){const hb=document.getElementById('tw-home'),bd=document.getElementById('tw-badge');$('h2-twhome').hidden=!hb||hb.hidden;$('h2-twb').hidden=!bd||bd.hidden;}}
  setInterval(()=>{try{h2Paint();}catch(_){}},250);

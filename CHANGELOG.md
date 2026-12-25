@@ -1,3 +1,14 @@
+# 2.08 · minigames em tela cheia, celular no lugar do painel e falas novas
+
+- Sinuca, vôlei e garrinha ocupam a tela toda, sem a moldura de popup.
+- Sinuca: o ponteiro some em cima da mesa e volta fora dela.
+- Garrinha: não trava mais. SHIFT coloca fichas a qualquer hora, a garra anda sempre e ESPAÇO gasta uma ficha. Sem limite de tempo.
+- Na cidade, encostar na porta entra. ESPAÇO avança as falas e escolhe a opção marcada; as setas trocam a opção.
+- O painel de caixa, seguidores, data e velocidade foi para o celular, que fica meio aberto no canto. Aberto, o painel fica no alto da tela dele.
+- Falas da cidade com visual novo. Os nomes em cima dos lugares saíram; ficam só as placas. Uma seta marca o que dá para usar.
+- Atrás de prédio alto, a câmera da cidade sobe para o personagem aparecer.
+- Padaria, sorveteria e pipoca perguntam antes de cobrar.
+
 # 2.07 · cidade nas setinhas, ponteiro 3D e minigames em low poly
 
 - Na cidade dá para andar com as setinhas (ou WASD). ESPAÇO, ENTER ou E mexe com quem ou o que estiver perto. O clique continua valendo.
