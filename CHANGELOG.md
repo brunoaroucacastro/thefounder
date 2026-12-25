@@ -1,3 +1,12 @@
+# 2.03 · quarto e mural em low poly
+
+- O quarto virou 3D low poly com cara de PS1. A janela muda com a hora, o relógio marca o horário do jogo, a luz cai à noite, as caixas crescem com o estoque e o fundador digita, anda e dorme.
+- O mural do produto foi refeito: planta azul, papel pautado, papel quadriculado, post-its com grade 3 x 3 e marcadores adesivos para os atributos.
+- Compasso, bloco de post-its e carimbo agora são objetos na prateleira do mural. A etiquetadora voltou, com teclado de clicar ou digitar.
+- Ao abrir o mural, a câmera sai do quarto e chega na cortiça.
+- Letra nova no jogo inteiro: Press Start 2P nos títulos e números, Galmuri9 nos textos.
+- Sem WebGL no navegador, o quarto antigo continua aparecendo.
+
 # 2.02 · primeira leva do feedback da 2.01
 
 - Cliente na loja: o resultado do pedido some em 5 segundos, ou na hora se você clicar nele. Antes podia ficar preso na tela.
