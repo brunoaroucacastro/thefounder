@@ -5319,3 +5319,25 @@ body:has([role=dialog][aria-modal=true]:not([hidden])) #moment,body.is-intro #mo
 #game #board-modal.nb-board.wb>.bpanel.nwc.nwc{box-shadow:none!important}
 #board-modal.nb-board.wb .bpanel.ag.mk2.nwc div.nw>.nb-tb{font:400 15px/1.7 Oficina,monospace!important}
 #board-modal.nb-board.wb .bpanel.ag.mk2.nwc div.nw.nwc-board>.nb-tb{font-size:13px!important}
+/* 2.05 · post-its da campanha com o mesmo papel, letra e peça dos post-its do produto */
+#game #board-modal.nb-board.wb .bpanel.ag.mk2.nwc .bhand.mk-hand{--u:.94px;grid-template-columns:repeat(3,calc(115*var(--u)))!important;grid-auto-rows:calc(148*var(--u))!important;justify-content:start!important;align-content:start!important;gap:calc(20*var(--u)) calc(36*var(--u))!important;padding:14px 0 0 14px!important}
+#game #board-modal.nb-board.wb .bpanel.ag.mk2.nwc .mk-hand .pk-card{--ln:rgba(150,104,66,.42);--bg:rgba(190,140,90,.1);--art:var(--lp-post1);position:relative!important;width:auto!important;height:auto!important;min-height:0!important;color:#2d2350;filter:none!important;outline:none!important}
+#game #board-modal.nb-board.wb .bpanel.ag.mk2.nwc .mk-hand .pk-card.pk-t2{--art:var(--lp-post2)}
+#game #board-modal.nb-board.wb .bpanel.ag.mk2.nwc .mk-hand .pk-card.pk-t3{--art:var(--lp-post3);color:#fbeecb;--ln:rgba(255,226,170,.42);--bg:rgba(34,18,70,.28)}
+#game #board-modal.nb-board.wb .bpanel.ag.mk2.nwc .mk-hand .pk-card::before{content:'';position:absolute;left:calc(-10*var(--u));top:calc(-12*var(--u));width:calc(135*var(--u));height:calc(171*var(--u));background:var(--art) 0 0/100% 100%;filter:drop-shadow(4px 4px 0 rgba(75,48,32,.35))}
+#game #board-modal.nb-board.wb .bpanel.ag.mk2.nwc .mk-hand .pk-card.on::before{filter:drop-shadow(2px 0 0 #f4ab2d) drop-shadow(-2px 0 0 #f4ab2d) drop-shadow(0 2px 0 #f4ab2d) drop-shadow(0 -2px 0 #f4ab2d) drop-shadow(4px 7px 0 rgba(75,48,32,.35))}
+#game #board-modal.nb-board.wb .bpanel.ag.mk2.nwc .mk-hand .pk-card[disabled]{filter:brightness(.8) saturate(.55)!important}
+#game #board-modal.nb-board.wb .bpanel.ag.mk2.nwc .mk-hand .pk-paper{position:absolute!important;inset:0;display:block!important;padding:0!important;background:none!important;box-shadow:none!important;overflow:visible!important}
+#game #board-modal.nb-board.wb .bpanel.ag.mk2.nwc .mk-hand :is(.pk-glue,.pk-fold,.pk-ic){display:none!important}
+#game #board-modal.nb-board.wb .bpanel.ag.mk2.nwc .mk-hand .pk-hd{display:block!important;padding:0!important}
+#game #board-modal.nb-board.wb .bpanel.ag.mk2.nwc .mk-hand .pk-nm{position:absolute;left:0;right:0;top:calc(16*var(--u));text-align:center;font:400 calc(11*var(--u))/calc(18*var(--u)) Oficina,monospace!important;color:inherit!important;overflow:visible!important}
+#game #board-modal.nb-board.wb .bpanel.ag.mk2.nwc .mk-hand .pk-win{position:absolute!important;left:calc(20*var(--u))!important;top:calc(38*var(--u))!important;right:auto!important;bottom:auto!important;width:calc(75*var(--u));height:calc(75*var(--u));padding:0!important;outline:1px solid var(--ln)}
+#game #board-modal.nb-board.wb .bpanel.ag.mk2.nwc .mk-hand .pk-pg{display:grid!important;width:100%;height:100%;grid-template:repeat(5,1fr)/repeat(5,1fr)!important;gap:0!important}
+#game #board-modal.nb-board.wb .bpanel.ag.mk2.nwc .mk-hand .pk-pg i{box-sizing:border-box;width:auto!important;height:auto!important;background:var(--bg)!important;box-shadow:inset 0 0 0 1px var(--ln)!important}
+#game #board-modal.nb-board.wb .bpanel.ag.mk2.nwc .mk-hand .pk-pg i.on{background:var(--pk-ink)!important;border:calc(3*var(--u)) solid;border-color:color-mix(in srgb,var(--pk-ink) 62%,#fff) color-mix(in srgb,var(--pk-ink) 78%,#1c1440) color-mix(in srgb,var(--pk-ink) 58%,#1c1440) color-mix(in srgb,var(--pk-ink) 82%,#fff);outline:2px solid #2d2350;outline-offset:-1px;box-shadow:none!important;opacity:1!important}
+#game #board-modal.nb-board.wb .bpanel.ag.mk2.nwc .mk-hand .pk-cost{position:absolute;left:calc(20*var(--u));bottom:calc(11*var(--u));margin:0!important;color:inherit}
+#game #board-modal.nb-board.wb .bpanel.ag.mk2.nwc .mk-hand .pk-box{position:absolute!important;left:6px;right:6px;top:calc(60*var(--u));min-height:0!important;padding:0!important;background:none!important}
+#game #board-modal.nb-board.wb .bpanel.ag.mk2.nwc .mk-hand .pk-box em:empty{display:none}
+#game #board-modal.nb-board.wb .bpanel.ag.mk2.nwc .mk-hand .pk-box em{padding:3px;text-align:center;background:var(--p-creme-1);color:var(--p-noite-3)}
+@media (max-height:740px){#game #board-modal.nb-board.wb .bpanel.ag.mk2.nwc .bhand.mk-hand{--u:.76px}}
+#game #board-modal.nb-board.wb .bpanel.ag.mk2.nwc .mk-hand :is(.pk-card,.pk-paper){border:0!important;box-shadow:none!important;background:none!important;outline:none!important}

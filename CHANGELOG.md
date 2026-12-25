@@ -1,3 +1,9 @@
+# 2.05 · post-its da campanha
+
+- Os post-its da campanha usam o mesmo papel, a mesma letra e as mesmas peças dos post-its do produto. O papel muda com o custo de energia.
+- O texto da carta saiu do papel e aparece ao passar o mouse.
+- Cenário novo que abre direto na cidade, num fim de semana.
+
 # 2.04 · o jogo inteiro em low poly
 
 - Cidade nova em 3D: rua, praia, praça, lojas, carros, palmeiras, sol com sombra de verdade, pôr do sol e janelas acesas à noite. Clicar para andar, conversar e entrar continua igual.
