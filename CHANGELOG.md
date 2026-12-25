@@ -1,3 +1,15 @@
+# 2.07 · cidade nas setinhas, ponteiro 3D e minigames em low poly
+
+- Na cidade dá para andar com as setinhas (ou WASD). ESPAÇO, ENTER ou E mexe com quem ou o que estiver perto. O clique continua valendo.
+- Corrigido o pisca da cidade em que o quarto aparecia no fundo.
+- O ponteiro do mouse virou uma seta low poly maior, e uma mãozinha apontando em cima do que dá para clicar.
+- Sinuca, vôlei e garrinha em low poly. As regras não mudaram.
+- Teste à parte: cidade com câmera em 3ª pessoa (tecla C troca de câmera).
+
+# 2.06 · miolo das cartas da campanha
+
+- As cartas voltaram a ter ícone, nome, explicação e a cor de cada canal. Por fora continuam com o papel dos post-its do produto.
+
 # 2.05 · post-its da campanha
 
 - Os post-its da campanha usam o mesmo papel, a mesma letra e as mesmas peças dos post-its do produto. O papel muda com o custo de energia.

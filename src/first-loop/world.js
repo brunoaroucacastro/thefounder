@@ -278,7 +278,7 @@ const PilotWorld=(()=>{
  const AREA3={product:'#8A6AA5',marketing:'#F49A70',finance:'#7B9718'},HAIR3=['#4B3020','#583926','#C99B4B','#9F3C20','#4B3020'],SKIN3=['#E8B991','#DFA77E','#BB805A','#EFC9A7'];
  function equipe3D(s){const cm=commute(s);return SEATS.map((seat,i)=>{const p=(s.team?.staff||[])[i];if(!p)return null;const h=[...String(p.name||'')].reduce((n,ch)=>n+ch.charCodeAt(0),0),k={shirt:AREA3[p.area]||'#8A6AA5',hair:HAIR3[h%5],skin:SKIN3[h%4],pants:'#46516F',style:['short','long','bun','curly'][h%4]};
   if(cm>0){const e=Math.max(0,Math.min(1,cm*1.15-i*.1));k.fora=e>=.97;if(e>0)k.anda={x:seat.x+(DOOR.x-seat.x)*e,y:seat.y+(DOOR.y-seat.y)*e};}return k;});}
- function quarto3D(c,s,t,v){const of=!!s.office;if(DRAWN&&document.body.classList.contains('creator-on'))return;DRAWN=true;
+ function quarto3D(c,s,t,v){if(document.body.classList.contains('town-open'))return;const of=!!s.office;if(DRAWN&&document.body.classList.contains('creator-on'))return;DRAWN=true;
   if(!TELA)TELA=mk(20,13);const [x0,y0]=A(4.175,.6,1.0),tg=TELA[1];tg.setTransform(1,0,0,1,-x0,-(y0-14));screenPx(tg,s,t,v);
   const alvo=ROOM.curtain?1:0;ROOM.cp+=(alvo-ROOM.cp)*.18;if(Math.abs(alvo-ROOM.cp)<.01)ROOM.cp=alvo;
   const a=(v.actors&&v.actors[0])||goal(s),sitting=!a.moving&&Math.hypot(a.x-DESK.x,a.y-DESK.y)<.05,wk=of?-1:bankWalk(t),sw=of||wk>=0?-1:sleepWalk(t),cm=s.crew?0:(wk>=0?wk:sw>=0?sw:commute(s));let who;

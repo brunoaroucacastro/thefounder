@@ -35,9 +35,15 @@ function corticaF(){const S=new T.Scene(),W=8.43,H=4.71;parede(S,W,H,.75);const 
 const lapis=()=>snap(group(0,0,0,cl(0,-1.12,0,.085,.085,2.2,6,'#f4ab2d'),cl(0,1.08,0,.03,.085,.3,6,'#e8c39a'),cl(0,1.38,0,.004,.03,.1,6,'#252d49'),cl(0,-1.26,0,.09,.09,.16,6,'#a7b1b4'),cl(0,-1.46,0,.085,.085,.22,6,'#ff9fb2')),48,640,cam3(20,.6,0,8.7,48/640,0));
 const pilot=()=>snap(group(0,0,0,cl(0,-1.05,0,.15,.15,1.6,8,'#d6534f'),cl(0,-.75,0,.155,.155,.55,8,'#fff5df'),cl(0,.55,0,.165,.165,.7,8,'#a83a3a'),cl(0,1.24,0,.1,.13,.08,8,'#7e2a2a'),cl(0,-1.1,0,.13,.13,.08,8,'#a83a3a')),72,560,cam3(20,.6,0,8,72/560,.08));
 const borracha=()=>{const g=group(0,0,0,cb(-.62,-.2,-.3,.55,.4,.6,'#ff9fb2'),cb(-.1,-.22,-.32,.75,.44,.64,'#3b8fd0'));g.rotation.set(1.05,0,0);return snap(g,176,96,cam3(20,0,.3,3.6,176/96,0));};
+// ponteiro e dedinho do mouse, com a ponta no lugar certo
+function cursores(){const T0=48,c=cam3(24,.7,1,5.2,1,0),ext=(p,d,cor,z,k=1)=>{const s=new T.Shape(p.map(q=>new T.Vector2(q[0]*k,q[1]*k)));return mesh(new T.ExtrudeGeometry(s,{depth:d,bevelEnabled:false}),cor,0,0,z,{ao:0});},poeC=(n,g,p)=>{g.updateMatrixWorld(true);const u=snap(g,T0,T0,c),v=new T.Vector3(...p).applyMatrix4(g.matrixWorld).project(c);document.documentElement.style.setProperty(n,'url('+u+') '+Math.max(0,Math.round((v.x+1)/2*T0))+' '+Math.max(0,Math.round((1-v.y)/2*T0))+', auto');};
+ const P=[[-.62,.92],[-.62,-.62],[-.24,-.28],[.02,-.92],[.32,-.8],[.06,-.18],[.56,-.18]],G=[[-.74,1.16],[-.74,-.88],[-.3,-.52],[-.08,-1.1],[.5,-.86],[.24,-.3],[.84,-.3]];
+ const a=group(0,0,0,ext(G,.26,'#252d49',-.2),ext(P,.05,'#fff5df',.065));a.scale.setScalar(.94);a.rotation.set(-.1,-.26,0);poeC('--c-seta',a,[-.74,1.16,.06]);
+ const b=(x,y,z,w,h,d,k)=>[cb(x-.07,y-.07,z-.1,w+.14,h+.14,d,'#252d49'),cb(x,y,z,w,h,d-.06,k)],m=group(0,0,0,...b(-.42,-.52,-.16,.94,.74,.36,'#fff5df'),...b(-.42,.1,-.12,.28,.98,.3,'#fff5df'),...b(-.1,.1,-.1,.2,.3,.32,'#f3e3bd'),...b(.13,.08,-.1,.19,.26,.32,'#f3e3bd'),...b(.35,.04,-.1,.17,.22,.32,'#f3e3bd'),...b(-.72,-.34,-.1,.3,.46,.28,'#f3e3bd'),...b(-.34,-.92,-.18,.8,.32,.42,'#dd5d2d'));m.scale.setScalar(.94);m.rotation.set(-.1,-.26,.12);poeC('--c-dedo',m,[-.28,1.15,.1]);}
 const FILA=[['monitor',monitorF],['quadro',quadroF],['mesa',mesaF],['cortica',corticaF],['lapis',lapis],['pilot',pilot],['borracha',borracha]];
 function fotos(){while(FILA.length){const[n,f]=FILA.shift();poe(n,f());}}
 // prepara as cenas aos poucos, logo depois de abrir o jogo
+try{cursores();}catch(e){console.error(e);}
 (function passo(){setTimeout(()=>{if(!FILA.length)return;const[n,f]=FILA.shift();try{poe(n,f());}catch(e){console.error(e);}passo();},350);})();
 const copia=()=>{const k=document.createElement('canvas');k.width=snapR.domElement.width;k.height=snapR.domElement.height;k.getContext('2d').drawImage(snapR.domElement,0,0);return k;};
 const RC={},RCV={};
