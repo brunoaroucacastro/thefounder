@@ -1,3 +1,11 @@
+# 2.16 · os concorrentes estão na rua
+
+- **O dono do concorrente** passa o fim de semana na cidade, com cara, nome e jeito próprio. Dá para conversar, e respeito vira amizade.
+- **Aposta:** ele duvida que você venda uma quantidade até sexta. Ganhou, ele admite no Nexus e clientes dele trocam de marca. Perdeu, quem posta é ele, e a conversão cai 5% por uma semana. Não envolve dinheiro.
+- **Trégua:** com quatro corações, ele topa um mês sem guerra de preço.
+- **Estande na praça:** quando um concorrente faz campanha, aparece o estande dele com balões, promotor e fila. Você escolhe o que falar em voz alta. Se acertar o ponto fraco, a fila vai embora com o seu nome.
+- **Outdoor:** mostra quem está em campanha. Se você lidera as vendas ou colou cartaz no bar, mostra a sua marca.
+
 # 2.15 · conversas de verdade e pedidos dos vizinhos
 
 - **Conversas:** a pessoa puxa um assunto e você escolhe entre três respostas. Cada vizinho gosta de um jeito: resposta certa vale dois corações, resposta ruim não vale nenhum. São mais de 30 assuntos.
