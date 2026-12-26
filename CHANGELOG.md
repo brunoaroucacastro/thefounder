@@ -1,3 +1,8 @@
+# 2.48 · o concorrente no seu Zap
+
+- Depois de uma disputa de placas, de um espião pego, de uma foto vazada ou de uma aposta ganha, o dono da concorrente escreve para você no Zap.
+- Pedir trégua segura as placas e os espiões dele por quatro semanas. Provocar rende seguidores, mas ele volta mais cedo.
+
 # 2.47 · fogos na praça
 
 - Ao chegar a 100, 500 e 2.000 vendas, o bairro solta fogos na praça na primeira noite em que você aparecer por lá.
