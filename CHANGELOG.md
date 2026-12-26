@@ -1,3 +1,7 @@
+# 2.64 · quarto sem setas
+
+- Saíram as setas giratórias do quarto e do escritório. Ficam o contorno ao passar o mouse e o objeto piscando em azul quando há projeto esperando.
+
 # 2.63 · quarto com setas 3D, estante de livros e celular novo
 
 - Saíram os quadradinhos e as etiquetas de cima dos objetos do quarto e do escritório. No lugar, setas low poly que giram.

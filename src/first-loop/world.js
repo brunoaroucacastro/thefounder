@@ -319,8 +319,8 @@ const PilotWorld=(()=>{
   if(FE.sold!=null&&v>FE.sold&&t>FE.pausa)poe('feliz',2.6,14);FE.sold=v;
   if(t<FE.ate)return FE.e;const h=hourOf(s);if(t%17>4)return 'neutro';
   return h>=21||h<5?'cansado':(s.cash||0)<0?'medo':DESIGN.includes(s.phase)||RESEARCH.includes(s.phase)||(s.phase==='selling'&&!s.stock)?'pensando':'neutro';}
- // setas nos objetos principais; o contorno acende no que está sob o mouse ou perto do boneco
- function marcas3D(s,v){const h=v.hover||ROOM.perto,of=!!s.office,T=s.team||{},n=(T.staff||[]).length;return{hover:h==='espia'?null:h,pisca:s.phase==='intro'?'bench':v.pisca||null,setas:s.phase==='intro'?['bench']:['caderno','bench','mural','quadro','cash',...(!of&&s.prog?['livros']:[])],vagas:of&&n<2&&!T.search&&!T.candidates?['desk'+(n+1)]:[]};}
+ // o contorno acende no que está sob o mouse ou perto do boneco
+ function marcas3D(s,v){const h=v.hover||ROOM.perto;return{hover:h==='espia'?null:h,pisca:s.phase==='intro'?'bench':v.pisca||null};}
  function quarto3D(c,s,t,v){if(document.body.classList.contains('town-open'))return;const of=!!s.office;if(DRAWN&&document.body.classList.contains('creator-on'))return;DRAWN=true;
   if(!TELA)TELA=mk(20,13);const [x0,y0]=A(4.175,.6,1.0),tg=TELA[1];tg.setTransform(1,0,0,1,-x0,-(y0-14));screenPx(tg,s,t,v);
   const alvo=ROOM.curtain?1:0;ROOM.cp+=(alvo-ROOM.cp)*.18;if(Math.abs(alvo-ROOM.cp)<.01)ROOM.cp=alvo;
