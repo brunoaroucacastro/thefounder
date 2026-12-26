@@ -13,10 +13,11 @@ juca: Essa pizza tem que chegar na igreja em um minuto. É para o padre. Ele é 
   juca: Tranquilo. Vou correndo. Tomara que ele esteja no meio de uma missa.
 @RU-01S fim
 ~ O padre abre a porta de guardanapo no pescoço.
-~ "Quatro queijos. Deus é bom." Ele te dá dez reais e uma fatia.
+~ "Quatro queijos. Deus é bom." Ele me dá dez reais e uma fatia.
 <<caixa+10 af.juca+3>>
+penso: Eu vou ficar três dias sem sentir as pernas.
 @RU-01N fim
-~ A pizza chegou fria. O padre te perdoa. É o trabalho dele.
+~ A pizza chegou fria. O padre me perdoa. É o trabalho dele.
 <<af.juca+1>>
 
 @RU-02 rua | A noiva
@@ -24,15 +25,15 @@ quem: noiva
 chama: Moç{o|a}! Para que lado é a rodoviária?
 ~ Ela está de vestido de noiva e tênis. Segura o buquê como um microfone.
 noiva: Eu não estou fugindo. Eu estou dando uma volta. Uma volta comprida.
-* Sentar com ela cinco minutos. <<f:noiva_senta>>
+* Senta aqui comigo. Cinco minutos. <<f:noiva_senta>>
   noiva: Ele é ótimo. O problema é que todo mundo fala isso com cara de quem está vendendo carro.
   eu: E você, compraria?
   ~ Ela ri. Depois para de rir e pensa.
   noiva: Eu queria alugar primeiro.
-* Mostrar o caminho da rodoviária. <<f:noiva_foi>>
+* A rodoviária é por ali. <<f:noiva_foi>>
   noiva: Obrigada. Você quer o buquê?
   ~ Você fica com o buquê.
-* Mostrar o caminho da igreja. <<f:noiva_volta>>
+* A igreja é por ali. <<f:noiva_volta>>
   noiva: ...É. Era para lá mesmo.
 @RU-02B rua | A noiva, parte dois
 quem: noiva
@@ -50,13 +51,14 @@ quem: menino
 chama: ELA LEVOU! ELA LEVOU O MEU PASTEL!
 ~ No alto do poste, uma gaivota come um pastel de queijo com muita calma.
 menino: Era o último dinheiro da minha mesada.
-* Comprar outro pastel. R$ 8. <<[caixa>=8] caixa-8>>
+* Eu compro outro pastel para você. R$ 8. <<[caixa>=8] caixa-8>>
   ~ Ele come virado para a parede, protegendo com o corpo. Aprendeu.
-* Ensinar a negociar com a gaivota. <<af+0>>
-  ~ Vocês oferecem uma batata. A gaivota leva a batata. O pastel continua com ela.
+* Vamos negociar com a gaivota. <<af+0>>
+  ~ A gente oferece uma batata. A gaivota leva a batata. O pastel continua com ela.
   menino: Ela é muito boa nisso.
-* Dizer que a vida é assim. <<af+0>>
+* A vida é assim. <<af+0>>
   menino: Eu tenho sete anos.
+penso: Nunca mais eu como pastel na praia.
 
 @RU-04 rua | O sofá
 quem: mudanca1 mudanca2
@@ -64,13 +66,13 @@ chama: Você! Tem dois braços?
 mudanca1: Esse sofá passou na ida. Tem que passar na volta.
 mudanca2: Na ida ele estava desmontado, Jorge.
 mudanca1: Você podia ter falado isso há uma hora, Cláudia.
-* Empurrar junto. <<f:sofa>>
-  ~ Vocês três empurram. O sofá passa. O batente, não.
+* Eu empurro junto. <<f:sofa>>
+  ~ Nós três empurramos. O sofá passa. O batente, não.
   mudanca2: Aluguel novo, batente novo. Obrigada. Aparece para sentar nele.
-* Sugerir virar de lado. <<f:sofa>>
+* E se virar de lado? <<f:sofa>>
   ~ O sofá passa em quatro segundos.
   mudanca2: Uma hora, Jorge. UMA HORA.
-* Fingir que não ouviu. <<af+0>>
+* Vou fingir que não ouvi. <<af+0>>
   mudanca1: Tinha dois braços, sim. Eu vi.
 @RU-04B rua | O sofá, parte dois
 quem: mudanca2
@@ -85,12 +87,12 @@ quem: nervoso
 chama: Segura isso! Pelo amor de Deus!
 ~ É uma cartolina escrita CASA COMIGO, LÚCIA.
 nervoso: Ela vem vindo. Fica atrás da árvore. Quando eu levantar a mão, você levanta a placa.
-* Levantar a placa. <<af+0>>
-  ~ Ele levanta a mão. Você levanta a placa. Ela lê, inclina a cabeça e inclina mais.
+* Eu levanto a placa. <<af+0>>
+  ~ Ele levanta a mão. Eu levanto a placa. Ela lê, inclina a cabeça e inclina mais.
   ~ Está de ponta-cabeça.
   nervoso: E então?
   ~ "Eu li AICÚL, OGIMOC ASAC. Mas eu aceito."
-* Dizer que ele não precisa de placa. <<af+0>>
+* Você não precisa de placa. <<af+0>>
   nervoso: Você acha?
   ~ Ele vai sem nada. Fala por dois minutos. Ela chora em um. Ele volta correndo e abraça você.
 
@@ -115,29 +117,31 @@ quem: cliente_bravo
 pede: vendeu
 chama: Ei! É você que faz o {p}!
 cliente_bravo: Comprei faz dez dias. Parou de funcionar ontem. No meio do aniversário da minha filha.
-* Trocar na hora, sem perguntar. <<caixa-60 vendas:Boca_a_boca:1.05:1>>
+* Troco agora. Não precisa explicar. <<caixa-60 vendas:Boca_a_boca:1.05:1>>
   cliente_bravo: Assim? Sem nota?
   eu: Assim.
   ~ Ele guarda o celular. Já estava com a avaliação pronta. Uma estrela. Ele apaga.
-* Perguntar o que aconteceu. <<vendas:Boca_a_boca:1.03:1>>
+* O que aconteceu com ele? <<vendas:Boca_a_boca:1.03:1>>
   ~ Caiu na piscina de bolinhas. Tinha refrigerante na piscina de bolinhas.
   cliente_bravo: Falando em voz alta, a culpa parece menos sua.
-* Dizer que é para falar com o suporte. <<vendas:Boca_a_boca:0.96:1>>
+* Isso é com o suporte. <<vendas:Boca_a_boca:0.96:1>>
   cliente_bravo: Você é o suporte. Está escrito no site. Tem a sua foto.
+penso: Bravo, mas veio falar comigo. A maioria só some.
 
 @RU-08 rua | FERNANDO!
 quem: sosia
 chama: FERNANDO! É VOCÊ!
-~ Uma pessoa te abraça. Você não faz ideia de quem é.
+~ Uma pessoa me abraça. Eu não faço ideia de quem é.
 sosia: Quinze anos, Fernando! Você não mudou nada!
-* Ser o Fernando. <<f:fernando>>
+* Sou eu! Quanto tempo! <<f:fernando>>
   eu: ...E você? E a família?
   sosia: Todo mundo bem! A Marta perguntou de você no velório do papagaio.
   eu: Que Deus o tenha.
   sosia: Você sempre foi sensível, Fernando.
-* Dizer que não é o Fernando. <<f:nao_fernando>>
+* Eu não sou o Fernando. <<f:nao_fernando>>
   sosia: Ah. Desculpa.
   ~ A pessoa vai embora. Vira para trás duas vezes. "Tem certeza?"
+penso: Espero que o Fernando seja uma pessoa legal.
 @RU-08B rua | O Fernando de verdade
 quem: fernando
 pede: RU-08 pausa:3
@@ -146,7 +150,7 @@ chama: Então é você que anda sendo eu.
 [[f:fernando]] fernando: Me mandaram condolências pelo papagaio. E um convite de churrasco. Eu fazia quinze anos que não falava com eles.
 [[f:fernando]] fernando: Fui. Foi ótimo. Obrigado, eu acho.
 [[f:nao_fernando]] fernando: Falaram que você tem a minha cara. Eu vim ver.
-[[f:nao_fernando]] ~ Vocês se olham.
+[[f:nao_fernando]] ~ A gente se olha.
 [[f:nao_fernando]] fernando: Não, né?
 [[f:nao_fernando]] eu: Não.
 
@@ -156,13 +160,13 @@ chama: Você tem cara de quem quer FATURAR!
 guru: Eu saí do zero e fiz um milhão vendendo um curso sobre como fazer um milhão.
 eu: E quem fez um milhão com o curso?
 guru: Eu.
-* Pedir a nota fiscal do curso. <<seg+3>>
+* Esse curso tem nota fiscal? <<seg+3>>
   ~ Ele lembra de um compromisso.
-* Contar que você tem uma empresa de verdade. <<af+0>>
+* Eu tenho uma empresa de verdade. <<af+0>>
   guru: E ela dá dinheiro?
   eu: Às vezes.
   guru: Isso eu não posso pôr no slide.
-* Comprar o e-book. R$ 30. <<[caixa>=30] caixa-30 f:guru>>
+* Quero o e-book. R$ 30. <<[caixa>=30] caixa-30 f:guru>>
   ~ São nove páginas. Em sete delas ele está encostado num carro.
 
 @RU-10 rua | Até a areia
@@ -199,35 +203,36 @@ eu: Ganha o quê?
 menina: Esconde-esconde.
 * Vamos procurar na sorveteria. <<ir:sorvete:55:RU-12S:RU-12N>>
   menina: Boa. Ela se esconde sempre em lugar óbvio.
-* Ficar com ela até a mãe chegar. <<af+0>>
+* Eu fico com você até a sua mãe chegar. <<af+0>>
   ~ Três minutos depois chega um vestido amarelo, correndo e chorando. A menina suspira: "Achei você".
 @RU-12S fim
 ~ A mãe está na porta da sorveteria, falando com três guardas e um sorveteiro.
-~ "GANHEI", grita a menina. A mãe abraça vocês duas pessoas de uma vez.
+~ "GANHEI", grita a menina. A mãe abraça a gente de uma vez.
 <<seg+6>>
 @RU-12N fim
-~ A mãe achou vocês primeiro. "Assim não vale", diz a menina.
+~ A mãe achou a gente primeiro. "Assim não vale", diz a menina.
 
 @RU-13 rua | A festa da outra marca
 quem: promotor
 pede: vendeu
 chama: Pega um brinde! É da concorrência, mas pega!
 promotor: Eu tenho que distribuir trezentos hoje. Cada um que me devolve, eles descontam.
-* Ajudar a distribuir. <<f:promotor>>
+* Eu ajudo a distribuir. <<f:promotor>>
   ~ Em dez minutos acabou. Ninguém sabe o que ganhou.
   promotor: Você é {o cara|a moça} do {p}, né? Por que você fez isso?
   eu: Porque você está no sol.
-* Trocar um brinde dele por um seu. <<seg+6 f:promotor>>
+* Te troco um brinde seu por um meu. <<seg+6 f:promotor>>
   ~ Ele experimenta. Olha para os lados.
   promotor: Eu nunca falei isso, mas o seu é melhor.
-* Seguir andando. <<af+0>>
+* Hoje não. Estou com pressa. <<af+0>>
   promotor: Tranquilo. Faltam duzentos e noventa e nove.
+penso: A concorrência também derrete debaixo do sol.
 @RU-13B rua | Sem crachá
 quem: promotor
 pede: f:promotor pausa:3
 chama: Ei! Lembra de mim?
 promotor: Larguei a concorrência. Vendo milho agora. Falo de você para todo mundo que compra.
-~ Ele te dá um milho. Tem manteiga até o cotovelo.
+~ Ele me dá um milho. Tem manteiga até o cotovelo.
 <<vendas:Boca_a_boca:1.04:1>>
 
 @RU-14 rua | O chinelo
@@ -235,11 +240,11 @@ quem: descalco
 chama: PEGA ESSE CACHORRO!
 ~ O Caramelo passa com um chinelo na boca. Um homem passa com o outro no pé.
 descalco: É o terceiro este mês! Ele só leva o esquerdo!
-* Oferecer um biscoito ao Caramelo. <<seg+4>>
+* Caramelo, olha o biscoito! <<seg+4>>
   ~ Ele larga o chinelo, pega o biscoito e vai embora com os dois.
-* Correr junto com o homem. <<af+0>>
-  ~ Vocês dão a volta na praça. O Caramelo já estava sentado no ponto de partida.
-* Dizer que o cachorro tem bom gosto. <<af+0>>
+* Corre que eu vou junto! <<af+0>>
+  ~ A gente dá a volta na praça. O Caramelo já estava sentado no ponto de partida.
+* O cachorro tem bom gosto. <<af+0>>
   descalco: Ele tem uma COLEÇÃO.
 
 @RU-15 rua | Uma pergunta para a televisão
@@ -247,12 +252,12 @@ quem: reporter
 pede: vendeu semana>=6
 chama: Uma pergunta rápida para o jornal!
 reporter: Estamos perguntando para quem abriu negócio no bairro: valeu a pena?
-* Contar uma coisa que deu errado. <<seg+20 vendas:Apareceu_na_TV:1.05:1>>
-  ~ Você conta do primeiro lote. O câmera ri. Vai ao ar inteiro.
-* Falar do produto. <<seg+10 vendas:Apareceu_na_TV:1.03:1>>
+* Vou contar uma coisa que deu errado. <<seg+20 vendas:Apareceu_na_TV:1.05:1>>
+  ~ Eu conto do primeiro lote. O câmera ri. Vai ao ar inteiro.
+* Posso falar do meu produto? <<seg+10 vendas:Apareceu_na_TV:1.03:1>>
   reporter: E em uma palavra?
   eu: Comprem.
-* Mandar um beijo para a sua mãe. <<seg+12 af.mae+4>>
+* Um beijo para a minha mãe! <<seg+12 af.mae+4>>
   ~ O Zap da família não para por dois dias.
 
 @RU-16 rua | Caiu a luz
@@ -260,10 +265,11 @@ quem: juca lia
 chama: Acabou a força na rua toda!
 lia: Eu tenho doze velas aromáticas e nenhum fósforo.
 juca: Eu tenho um fósforo e nenhum medo.
-* Acender as velas na calçada. <<af.lia+2 af.juca+2>>
+* Vou acender as velas na calçada. <<af.lia+2 af.juca+2>>
   ~ Em vinte minutos tem cadeira na rua, um violão e alguém fritando alguma coisa. A luz volta. Ouve-se um "aaah" de decepção.
-* Contar quantas pessoas ainda usam o seu {p}. <<af.lia+1 seg+5>>
-  ~ No escuro, dá para ver as luzinhas. São mais do que você achava.
+* Quantas pessoas aqui ainda usam o meu {p}? <<af.lia+1 seg+5>>
+  ~ No escuro, dá para ver as luzinhas. São mais do que eu achava.
+penso: Devia faltar luz mais vezes.
 
 # ==================== CONVERSAS QUE VOCÊ PEGA NO CAMINHO ====================
 @PP-01 papo praca | Conta de luz

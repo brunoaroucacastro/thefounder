@@ -1,3 +1,12 @@
+# 2.62 · o bairro no ritmo da vida
+
+- A história anda devagar. Cabem duas cenas nos primeiros fins de semana e no máximo quatro depois. Aparece uma pessoa nova por vez.
+- Lugares inauguram aos poucos: bar, patinetes, sorveteria, galeria, píer e a roda de samba. Quem você conhece ajuda a abrir. Enquanto isso, há obra na porta.
+- Estações pelo calendário real, com luz própria, folhas no outono e pétalas na primavera.
+- Oito festas por ano, sempre no sábado: Feira da Praça, Mesa das Mães, Festa Junina, Dia da Pipa, Festa das Flores, Noite das Luzes, Festa do Mar e Bloco do Caramelo. Elas aparecem no calendário antes.
+- Trocar de lugar ou de tela passa por um escurecer curto. Sábado, domingo e segunda têm um cartão de abertura. Um clique pula.
+- O jogador responde em primeira pessoa em todas as cenas e tem pensamentos próprios: no fim das conversas, andando pela cidade e na segunda-feira.
+
 # 2.61 · a história: quatro romances, a família e o bairro
 
 - Clara, Marina, Theo e Rafael têm história completa, da primeira conversa à família ou à amizade de sempre.

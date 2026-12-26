@@ -5678,3 +5678,16 @@ body.ot-on:has(:is(#creator,#board-modal):not([hidden])) #hud2 .h2-tr{right:calc
 @media(prefers-reduced-motion:reduce){.vibra,.zn-tres i{animation:none!important}}
 #town .tw-nome{display:block;width:100%;box-sizing:border-box;margin:6px 0 14px;padding:10px 12px;border:0;border-bottom:3px solid #1d4f9e;background:#0000;color:#1d4f9e;font:28px var(--q-font);outline:0;user-select:text}
 #phone .ph-zmsg small{font-family:var(--q-font)!important;font-size:14px!important}
+/* ===== 2.62 · passagens entre telas e dias, e a fala por dentro do jogador ===== */
+#passa{position:fixed;inset:0;z-index:9600;background:#0f1020;display:grid;place-items:center;cursor:pointer}#passa[hidden]{display:none}
+#passa.entra{animation:paEntra .23s steps(5) both}#passa.sai{animation:paSai .26s steps(5) both;pointer-events:none}
+@keyframes paEntra{from{opacity:0}to{opacity:1}}@keyframes paSai{from{opacity:1}to{opacity:0}}
+#passa .pc{display:grid;justify-items:center;gap:6px;text-align:center;font-family:var(--q-font);color:#fff5df;animation:paSobe .35s .18s steps(6) both;padding:20px}
+#passa .pc i{width:46px;height:46px;margin-bottom:12px;background:#ffd477;clip-path:polygon(35% 0,65% 0,65% 12%,88% 12%,88% 35%,100% 35%,100% 65%,88% 65%,88% 88%,65% 88%,65% 100%,35% 100%,35% 88%,12% 88%,12% 65%,0 65%,0 35%,12% 35%,12% 12%,35% 12%)}
+#passa .pc.outono i{background:#e08a35}#passa .pc.inverno i{background:#a9c8ef}#passa .pc.primavera i{background:#f08fb0}
+#passa .pc b{font-size:52px;line-height:1;font-weight:400}#passa .pc span{font-size:20px;color:#c3bfae}#passa .pc p{margin:18px 0 0;font-size:23px;max-width:620px;color:#ffd477;line-height:1.35}
+@keyframes paSobe{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+#town .tw-say.pensa,#town .tw-say.pensa.has-pic{background:#dfe6f4!important}#town .tw-say.pensa .tw-text{color:#2c3454}
+#town .tw-say.pensa .tw-body{padding-left:30px;position:relative}#town .tw-say.pensa .tw-body::before{content:'';position:absolute;left:0;top:34px;width:6px;height:6px;background:#8b9bc4;box-shadow:9px -5px 0 1px #8b9bc4,20px -13px 0 3px #8b9bc4}
+#town .tw-say.pensa.so .tw-opts button::before{border-top-color:#5a6a9c}
+@media (prefers-reduced-motion:reduce){#passa .pc{animation:none}}

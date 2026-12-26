@@ -76,6 +76,7 @@ const Zap=(()=>{
  function agenda(s){const z=s.life?.zap,L=[],w=semana(s);for(const m of z?.marcos||[])if(m.w)L.push({tipo:'marco',w:m.w,di:m.di,ic:m.ic,t:m.t});
   for(const[who,c]of Object.entries(z?.c||{}))if(c.q?.due!=null)L.push({tipo:'prazo',w:Math.floor(c.q.due/5)+1,di:c.q.due%5,who,t:'Responder '+nome(s,who)});
   for(const c of z?.comb||[])if(!c.foi)L.push({tipo:'comb',w:c.w,di:c.di,ic:c.ic,who:c.who,t:c.nome[0].toUpperCase()+c.nome.slice(1)});
+  for(let i=0;s.office&&i<6;i++){const f=Hi.Ba.festa(w+i);if(f)L.push({tipo:'marco',w:w+i,di:5,ic:f.ic,t:f.nome});}
   if(s.weekly&&!folga(s)){if(s.loan)L.push({tipo:'conta',w,di:4,ic:'moeda',t:'Parcela do banco'});if(s.prog?.lab)L.push({tipo:'conta',w,di:4,ic:'frasco',t:'Pesquisa pronta'});}return L;}
  // o numerozinho do calendário: prazos e combinados de hoje ou de amanhã
  function perto(s){if(!s.weekly)return 0;const h=(semana(s)-1)*7+(folga(s)?5:dia(s)%5);return agenda(s).filter(a=>a.tipo==='prazo'||a.tipo==='comb').filter(a=>{const n=(a.w-1)*7+a.di-h;return n>=0&&n<=1;}).length;}
