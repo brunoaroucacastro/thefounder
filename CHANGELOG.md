@@ -1,3 +1,8 @@
+# 2.43 · disputa de placas
+
+- Em alguns fins de semana, a concorrente espalha cinco placas na praça e deixa um funcionário tomando conta.
+- Vire as cinco para a sua marca. Ele faz a ronda, desvira o que encontra e corre atrás de você se estiver perto. Com as cinco viradas ao mesmo tempo, quatro clientes trocam de lado e a concorrente reclama no Nexus.
+
 # 2.42 · sebo da praça
 
 - Dona Lurdes abriu uma banca de livros usados na praça. Um livro por fim de semana, lido ali mesmo no banco.
