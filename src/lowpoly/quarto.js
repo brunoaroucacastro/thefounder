@@ -72,7 +72,7 @@ add(blob(2.98,.42,1.1,1.1),tb(2.68,0,.08,.56,.44,.6,'wood'),impressora(2.96,.44,
 const tom=(c,k)=>'#'+new T.Color(c).multiplyScalar(k).getHexString();
 let quem='';function fundador(k){const id=JSON.stringify(k);if(id===quem)return;quem=id;for(const n of['who','dorm'])if(A[n])A[n].removeFromParent();const f={...k,style:k.style||'spike'};
  A.eu=boneco(f);A.who=A.eu.g;CENA.add(A.who);
- const h=cabeca(f,'dorme');h.scale.setScalar(1.05);h.rotation.set(1.35,0,-1.57,'YXZ');A.dorm=group(.66,.86,5.42,h);const c=mesh(new T.SphereGeometry(.5,8,5),'#4f9cb6',1.45,-.28,0,{ao:.3});c.scale.set(2.1,.62,.95);A.dorm.add(c);CENA.add(A.dorm);}
+ const h=cabeca(f,'dorme');h.scale.setScalar(1.05);h.rotation.set(1.35,0,1.57,'YXZ');A.dorm=group(.66,.86,5.42,h);const c=mesh(new T.SphereGeometry(.5,8,5),'#4f9cb6',1.24,-.24,0,{ao:.3});c.scale.set(2.3,.66,1.05);A.dorm.add(c);CENA.add(A.dorm);}
 // planta
 {const g=group(.55,0,.75,blob(.05,.05,1.4,1.3),tb(-.34,0,-.32,.68,.52,.62,'terra',{b:-.12}));A.plant=group(0,.5,0);const lf=paintT(16,32,'#4f8f45',['#45803c','#62a256'],x=>{x.fillStyle='#8cc068';x.fillRect(7,0,2,32);});for(let i=0;i<7;i++){const a=i*.9+.2,q=mesh(new T.ConeGeometry(.2,1.1,4),'#ffffff',Math.sin(a)*.25,.42,Math.cos(a)*.25,{ao:.4,mat:tm(lf)});q.scale.z=.35;q.rotation.order='YXZ';q.rotation.set(Math.cos(a)*.55,0,-Math.sin(a)*.55);A.plant.add(q);}g.add(A.plant);S.add(g);}
 // quadro branco do marketing
@@ -149,7 +149,7 @@ function desenha(W,H,e){if(CENA!==S&&!SALA)troca();camera(W,H,e);if(R.domElement
 let quando=0,SALA=null;
 // desenha o quarto no canvas 2D do jogo (até 30 vezes por segundo)
 function quarto(c,w,h,o){const n=performance.now(),px=Math.min(2,Math.max(1,c.canvas.width/w)),W=Math.round(w*px),H=Math.round(h*px);if(n-quando>14||R.domElement.width!==W||R.domElement.height!==H){quando=n;monta(o);desenha(W,H,0);SALA=null;}c.drawImage(R.domElement,0,0,w,h);}
-function monta(o){SALA=troca(o.sala);pose(o);if(SALA){const l=SALA.S.userData.luz,k=o.sky.lit;l.hemi.intensity=1.75-k*.75;l.sol.intensity=1.5*(1-k*.75);l.hemi.color.set('#f0eef4').lerp(new T.Color('#8f9be0'),k*.7);SALA.pose({...o,noite:k});if(o.sala==='atlas'){A.who.visible=A.dorm.visible=A.chair.visible=false;A.crates.forEach(c=>c.visible=false);}else A.chair.visible=true;}}
+function monta(o){SALA=troca(o.sala);A.chair.visible=true;pose(o);if(SALA){const l=SALA.S.userData.luz,k=o.sky.lit;l.hemi.intensity=1.75-k*.75;l.sol.intensity=1.5*(1-k*.75);l.hemi.color.set('#f0eef4').lerp(new T.Color('#8f9be0'),k*.7);SALA.pose({...o,noite:k});if(o.sala==='atlas'){A.who.visible=A.dorm.visible=A.chair.visible=false;A.crates.forEach(c=>c.visible=false);}else A.chair.visible=true;}}
 const pj=new T.Vector3();function projeta(x,y,z,w=760,h=520){camera(w,h,0);pj.set(x,z,y).project(cam);return[(pj.x+1)/2*w,(1-pj.y)/2*h];}
 // fundo do mural: a câmera anda do quarto até a cortiça
 function fundo(cv,e){const W=cv.width,H=cv.height;if(!W||!H)return false;monta(ult||PADRAO);A.chair.visible=e<.5&&ult?.sala!=='atlas';desenha(W,H,e*e*(3-2*e));SALA=null;cv.getContext('2d').drawImage(R.domElement,0,0);quando=0;return true;}

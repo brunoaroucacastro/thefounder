@@ -1,3 +1,10 @@
+# 2.56 · cadeira, cama e caminhada
+
+- A cadeira do quarto sumia depois de abrir o mural. Agora ela volta.
+- Dormindo, a cabeça fica virada certo no travesseiro e o cobertor chega até o pescoço.
+- Voltando da cama ou da rua para o computador, ele anda de frente para onde vai.
+- O clique no celular em cima da mesa acompanha o lugar novo dele.
+
 # 2.55 · as telas de perto são o próprio cômodo
 
 - Computador: o fundo agora é a sua mesa de verdade (quarto, escritório ou Atlas), na luz daquela hora, com teclado, caderno e luminária no lugar certo.
