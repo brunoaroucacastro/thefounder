@@ -1,7 +1,7 @@
 // Minigames da cidade em low poly. As regras e os cliques continuam em town.js: 1 unidade = 100 px da tela de 760 x 420,
 // e tudo que fica no plano z = 0 cai no mesmo lugar em que o jogo já contava.
 import {T,mesh,box,group,tex,headphones,U} from './cena.js';
-import {tb,basic,tom,mt,R} from './quarto.js';
+import {tb,basic,tom,mt,tm,R} from './quarto.js';
 import {cb,cl,bl,cena,quem} from './salas.js';
 import {M} from './cidade.js';
 const X=x=>x/100,Y=y=>(420-y)/100,cam=new T.PerspectiveCamera(22,1,.5,90),D=10.8;
@@ -78,8 +78,10 @@ function premio(id,c){const g=new T.Group();
  else if(id==='fone'){const h=headphones('#2d3653',c);h.scale.setScalar(.95);g.add(h);}
  else{g.add(cb(-.6,-.8,-.42,1.2,.95,.84,c),cb(-.45,.2,-.36,.9,.68,.72,tom(c,1.2)),cl(0,.88,0,.04,.04,.3,5,'#505c60'),bl(0,1.22,0,.12,'#e36c3e'),cb(-.3,-.55,.42,.6,.4,.04,'#252d49'));for(const s of[-1,1])g.add(box(s*.22-.1,.45,.35,.2,.2,.06,'#83d8f0',{ao:0}),cb(s*.76-.13,-.65,-.13,.26,.7,.26,'#505c60'));}
  return g;}
-function maquina(b){const S=cena('#241c40'),E={S};S.userData.luz.hemi.intensity=2.5;const p='#ff6b9a',pe='#c93f73',a=.24,e=4.04,zf=-1.86;
- S.add(cb(-3,-.6,-5,14,.6,8,'#3a2f66'),tb(-3,0,-5.2,14,8,.2,'liso',{c:'#352a5e',ao:.2}));for(let i=0;i<26;i++)S.add(box(-1+(i*.618%1)*10,.6+(i*.7549%1)*4.4,-4.98,.07,.07,.03,['#ff8fb8','#ffe46b','#83d8f0'][i%3],{ao:0,mat:basic(null,{color:['#a8487a','#a8924a','#4a8aa8'][i%3]})}));
+function maquina(b){const S=cena('#efe0c2'),E={S};S.userData.luz.hemi.intensity=2.5;const p='#ff6b9a',pe='#c93f73',a=.24,e=4.04,zf=-1.86;
+ // 2.55 · a mesma parede creme, rodapé lilás e piso xadrez da galeria
+ const pi=tex(64,64,g=>{g.fillStyle='#e9dabb';g.fillRect(0,0,64,64);g.fillStyle='#82beb9';g.fillRect(0,0,32,32);g.fillRect(32,32,32,32);});const pq=new T.Mesh(new T.PlaneGeometry(16,8),tm(pi,{vc:false}));pi.repeat.set(4,2);pq.rotation.x=-Math.PI/2;pq.position.set(4,-.1,-1);S.add(pq);
+ S.add(tb(-4,-.1,-5.2,16,9,.2,'liso',{c:'#e6d3ae',ao:.12}),cb(-4,-.1,-5,16,.34,.08,'#b87fd0'),tb(-4,-.1,-5.2,.2,9,9,'liso',{c:'#e6d3ae',ao:.12}));
  // corpo, vidro aberto na frente e do lado, letreiro
  S.add(cb(a,-.1,zf-.1,e-a,1.22,-zf+.1,pe),cb(a-.04,1.1,zf-.12,e-a+.08,.12,-zf+.16,'#ff8fb8'),cb(a,1.2,zf-.1,e-a,2.7,.08,'#bfe6f5'),cb(a,1.2,zf,.05,2.7,-zf-.08,'#d5f0fa'),cb(a+.02,1.2,zf,e-a-.04,.04,-zf-.04,'#a9d3ea'),cb(a-.05,3.86,zf-.14,e-a+.1,.36,-zf+.24,p));
  for(const x of[a,e-.09])for(const z of[zf-.04,-.09])S.add(cb(x,1.2,z,.09,2.7,.09,p));

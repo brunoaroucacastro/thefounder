@@ -1,3 +1,13 @@
+# 2.55 · as telas de perto são o próprio cômodo
+
+- Computador: o fundo agora é a sua mesa de verdade (quarto, escritório ou Atlas), na luz daquela hora, com teclado, caderno e luminária no lugar certo.
+- Mouse: saiu o ícone em cima do monitor. Entrou um mouse em cima da mesa que anda com o seu ponteiro.
+- Quadro do marketing: o mesmo quadro branco com rodinhas do quarto; no escritório e na Atlas ele também existe.
+- Mural do projeto: no escritório mostrava a parede do quarto. Agora é o mural daquela parede.
+- Caderno: a mesa embaixo muda com o cômodo.
+- Cidade: o bar ganhou o tapete da sinuca, e a máquina de garra é a mesma na galeria e no jogo.
+- O escritório ganhou a impressora que o jogo usava sem ela existir.
+
 # 2.54 · mais leve, menos aviso
 
 - Desempenho: a interface só é redesenhada quando muda (antes era refeita a cada quadro), cada pessoa virou uma peça só, a sombra da cidade usa bem menos desenho e o que fica atrás da cidade não é mais pintado. A cidade e o quarto passaram de 30 para até 60 quadros por segundo.
