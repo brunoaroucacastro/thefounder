@@ -1,3 +1,11 @@
+# 2.59 · a fábrica do Seu Nilton e a planta do produto
+
+- A barra de desenvolvimento virou uma planta azul: o produto se monta em linhas, ganha medidas, volume e cor, com a porcentagem subindo e um texto a cada 25%. As etiquetas mostram os dois atributos mais fortes do seu projeto.
+- Os lotes agora são feitos numa fábrica. No primeiro, o Seu Nilton chama no Zap e manda o aplicativo Meu Lote. O tempo espera você instalar.
+- No Meu Lote dá para ver a linha, o pessoal montando o palete e o caminhão na estrada. O estoque fica no galpão, e o botão Fabricar mais fica ali.
+- O Seu Nilton manda foto a cada etapa, avisa quando o lote chega e quando acaba.
+- As caixas saíram do quarto. O tempo e o custo dos lotes não mudaram.
+
 # 2.58 · criação sem barra no topo e desconto por volume
 
 - Nas telas de criação, a barra azul do topo saiu. O cenário vai até a borda, com a caixa registradora e o despertador nos cantos.

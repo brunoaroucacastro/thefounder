@@ -328,7 +328,7 @@ const PilotWorld=(()=>{
   if(cm>0){const T=wk>=0?BDOOR:of?DOOR:BEDSIDE,O=a.livre?{x:a.x,y:a.y}:DESK,h=Math.abs(T.x-O.x)>Math.abs(T.y-O.y),volta=ROOM.cmVolta??(sw>=0?ROOM.sleepBack:wk<0&&(s.weekly?.minute||0)<6);who=cm<.97?{modo:'anda',x:O.x+(T.x-O.x)*cm,y:O.y+(T.y-O.y)*cm,dir:h?((T.x<O.x)!==volta?'left':'right'):volta?'up':'down',move:true}:{modo:of||wk>=0?'fora':'dorme'};ROOM.pos=who.x!=null?{x:who.x,y:who.y}:{...(of?{x:.7,y:6.6}:{x:3.6,y:5.7})};if(cm>=.97&&a.livre){a.livre=false;a.x=DESK.x;a.y=DESK.y;}}
   else if(sitting)who={modo:'mesa',digita:!ROOM.phone&&(!!s.job||DESIGN.includes(s.phase)||RESEARCH.includes(s.phase)||s.phase==='selling')};
   else{const dx=a.x-(a._px??a.x),dy=a.y-(a._py??a.y);a._px=a.x;a._py=a.y;if(!a.livre&&Math.abs(dx)+Math.abs(dy)>.0005)a._dir=Math.abs(dx)>Math.abs(dy)?(dx>0?'right':'left'):(dy>0?'down':'up');who={modo:'anda',x:a.x,y:a.y,dir:a.moving||a.livre?(a._dir||'down'):(s.crew?'right':'down'),move:!!a.moving,carrega:!!s.crew&&!a.moving&&!a.livre};}
-  who.emo=emoFund(s,t);let n=Math.min(5,Math.ceil((s.stock||0)/25));if(s.crew)n=Math.max(n,Math.ceil(Math.max(0,Math.min(1,(s.crew.elapsed||0)/(s.crew.duration||1)))*4));ROOM.caixas=n;
+  who.emo=emoFund(s,t);let n=Math.min(5,Math.ceil((s.stock||0)/25));if(s.crew)n=Math.max(n,Math.ceil(Math.max(0,Math.min(1,(s.crew.elapsed||0)/(s.crew.duration||1)))*4));if(L3)n=0;ROOM.caixas=n;
   const q=s.weekly,h=hourOf(s),clk=q&&q.stage==='work'?8+((q.minute||0)+Math.min(1,(q.elapsed||0)/.4))*10/60:h;
   c.save();c.imageSmoothingEnabled=true;c.clearRect(0,0,width,height);globalThis.LowPoly.quarto(c,width,height,{sala:of?'escritorio':null,equipe:of?equipe3D(s,t):null,visita:of?espiao(s,t)||vizinho(s,t):null,estoque:of?stockOf(s):null,lembr:of&&typeof Progress!=='undefined'?Progress.lembrancas(s):null,t,mexe:ROOM.mexe,chuva:chuvaDia(s,clk),sky:ceuDe(h,chuvaDia(s,clk)),hour:h,clock:clk,curtain:ROOM.cp,who,cor:colors(s),caixas:n,phone:ROOM.phone,tela:TELA[0]});
   if(of){c.restore();return;}
@@ -436,7 +436,7 @@ const PilotWorld=(()=>{
   desk2:{at:[3.8,4.6,.9],w:84,h:84,label:'MESA 3',desk:1,tag:[3.8,4.3,2.6]},
   pebolim:{at:[4.3,6.85,.8],w:120,h:64,label:'PEBOLIM',icon:'⚽',quieto:true,tag:[4.3,6.6,1.9]}};
  const SPOTS3={bench:{...SPOTS.bench,at:[4.8,.5,1.35],w:70,h:46,tag:[4.8,.5,2.05]},cash:{...SPOTS.cash,at:[.42,4.02,.88],w:38,h:38,tag:[.42,4.02,1.75]},clients:{...SPOTS.clients,at:[4.8,.05,2.72],w:146,h:54,tag:[4.8,.05,3.7]}};
- function spotsFor(s){if(s.office)return OFFICE_SPOTS;if(L3)return (s.stock||0)>0||s.crew?{...SPOTS3,stock:{...OFFICE_SPOTS.stock,at:[6.95,4.8,.4],w:88,h:78,tag:[6.95,4.6,1.6]}}:SPOTS3;if((s.stock||0)>0||s.crew)return {...SPOTS,stock:{at:[6.95,4.95,.45],w:84,h:72,label:'ESTOQUE',icon:'📦',tag:[6.95,4.95,1.6]}};return SPOTS;}
+ function spotsFor(s){if(s.office)return OFFICE_SPOTS;if(L3)return SPOTS3;if((s.stock||0)>0||s.crew)return {...SPOTS,stock:{at:[6.95,4.95,.45],w:84,h:72,label:'ESTOQUE',icon:'📦',tag:[6.95,4.95,1.6]}};return SPOTS;}
  function badge(c,x,y,icon,o={}){c.save();c.globalAlpha=o.alpha??1;plate(c,x-17,y-17,34,34,o.bg||'#FFF5DF',o.border||'#252D49');globalThis.PixelIcons?.draw(c,icon,x,y,2);c.restore();}
  function markers(c,s,t,v={}){const list=spotsFor(s),hov=v.hover||ROOM.perto,staff=s.team?.staff||[],T=s.team||{};
   for(const [key,sp] of Object.entries(list)){if(key==='bench'&&s.phase==='intro')continue;const p=P(...sp.tag),on=hov===key,bob=Math.round(Math.sin(t*2.4+p[0])*1.2)*2;
@@ -451,9 +451,9 @@ const PilotWorld=(()=>{
   if(s.phase==='intro'){const p=P(4.9,2.05,2.35),b=Math.sin(t*4)*3;pill(c,p[0],p[1]+b,'CLIQUE NO COMPUTADOR',{bg:'#F4AB2D',border:'#C87516'});}}
  function bubbles(c,s,t,v){falaEq(c,s,t);
   const task=s.crew||s.job,research=RESEARCH.includes(s.phase);
-  if(task){const rate=task===s.job?(s.weekly?.effect?.workRate||1):1,ratio=Math.max(0,Math.min(1,((task.elapsed||0)+(s.weekly?(s.weekly.elapsed||0)/.4*rate:0))/(task.duration||1)));const at=s.crew?P(6.6,4.6,L3?2.7:1.6):L3?P(4.8,3.3,0):P(4.9,2.05,2.75);
+  if(task&&(!L3||research||/ampaignWork/.test(s.phase||''))){const rate=task===s.job?(s.weekly?.effect?.workRate||1):1,ratio=Math.max(0,Math.min(1,((task.elapsed||0)+(s.weekly?(s.weekly.elapsed||0)/.4*rate:0))/(task.duration||1)));const at=s.crew?P(6.6,4.6,L3?2.7:1.6):L3?P(4.8,3.3,0):P(4.9,2.05,2.75);
    const msg=research?'PESQUISA '+Math.floor(ratio*100)+'%':s.crew?'MONTAGEM '+Math.floor(ratio*(s.crew.quantity||0))+'/'+(s.crew.quantity||0):/ampaignWork/.test(s.phase||'')?'CAMPANHA '+Math.floor(ratio*100)+'%':'DESENVOLVENDO '+Math.floor(ratio*100)+'%';pill(c,at[0],at[1],msg,{progress:ratio,h:28});}
-  if(s.phase==='selling'&&(s.stock||0)===0){const p=P(6.7,4.6,1.1);pill(c,p[0],p[1],'SEM ESTOQUE',{bg:'#D6534F',color:'#FFF5DF',border:'#913735'});}
+  if(s.phase==='selling'&&(s.stock||0)===0&&(!L3||s.office)){const p=P(6.7,4.6,1.1);pill(c,p[0],p[1],'SEM ESTOQUE',{bg:'#D6534F',color:'#FFF5DF',border:'#913735'});}
   if(s.phase==='opportunity'){const p=P(4.8,.4,2.05),b=Math.sin(t*5)*2;pill(c,p[0],p[1]+b,'💬 NOVA PROPOSTA',{bg:'#9AD7FF',border:'#1676B9'});}
   if((v.saleFlash||0)>0){const p=P(4.15,.6,1.85),k=1-v.saleFlash;pill(c,p[0],p[1]-k*44,'+ R$ '+Math.round(v.saleValue||0).toLocaleString('pt-BR'),{bg:'#48B875',color:'#FFF5DF',border:'#267347',alpha:Math.min(1,v.saleFlash*2.5),font:'900 13px "Nunito Sans","Segoe UI",system-ui,sans-serif'});}
   if((v.reviewFlash||0)>0){const n=Math.max(0,Math.min(5,Math.round(v.reviewStars||0))),p=P(4.2,1,2.25);pill(c,p[0],p[1]-(1-v.reviewFlash)*30,'★'.repeat(n)+'☆'.repeat(5-n),{color:'#C87516',alpha:Math.min(1,v.reviewFlash*2.5),font:'900 13px "Nunito Sans","Segoe UI",system-ui,sans-serif'});}

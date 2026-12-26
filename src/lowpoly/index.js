@@ -5,3 +5,4 @@ import './cidade.js';
 import './minijogos.js';
 import './banco.js';
 import './noticias.js';
+import './fabrica.js';
