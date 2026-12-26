@@ -255,6 +255,11 @@ const Progress=(()=>{
   braco:['Já faz um tempo que eu tô aqui, né? Quando você sair, quem fecha a porta?',[['Você. Toma a chave.',2,'Vai pro meu chaveiro agora. Pode ir pra casa tranquilo.'],['Ainda sou eu. Me pergunta mês que vem.',1,'Combinado. Eu vou perguntar mesmo.'],['Ninguém mexe na minha porta.',0,'Tá certo. Era só uma pergunta.']]],
   poach:['A {n} me chamou. Querem que eu comece na segunda.',[['Fica. Subo seu salário em 10%.',2,'Fechado. Vou ligar pra {n} e dizer que não.'],['O que está ruim por aqui?',2,'Faz tempo que ninguém me pergunta isso. Me dá uma semana.'],['Boa sorte lá.',0,'Tá. Acho que isso já responde.']]],
   niver:['Hoje é meu aniversário. Achei que ninguém ia lembrar.',[['Bolo pra todo mundo! (R$ 60)',2,'Tem vela e tudo! Vou guardar um pedaço pra minha mãe.'],['Parabéns! Sai mais cedo hoje.',1,'Opa! Já tô de saída, então.'],['É hoje? Nossa.',0,'É. Todo ano, nesse mesmo dia.']]]};
+ // 2.40 · espião: em algumas semanas a concorrente manda alguém "de visita". Você clica nele ou ele leva a foto
+ function novoEspia(s,k,w){const O=s.prog.office;if(!O)return;O.espia=null;if(!s.office||!RIVALS[s.productId]||w<3||w-(O.espiaW??-9)<5||hash(k+'esp')>.3)return;const r=pick(RIVALS[s.productId],k+'espq');O.espia={id:r.id,cat:s.productId,nome:r.name};O.espiaW=w;}
+ function espia(s,ok,publish){const O=s.prog.office,e=O?.espia;if(!e)throw Error('Não tem ninguém aqui.');O.espia=null;const r=RIVALS[e.cat].find(x=>x.id===e.id),d=DONO[r.id];
+  if(ok){const V=s.prog.rivals;V.conv[e.cat]=(V.conv[e.cat]||0)+5;rpost(s,publish,'espia:'+week(s),r,e.cat,{headline:d+' diz que a visita era para "admirar a decoração"',text:'Nosso funcionário se perdeu e entrou no escritório errado. Com uma câmera. Acontece.'});news(s,{kind:'fx',icon:'📸',title:'Você pegou o espião da '+r.name,text:'A história correu no Nexus e cinco clientes deles trocaram de marca.'});}
+  else{addFx(s,{id:'espia',kind:'debuff',icon:'📸',name:'Foto vazada',eff:'Conversão −4% em '+s.name,src:'Alguém da '+r.name+' fotografou o seu quadro',mult:.96,weeks:2,scope:'product'});news(s,{kind:'fx',icon:'📸',title:'Tinha um espião no escritório',text:'Era da '+r.name+' e saiu com uma foto do seu quadro. Da próxima vez, clique nele.'});}}
  const niverDe=(s,w)=>w>1?eqp(s).find(x=>(w+Math.floor(hash(x.id+'niver')*10))%10===0):null;
  const bracoDe=s=>{const b=s.prog?.office?.braco;return b?eqp(s).find(x=>x.id===b.id)||null:null;};
  function papoEspecial(s,q,i){const a=q.a,O=s.prog.office;if(O.papo.tipo==='braco'){if(i===0){O.braco={id:a.id,week:week(s)};for(const x of eqp(s))animo(x,x===a?15:3);news(s,{kind:'fx',icon:'🔑',title:a.name.split(' ')[0]+' é seu braço direito',text:'Não desanima fácil e puxa o resto da equipe toda semana.'});}else{a.casa=i===1?4:0;animo(a,i===1?2:-8);}O.papo=null;return;}if(O.papo.tipo==='niver'){if(i===0){if(s.cash<BOLO)throw Error('Falta caixa para o bolo.');s.cash=Math.round((s.cash-BOLO)*100)/100;s.operatingCost=Math.round(((s.operatingCost||0)+BOLO)*100)/100;for(const x of eqp(s))animo(x,x===a?12:5);liga(s,8);O.festa={id:a.id,week:week(s)};}else animo(a,i===1?6:-6);}
@@ -266,7 +271,7 @@ const Progress=(()=>{
  function liga(s,d){const D=dupla(s);if(!D)return;D.v=Math.max(0,Math.min(100,D.v+d));const n=D.v>=75?1:D.v<=25?-1:0,st=eqp(s);if(n!==D.nivel){D.nivel=n;if(n)news(s,{kind:'fx',icon:n>0?'🤝':'⚡',title:n>0?st[0].name+' e '+st[1].name+' viraram uma dupla':'Clima pesado entre '+st[0].name+' e '+st[1].name,text:n>0?'Os dois se animam toda semana, só de trabalhar juntos.':'Os dois perdem motivação toda semana, até se acertarem.'});}}
  function papo(s,i){const q=papoDe(s);if(!q)throw Error('Esse assunto já passou.');const o=q.opts[i];if(!o)throw Error('Escolha uma resposta.');if(s.prog.office.papo.tipo){papoEspecial(s,q,i);return;}const d=[-4,2,6][o[1]];animo(q.a,d);if(q.b){animo(q.b,Math.round(d/2));liga(s,[-12,4,14][o[1]]);}s.prog.office.papo=null;}
  function pebolim(s){const O=s.prog.office??={},st=eqp(s);if(!s.office||!st.length)throw Error('Falta gente para jogar.');if(O.jogo===week(s))throw Error('O pebolim desta semana já foi. Deixa a mesa esfriar.');O.jogo=week(s);for(const p of st)animo(p,2);liga(s,5);}
- function semanaEscritorio(s,k,w){const D=dupla(s);if(D?.nivel)for(const p of eqp(s))animo(p,D.nivel*2);novoPapo(s,k,w);}
+ function semanaEscritorio(s,k,w){const D=dupla(s);if(D?.nivel)for(const p of eqp(s))animo(p,D.nivel*2);novoPapo(s,k,w);novoEspia(s,k,w);}
  // 2.16 · quem é o dono de cada concorrente. Um deles passa o fim de semana na cidade.
  const DONO={sommax:'Dante',zuvi:'Íris',fonix:'Gil',klik:'Bia',kora:'Nilo',clicao:'Tuca',teclab:'Vera',tipo:'Caio',teklado:'Beto',boombox:'Max',nuvem:'Luna',zumbox:'Zeca'};
  const catViva=s=>s.productId&&RIVALS[s.productId]?s.productId:null;
@@ -311,6 +316,7 @@ const Progress=(()=>{
   if(what.startsWith('zap:')){zapResp(s,+what.slice(4));return;}
   if(what==='vitrine2'){addFx(s,{id:'vitrine2',kind:'buff',icon:'🪟',name:'Vitrine do Zé e da Lia',eff:'Conversão +4% em toda a empresa',src:'O manequim Gerente usa o seu produto',mult:1.04,weeks:4,scope:'all'});return;}
   if(what==='cumpre'){cumpre(s);return;}
+  if(what==='espia:1'||what==='espia:0'){espia(s,what==='espia:1',publish);return;}
   if(what==='pebolim'){pebolim(s);return;}
   if(what==='deco'){for(const x of eqp(s))animo(x,5);return;}
   if(what==='apostar'){apostar(s);return;}

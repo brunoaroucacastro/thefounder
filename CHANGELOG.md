@@ -1,3 +1,8 @@
+# 2.40 · tem um espião no escritório
+
+- De vez em quando a concorrente manda alguém de boné e óculos escuros entrar no seu escritório para fotografar o quadro. A equipe estranha.
+- Clique nele: ele sai correndo, a história vai para o Nexus e clientes da concorrente trocam de marca. Se ele sair com a foto, sua conversão cai 4% por duas semanas.
+
 # 2.39 · ondas
 
 - As ondas sobem na areia, deixam espuma e voltam, seguindo a curva da praia. Perto da água você ouve o mar.
