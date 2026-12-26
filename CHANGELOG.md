@@ -1,3 +1,15 @@
+# 2.63 · quarto com setas 3D, estante de livros e celular novo
+
+- Saíram os quadradinhos e as etiquetas de cima dos objetos do quarto e do escritório. No lugar, setas low poly que giram.
+- Passar o mouse (ou chegar perto com o boneco) acende o contorno do objeto clicável: cama, computador, quadros, caderno, cofrinho, celular, relógio, calendário, TV e outros.
+- Caderno, computador, quadro de projetos e quadro de marketing agora são cliques separados.
+- O botão "continuar o projeto" saiu. O objeto da etapa em que você parou pisca em azul, e clicar nele retoma o projeto.
+- Quadro de projetos e quadro de marketing, sem projeto aberto, mostram a coleção: quantas peças ou cartas existem, quantas você tem e quais são.
+- O relógio de parede abre um relógio 3D de perto, com a hora do jogo.
+- P&D virou uma estante com seis livros: Pesquisa, Clientes, Concorrentes, Peças, Cartas e Conquistas. Marcador vermelho mostra o livro que tem algo para usar. No celular, o app Notas virou Livros e abre a mesma estante.
+- Celular com carcaça low poly. Fechado, fica espiando no canto direito e sobe ao clicar. O botão de início leva aos apps e, na tela dos apps, guarda o aparelho.
+- App Ajustes: música, efeitos, volumes, tela cheia, velocidade de teste e nova empresa. A engrenagem do relógio abre o mesmo app.
+
 # 2.62 · o bairro no ritmo da vida
 
 - A história anda devagar. Cabem duas cenas nos primeiros fins de semana e no máximo quatro depois. Aparece uma pessoa nova por vez.

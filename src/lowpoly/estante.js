@@ -1,0 +1,43 @@
+// 2.63 · estante de livros da pesquisa, relógio de parede de perto e a carcaça 3D do celular
+import {T,mesh,box,group,tex,U,rng} from './cena.js';
+import {tb,paintT,TX,tm,basic,snap,poe,pl,blob} from './quarto.js';
+import {cb,cl,bl,cabeca} from './salas.js';
+let G=null;const v=new T.Vector2(),ray=new T.Raycaster();
+function pinta(cv,S,cam){const W=cv.width,H=cv.height;if(!W||!H)return;if(!G){G=new T.WebGLRenderer({canvas:document.createElement('canvas'),antialias:false,alpha:true});G.setPixelRatio(1);}if(G.domElement.width!==W||G.domElement.height!==H)G.setSize(W,H,false);G.setClearColor(0,0);cam.aspect=W/H;cam.updateProjectionMatrix();U.ps.value=1;U.res.value.set(W/2,H/2);G.render(S,cam);const c=cv.getContext('2d');c.clearRect(0,0,W,H);c.drawImage(G.domElement,0,0);}
+/* ---------- estante ---------- */
+const LIV=[['lab','PESQUISA','#8a5cc0',.86,2.5],['book','CLIENTES','#2f6fb0',.96,2.66],['rivals','CONCORRENTES','#b9402f',.8,2.78],['pieces','PEÇAS','#2f8a5f',.78,2.42],['cards','CARTAS','#d9822b',.84,2.58],['ach','CONQUISTAS','#c99a1f',.8,2.7]];
+let E=null;
+function lombada(t,c,w,h){return tex(Math.round(w*100),Math.round(h*100),(g,W,H)=>{const k=new T.Color(c),f=(a)=>'#'+k.clone().multiplyScalar(a).getHexString();g.fillStyle=c;g.fillRect(0,0,W,H);for(let i=0;i<H;i+=3){g.fillStyle=f(i%2?.96:1.05);g.fillRect(0,i,W,1);}g.fillStyle=f(.72);g.fillRect(0,0,5,H);g.fillRect(W-5,0,5,H);g.fillStyle='#ffe2a0';for(const y of[14,20,H-24,H-18])g.fillRect(8,y,W-16,3);g.save();g.translate(W/2+2,H/2);g.rotate(Math.PI/2);let s=46;do g.font=s+'px Oficina,"Fliperama",monospace';while(g.measureText(t).width>H-70&&(s-=2)>18);g.textAlign='center';g.textBaseline='middle';g.fillStyle=f(.45);g.fillText(t,2,3);g.fillStyle='#fff5df';g.fillText(t,0,0);g.restore();});}
+function livro([id,t,c,w,h]){const g=group(0,0,0,cb(-w/2,0,-1.5,w,h,1.5,c),cb(-w/2+.07,.05,-1.56,w-.14,h-.1,1.4,'#f6e8c8'),cb(-w/2+.09,h-.05,-1.5,w-.18,.06,1.36,'#f6e8c8'));const p=new T.Mesh(new T.PlaneGeometry(w,h),tm(lombada(t,c,w,h),{vc:false}));p.position.set(0,h/2,.012);g.add(p);const m=group(0,0,0,box(-.09,-.42,.02,.18,.66,.03,'#ff6a4d'));m.position.set(w/2-.24,.02,.02);m.visible=false;g.add(m);g.userData={id,m,z:0};g.traverse(q=>q.userData.livro=id);return g;}
+function cenaE(){const S=new T.Scene();S.background=new T.Color('#2a1a1c');const hemi=new T.HemisphereLight('#ffeeda','#7a5548',1.35),sol=new T.DirectionalLight('#ffe2b8',1.6);sol.position.set(-4,7,9);const l=new T.PointLight('#ffb765',26,13,1.5);l.position.set(3.7,3.4,3.2);S.add(hemi,sol,l);
+ const par=paintT(64,64,'#7d5a48',['#75523f','#866250'],()=>{});par.repeat.set(7,5);const w=new T.Mesh(new T.PlaneGeometry(24,14),tm(par,{vc:false}));w.position.set(0,3,-2.2);S.add(w);
+ const x=5.1;S.add(tb(-x,-.42,-2,x*2,.36,2.35,'wood'),tb(-x,3.42,-2,x*2,.32,2.35,'wood'),tb(-x-.32,-3.4,-2,.34,9.4,2.45,'dark'),tb(x,-3.4,-2,.34,9.4,2.45,'dark'),tb(-x,-3.4,-2.12,x*2,9.4,.1,'dark'),tb(-x,-3.7,-2,x*2,.32,2.35,'wood'));
+ const B=[];let a=-3.35;for(const q of LIV){const g=livro(q);a+=q[3]/2;g.position.set(a,-.06,0);g.userData.x=a;a+=q[3]/2+.05;S.add(g);B.push(g);}
+ // enfeites: planta, livros deitados, troféu, globo e lampadinha
+ const r=rng(12),fino=(x0,y,n,h0=1.7)=>{let q=x0;for(let i=0;i<n;i++){const w=.16+r()*.2,h=h0+r()*.7,c=['#7e4a30','#4a5a7a','#8a93a6','#5f7a4a','#a3623e','#6a4c84','#c9a46a'][r()*7|0];const b=cb(q,y,-1.5,w,h,1.35,c);if(i===n-1){b.rotation.z=.12;b.position.x+=.1;}S.add(b,cb(q+.02,y+h*.78,-.14,w-.04,.06,.02,'#ffe2a0',{ao:0}));q+=w+.02;}};
+ fino(-4.95,-.06,5);S.add(cl(3.05,-.06,-.6,.44,.34,.5,8,'#c26a45'));for(let i=0;i<9;i++){const k=i*.7,m=mesh(new T.ConeGeometry(.13,1.25,4),i%2?'#4f8f45':'#62a256',3.05+Math.cos(k)*.24,.95,-.6+Math.sin(k)*.24,{ao:.4});m.rotation.set(Math.sin(k)*.5,0,-Math.cos(k)*.5);S.add(m);}
+ S.add(cl(4.25,-.06,-.7,.42,.5,.14,8,'#7e4a30'),cl(4.25,.08,-.7,.08,.12,.4,6,'#f4ab2d'),cl(4.25,.44,-.7,.38,.2,.6,8,'#f4ab2d'),bl(3.83,.76,-.7,.13,'#c98518'),bl(4.67,.76,-.7,.13,'#c98518'));
+ fino(-4.9,3.74,8,1.2);fino(1.2,3.74,9,1.2);S.add(cb(-1.6,3.74,-1.4,1.9,.3,1.3,'#4a5a7a'),cb(-1.5,4.04,-1.35,1.7,.26,1.2,'#a3623e'));for(const[q,n]of[[-4.8,9],[.6,10]])fino(q,-3.38,n,1.8);
+ const cam=new T.PerspectiveCamera(30,2,.1,60);return{S,B,cam,l,hemi};}
+function estante(cv,t,o={}){E??=cenaE();const asp=cv.width/cv.height,d=Math.max(9.2,17.2/asp);E.cam.position.set(0,2.1,d);E.cam.lookAt(0,1.45,0);for(const b of E.B){const u=b.userData,al=o.hover===u.id?1:0;u.z+=(al-u.z)*.28;if(Math.abs(al-u.z)<.01)u.z=al;b.position.z=u.z*.85;b.position.y=-.06+u.z*.05;b.rotation.x=u.z*.06;u.m.visible=(o.marca||[]).includes(u.id);u.m.rotation.z=Math.sin(t*3)*.07;}E.l.intensity=26+Math.sin(Math.floor(t*5)*2.3)*1.2;pinta(cv,E.S,E.cam);}
+function estanteEm(x,y){if(!E)return null;E.S.updateMatrixWorld();E.cam.updateMatrixWorld();ray.setFromCamera(v.set(x*2-1,1-y*2),E.cam);for(const h of ray.intersectObjects(E.B,true))if(h.object.userData.livro)return h.object.userData.livro;return null;}
+/* ---------- relógio de parede de perto ---------- */
+let K=null;
+function relogioPerto(cv,hora,t){if(!K){const S=new T.Scene(),s=new T.DirectionalLight('#ffe9cc',2);S.add(new T.HemisphereLight('#ffffff','#b08a70',1.6),s);s.position.set(-3,5,6);const cy=(r,h,z,c,n=8)=>mesh(new T.CylinderGeometry(r,r,h,n).rotateX(Math.PI/2),c,0,0,z,{ao:0}),g=group(0,0,0,cy(1.5,.42,0,'#7e5536'),cy(1.36,.1,.2,'#5a3826'),cy(1.24,.08,.25,'#fff5df',16));g.children[0].rotation.z=g.children[1].rotation.z=Math.PI/8;
+  for(let i=0;i<12;i++){const a=i*Math.PI/6,w=i%3?.07:.13,m=mesh(new T.BoxGeometry(w,i%3?.14:.24,.06),i%3?'#a8825a':'#7e3a22',Math.sin(a)*1.04,Math.cos(a)*1.04,.32,{ao:0});m.rotation.z=-a;g.add(m);}
+  const p=(w,h,c,z)=>{const q=group(0,0,z,box(-w/2,-.14,0,w,h+.14,.05,c,{ao:0}));g.add(q);return q;};K={S,g,h:p(.13,.6,'#7e3a22',.34),m:p(.09,.94,'#252d49',.4),s:p(.035,1.04,'#e2503f',.46),cam:new T.PerspectiveCamera(24,1,.1,30)};g.add(cy(.1,.12,.5,'#f4ab2d'));S.add(g);K.cam.position.set(0,0,7.8);}
+ K.h.rotation.z=-hora/12*Math.PI*2;K.m.rotation.z=-(hora%1)*Math.PI*2;K.s.rotation.z=-Math.floor(t)%60*Math.PI/30;K.g.rotation.y=Math.sin(t*.7)*.16;K.g.rotation.x=.08;pinta(cv,K.S,K.cam);}
+/* ---------- carcaça do celular ---------- */
+const oct=(x,y,w,h,c)=>[[x+c,y],[x+w-c,y],[x+w,y+c],[x+w,y+h-c],[x+w-c,y+h],[x+c,y+h],[x,y+h-c],[x,y+c]].map(p=>new T.Vector2(...p));
+let mold='';function moldura(W,H){const k=W+'x'+H;if(k===mold)return;mold=k;const M=16,g=new T.Group(),grao=c=>{const t=paintT(64,64,'#ffffff',['#f2f2f2','#e6e6ea','#fafafa'],()=>{});t.repeat.set(1/110,1/110);return tm(t);},mt=grao();
+ const ext=(sh,d,b,c,z)=>{const e=new T.ExtrudeGeometry(sh,{depth:d,bevelEnabled:true,bevelSize:b,bevelThickness:b,bevelSegments:1});const m=mesh(e,c,0,0,z,{ao:0,mat:mt});g.add(m);return m;};
+ // botões do lado, corpo com furo da tela, alto-falante e botão de início
+ ext(new T.Shape(oct(W-2,H*.62,11,74,3)),10,3,'#e2703a',-8);ext(new T.Shape(oct(-9,H*.7,11,40,3)),10,3,'#8a93a6',-8);ext(new T.Shape(oct(-9,H*.7-54,11,40,3)),10,3,'#8a93a6',-8);
+ const s=new T.Shape(oct(4,4,W-8,H-8,24)),f=new T.Path(oct(11,59,W-22,H-59-27,5).reverse());s.holes.push(f);ext(s,22,9,'#46557f',0);g.add(mesh(new T.PlaneGeometry(W-16,H-40),'#0f1428',W/2,H/2+14,-6,{ao:0}));
+ for(let i=0;i<5;i++)ext(new T.Shape(oct(W/2-30+i*13,H-19,8,7,2)),2,1,'#1b2140',30);ext(new T.Shape(oct(W/2+48,H-20,9,9,3)),3,1,'#8fd6f5',30);
+ const b=new T.Shape(oct(W/2-23,10,46,38,11));ext(b,5,5,'#2a3355',28);ext(new T.Shape(oct(W/2-17,15,34,28,8)),7,5,'#f3e3bd',34);ext(new T.Shape(oct(W/2-6,23,12,12,2)),2,1,'#e2703a',46);
+ for(const[x,y]of[[24,24],[W-24,24]])ext(new T.Shape(oct(x-4,y-4,8,8,3)),2,1,'#8a93a6',30);
+ const c=new T.OrthographicCamera(-M,W+M,H+M,-M,1,2000);c.position.set(0,0,1000);poe('moldura',snap(g,Math.round((W+M*2)*2),Math.round((H+M*2)*2),c));}
+// aparelho espiando no canto da tela
+try{const g=group(0,0,0);const s=new T.Shape(oct(-.62,-1.1,1.24,2.2,.16)),e=new T.ExtrudeGeometry(s,{depth:.16,bevelEnabled:true,bevelSize:.05,bevelThickness:.05,bevelSegments:1});g.add(mesh(e,'#46557f',0,0,-.1,{ao:.2}),box(-.54,-.72,.1,1.08,1.6,.03,'#0f1428',{ao:0}),box(-.49,-.67,.13,.98,1.5,.02,'#79c4ea',{ao:0}));['#f4ab2d','#48b875','#d6534f','#8969db','#fff5df','#dd5d2d'].forEach((c,i)=>g.add(box(-.38+(i%3)*.28,.42-(i>2?.32:0),.15,.2,.2,.03,c,{ao:0})));g.add(box(-.13,-1,.1,.26,.18,.06,'#f3e3bd',{ao:0}),box(-.16,.98,.1,.32,.05,.02,'#1b2140',{ao:0}));g.rotation.set(-.12,-.28,.07);const c=new T.PerspectiveCamera(24,2/3,.1,30);c.position.set(0,.2,6.7);c.lookAt(0,0,0);poe('h-cel',snap(g,264,396,c));}catch(e){console.error(e);}
+Object.assign(globalThis.LowPoly,{estante,estanteEm,relogioPerto,moldura});

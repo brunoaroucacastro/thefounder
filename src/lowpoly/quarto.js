@@ -1,6 +1,6 @@
 // Quarto e objetos do mural em low poly (PS1). Empacotado por scripts/build-lowpoly.cjs em src/first-loop/lowpoly.js.
 import post1 from './postit-1.webp';import post2 from './postit-2.webp';import post3 from './postit-3.webp';
-import {T,U,mat,mesh,box,cyl,ball,group,tex,setPs,headphones,rng,MD} from './cena.js';import {boneco,cabeca} from './gente.js';
+import {T,U,mat,mesh,box,cyl,ball,group,tex,setPs,headphones,rng,MD} from './cena.js';import {boneco,cabeca} from './gente.js';import {realca} from './realce.js';
 /* ---------- texturas pintadas: 32 px por unidade ---------- */
 const speck=(g,w,h,n,c,r)=>{for(let i=0;i<n;i++){g.fillStyle=c[r()*c.length|0];g.fillRect(r()*w|0,r()*h|0,1+r()*3|0,1);}},rr=rng(17);
 const paintT=(w,h,bg,sp,f)=>tex(w,h,g=>{g.fillStyle=bg;g.fillRect(0,0,w,h);speck(g,w,h,w*h/11|0,sp,rr);f&&f(g);});
@@ -148,7 +148,7 @@ function pose(o){ult=o;gato(o.t);const{t,sky,hour}=o,n=Math.max(sky.lit,o.curtai
  A.plant.rotation.z=Math.sin(t*1.4)*.02;A.tail.rotation.y=Math.sin(t*1.6)*.35;A.cat.scale.y=1+Math.sin(t*2)*.03;A.bulbs.forEach((b,i)=>b.scale.setScalar(1+Math.sin(t*2.6-i)*.2));
  if(o.tela){const g=A.scr.image.getContext('2d');g.imageSmoothingEnabled=false;g.drawImage(o.tela,0,0,48,32);A.scr.needsUpdate=true;}tv(t,o.mexe);mexe(t,o.mexe);}
 function troca(nome){const s=nome?(prontas[nome]||(prontas[nome]=SALAS[nome]())):null,C=s?s.S:S;if(C!==CENA){CENA=C;for(const o of[A.who,A.dorm,A.chair,...A.crates])if(o)C.add(o);}return s;}
-function desenha(W,H,e){if(CENA!==S&&!SALA)troca();camera(W,H,e);if(R.domElement.width!==W||R.domElement.height!==H)R.setSize(W,H,false);const m=e<.4;A.garl.visible=m;A.who.visible=A.who.visible&&e<.5;A.papers.visible=e<.97;if(SALA?.mural)SALA.mural.papers.visible=e<.97;A.lamp.intensity*=1-e*.75;U.ps.value=1;U.res.value.set(W/2,H/2);R.render(SALA?SALA.S:S,cam);}
+function desenha(W,H,e){if(CENA!==S&&!SALA)troca();camera(W,H,e);if(R.domElement.width!==W||R.domElement.height!==H)R.setSize(W,H,false);const m=e<.4;A.garl.visible=m;A.who.visible=A.who.visible&&e<.5;A.papers.visible=e<.97;if(SALA?.mural)SALA.mural.papers.visible=e<.97;A.lamp.intensity*=1-e*.75;U.ps.value=1;U.res.value.set(W/2,H/2);realca(SALA?SALA.S:S,ult?.sala||'quarto',e>0?null:ult?.marcas,ult?.t||0,SALA?{mural:SALA.mural?.board,quadro:SALA.lousa,fora:[A.who,A.dorm]}:{mural:A.board,quadro:A.lousa,phone:A.fone,cat:A.cat.visible?A.cat:A.gato,pufe:[A.pufe],curtain:A.curt,luz:A.garl,fora:[A.who,A.dorm,A.cat,A.gato,A.garl]});R.render(SALA?SALA.S:S,cam);}
 let quando=0,SALA=null;
 // desenha o quarto no canvas 2D do jogo (até 30 vezes por segundo)
 function quarto(c,w,h,o){const n=performance.now(),px=Math.min(2,Math.max(1,c.canvas.width/w)),W=Math.round(w*px),H=Math.round(h*px);if(n-quando>14||R.domElement.width!==W||R.domElement.height!==H){quando=n;monta(o);desenha(W,H,0);SALA=null;}c.drawImage(R.domElement,0,0,w,h);}
@@ -161,7 +161,7 @@ function fundo(cv,e){const W=cv.width,H=cv.height;if(!W||!H)return false;monta(u
 // r: canto e largura, em pixels da imagem de W x H, que a tela ou a lousa ocupa
 const PERTO={monitor:{W:2672,H:941,x:770,y:56,w:1164,prop:.55,D:3,alt:.06},quadro:{prop:.48,D:3.4,alt:0}};
 function camPerto(tipo,sala){const c=new T.PerspectiveCamera(),r=PERTO[tipo],[x,y,z,w]=PONTOS[sala][tipo],u=w/r.w,uy=r.h?w*r.prop/r.h:u,D=r.D,n=.4,X=x,Y=y+r.alt,l=x-w/2-r.x*u,t=y+w*r.prop/2+r.y*uy;c.position.set(X,Y,z+D);c.updateMatrixWorld();const k=n/D;c.projectionMatrix.makePerspective((l-X)*k,(l+r.W*u-X)*k,(t-Y)*k,(t-r.H*uy-Y)*k,n,60);c.projectionMatrixInverse.copy(c.projectionMatrix).invert();return c;}
-function perto(tipo,W,H){if(tipo==='quadro')Object.assign(PERTO.quadro,{W,H,x:W*.108,y:H*.0584,w:W*.785,h:H*.7678});const o=ult||PADRAO,sala=o.sala||'quarto',r=PERTO[tipo];monta({...o,who:{modo:'fora'},equipe:null,visita:null,semChefe:true});const s=SALA,l=s?.lousa||(!s&&A.lousa),m=s?.rato||A.rato,volta=[],some=q=>{if(q&&q.visible){q.visible=false;volta.push(q);}};some(A.who);some(A.dorm);some(A.chair);some(m);if(tipo==='quadro'&&l)some(l.userData.desenho);(s?.some||[]).forEach(some);if(!s)A.lado.visible=true;
+function perto(tipo,W,H){if(tipo==='quadro')Object.assign(PERTO.quadro,{W,H,x:W*.108,y:H*.0584,w:W*.785,h:H*.7678});const o=ult||PADRAO,sala=o.sala||'quarto',r=PERTO[tipo];realca(S,'quarto',null,0,{});monta({...o,who:{modo:'fora'},equipe:null,visita:null,semChefe:true});const s=SALA,l=s?.lousa||(!s&&A.lousa),m=s?.rato||A.rato,volta=[],some=q=>{if(q&&q.visible){q.visible=false;volta.push(q);}};some(A.who);some(A.dorm);some(A.chair);some(m);if(tipo==='quadro'&&l)some(l.userData.desenho);(s?.some||[]).forEach(some);if(!s)A.lado.visible=true;
  R.setSize(r.W,r.H,false);U.ps.value=1;U.res.value.set(r.W/2,r.H/2);R.render(s?s.S:S,camPerto(tipo,sala));const u=R.domElement.toDataURL('image/webp',.92);A.lado.visible=false;volta.forEach(q=>q.visible=true);SALA=null;quando=0;return u;}
 const temSala=()=>!!ult,salaDe=()=>ult?.sala||'quarto',luzDe=()=>Math.round((ult?.sky?.lit||0)*4);
 
