@@ -554,7 +554,7 @@ function stampProduct(s){if(!s.boardCampaign||!Array.isArray(s.designPieces)||!s
   const p=a.patch&&typeof a.patch==='object'?JSON.parse(JSON.stringify(a.patch)):{};
   for(const [k,v] of Object.entries(p)){if(!['outfit','owned','collection','friends','flags','outing','history'].includes(k))continue;
    if(k==='friends'||k==='flags')L[k]={...(L[k]||{}),...v};else L[k]=v;}
-  if(a.prog)Prog.townAct(s,a.prog);
+  if(a.prog)Prog.townAct(s,a.prog,publish);
   if(a.endWeekend){L.outing=null;s.revision++;return s.weekly?.stage==='weekend'?weekend(s,'social'):s;}
   s.revision++;return s;
  }

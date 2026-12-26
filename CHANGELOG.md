@@ -1,3 +1,10 @@
+# 2.15 · conversas de verdade e pedidos dos vizinhos
+
+- **Conversas:** a pessoa puxa um assunto e você escolhe entre três respostas. Cada vizinho gosta de um jeito: resposta certa vale dois corações, resposta ruim não vale nenhum. São mais de 30 assuntos.
+- **O bairro acompanha a empresa:** nota baixa, nota alta, concorrente em campanha, caixa apertado e escritório novo viram conversa.
+- **Pedidos:** de vez em quando um vizinho aparece com um sinal amarelo procurando um tipo de produto. Se o seu servir, ele posta no Nexus e a conversão sobe 5% por duas semanas. A cada três pedidos resolvidos você ganha uma peça.
+- **Favores de amigo:** com três corações, o Rô deixa colar um cartaz no bar e a turma da Duda testa o seu produto no treino. Com quatro, a pipoca do Seu Bené sai de graça.
+
 # 2.14 · plantas novas e gente na rua
 
 - **Árvores e plantas:** o modelo Cartões PS1 com a pintura Guache que você aprovou entrou no jogo inteiro (cidade e vasos das salas). As antigas saíram.
