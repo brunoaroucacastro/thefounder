@@ -1,3 +1,8 @@
+# 2.32 · trânsito
+
+- Carros de verdade na rua: sedã, fusquinha, kombi com bagagem no teto, picape com caixas, táxi e ônibus com passageiros. O estacionamento também varia.
+- À noite os faróis iluminam o asfalto.
+
 # 2.31 · o bairro repara em você
 
 - Os vizinhos comentam o que você fez: a chuva, o Caramelo no seu escritório, a roupa nova, o jantar em casa, a aposta que você ganhou e o clima da sua equipe.

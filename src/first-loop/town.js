@@ -664,7 +664,7 @@ const Town=(()=>{
   PEOPLE.jair={name:'Jair do Mate',silent:true,col:'#C87516',k:{shirt:'#F4AB2D',hair:'#2B1D16',skin:'#6B4330',pants:'#FFF5DF',style:'cap',cap:'#E36C3E',sacola:'#C87516',seed:97},at:m=>m>=9*60&&m<18*60};S.npcs.push({...npc('jair',22,43.6),rua:true,mate:true,vel:1.1});
   S.cao={x:23.5,y:19.5,a:0,v:0,t:0,wait:2,path:[]};
   S.pigeons=Array.from({length:7},(_,i)=>({x:25+Math.random()*6,y:20.3+Math.random()*1.4,hx:0,hy:0,fly:0,vx:0,vy:0,peck:Math.random()*5}));S.pigeons.forEach(p=>{p.hx=p.x;p.hy=p.y;});
-  S.cars=[{x:-3,y:13.5,dir:1,col:'#E47770'},{x:40,y:14.4,dir:-1,col:'#2C92DA'},{x:20,y:36.5,dir:1,col:'#F4AB2D'},{x:CW+2,y:37.4,dir:-1,col:'#F3E3BD'},{x:55,y:13.5,dir:1,col:'#3983A3'},{x:28,y:14.4,dir:-1,col:'#F4AB2D',vm:2.1,taxi:true},{x:60,y:36.5,dir:1,col:'#48B875',vm:3}];
+  S.cars=[{x:-3,y:13.5,dir:1,col:'#E47770'},{x:40,y:14.4,dir:-1,col:'#2FA7A0',tipo:'kombi',vm:2.2},{x:20,y:36.5,dir:1,col:'#F4AB2D',tipo:'fusca'},{x:CW+2,y:37.4,dir:-1,col:'#2F6FA8',tipo:'onibus',vm:2.1},{x:55,y:13.5,dir:1,col:'#3983A3',tipo:'picape'},{x:28,y:14.4,dir:-1,col:'#F4AB2D',vm:2.1,taxi:true},{x:60,y:36.5,dir:1,col:'#48B875',vm:3}];
   return S;}
  function snack(cost,icon,log,line,name){menu('',[{t:'Comprar por '+money(cost),fn:()=>{if(spend(cost)){advance(15);diary(icon,log);say('',line,null,{name});}}},{t:'Agora não'}],name==='Padaria'?'Café com pão de queijo?':'Uma casquinha com duas bolas?',{name});}
  const PXF={B:['XXX','X.X','XX.','X.X','XXX'],A:['.X.','X.X','XXX','X.X','X.X'],R:['XX.','X.X','XX.','X.X','X.X']};
