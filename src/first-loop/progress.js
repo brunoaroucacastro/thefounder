@@ -255,6 +255,11 @@ const Progress=(()=>{
   braco:['Já faz um tempo que eu tô aqui, né? Quando você sair, quem fecha a porta?',[['Você. Toma a chave.',2,'Vai pro meu chaveiro agora. Pode ir pra casa tranquilo.'],['Ainda sou eu. Me pergunta mês que vem.',1,'Combinado. Eu vou perguntar mesmo.'],['Ninguém mexe na minha porta.',0,'Tá certo. Era só uma pergunta.']]],
   poach:['A {n} me chamou. Querem que eu comece na segunda.',[['Fica. Subo seu salário em 10%.',2,'Fechado. Vou ligar pra {n} e dizer que não.'],['O que está ruim por aqui?',2,'Faz tempo que ninguém me pergunta isso. Me dá uma semana.'],['Boa sorte lá.',0,'Tá. Acho que isso já responde.']]],
   niver:['Hoje é meu aniversário. Achei que ninguém ia lembrar.',[['Bolo pra todo mundo! (R$ 60)',2,'Tem vela e tudo! Vou guardar um pedaço pra minha mãe.'],['Parabéns! Sai mais cedo hoje.',1,'Opa! Já tô de saída, então.'],['É hoje? Nossa.',0,'É. Todo ano, nesse mesmo dia.']]]};
+ // 2.41 · foto do fim de semana: uma por semana, e o lugar e a hora fazem diferença
+ const FOTO={sol:['O escritório de hoje tem essa vista.',2,['Que cor é essa, gente?','Aceita currículo?']],samba:['Reunião de sábado à noite. Pauta: samba.',2,['Eu tava lá! Toco surdo.','Empresa que samba eu compro.']],cao:['Apresento o gerente de recepção.',2,['Contrata ele.','Quero saber do cachorro, não do produto.']],amigo:['Quem tem vizinho tem tudo.',2,['Esse bairro é o melhor.','Me chama na próxima!']],pesca:['Não peguei nada. Foi ótimo.',2,['Ninguém pega nada aí. Eu sei.','Cadê a bota?']],chuva:['Esqueci o guarda-chuva.',1,['Clássico.','Corre!']],bola:['Perdi de sete. Em casa.',1,['Só sete?','Treina mais.']],praia:['Cinco minutos de praia.',1,['Cinco, sei.','Passa protetor.']],bar:['Mesa do fundo, a de sempre.',1,['Pede a coxinha.','Tô chegando.']],nada:['Foto.',0,['De quê?','Tremeu.']]};
+ function foto(s,x,publish){const i=x.indexOf(':'),k=x.slice(0,i),src=x.slice(i+1),f=FOTO[k],P=s.prog;if(!f||!/^data:image\/(webp|png|jpeg);base64,[A-Za-z0-9+/=]+$/.test(src)||src.length>60000)throw Error('A foto não saiu.');if(P.fotoW===week(s))throw Error('Você já postou uma foto neste fim de semana.');P.fotoW=week(s);
+  const fol=[0,20,55][f[1]];s.campFollowers=(s.campFollowers||0)+fol;for(const q of (s.social?.posts||[]).filter(q=>q.image?.src).slice(0,-1))delete q.image;
+  const id='foto:'+week(s);publish(s,{id,origin:'company',author:s.company||'Sua empresa',verified:true,context:'Fim de semana',text:f[0],image:{kind:'foto',src},reactions:Math.round([6,30,95][f[1]]+Math.sqrt(s.campFollowers||0)*2*f[1]),comments:f[2].map((c,n)=>GENTE[Math.floor(hash(id+n)*GENTE.length)]+': '+c)});P.town&&(P.town.foto={k,fol});}
  // 2.40 · espião: em algumas semanas a concorrente manda alguém "de visita". Você clica nele ou ele leva a foto
  function novoEspia(s,k,w){const O=s.prog.office;if(!O)return;O.espia=null;if(!s.office||!RIVALS[s.productId]||w<3||w-(O.espiaW??-9)<5||hash(k+'esp')>.3)return;const r=pick(RIVALS[s.productId],k+'espq');O.espia={id:r.id,cat:s.productId,nome:r.name};O.espiaW=w;}
  function espia(s,ok,publish){const O=s.prog.office,e=O?.espia;if(!e)throw Error('Não tem ninguém aqui.');O.espia=null;const r=RIVALS[e.cat].find(x=>x.id===e.id),d=DONO[r.id];
@@ -317,6 +322,7 @@ const Progress=(()=>{
   if(what==='vitrine2'){addFx(s,{id:'vitrine2',kind:'buff',icon:'🪟',name:'Vitrine do Zé e da Lia',eff:'Conversão +4% em toda a empresa',src:'O manequim Gerente usa o seu produto',mult:1.04,weeks:4,scope:'all'});return;}
   if(what==='cumpre'){cumpre(s);return;}
   if(what==='espia:1'||what==='espia:0'){espia(s,what==='espia:1',publish);return;}
+  if(what.startsWith('foto:')){foto(s,what.slice(5),publish);return;}
   if(what==='pebolim'){pebolim(s);return;}
   if(what==='deco'){for(const x of eqp(s))animo(x,5);return;}
   if(what==='apostar'){apostar(s);return;}

@@ -1,3 +1,9 @@
+# 2.41 · foto do bairro
+
+- O celular da cidade ganhou uma câmera. Você tira a foto de onde está e posta no Nexus, uma vez por fim de semana.
+- O lugar e a hora mudam o resultado: pôr do sol na praia, samba no sábado, o Caramelo ou um amigo do lado rendem mais seguidores.
+- No tutorial, a seta não cobre mais a fala do Otávio.
+
 # 2.40 · tem um espião no escritório
 
 - De vez em quando a concorrente manda alguém de boné e óculos escuros entrar no seu escritório para fotografar o quadro. A equipe estranha.

@@ -4057,7 +4057,12 @@ body.ot-on #cr-back,body.ot-on #cr-quit,body.ot-on #cr-return{display:none!impor
 @keyframes otPulse{50%{outline-color:var(--p-creme-1)}}
 #ot-arrow{position:fixed;z-index:1360;width:33px;height:33px;margin-left:-16px;background:var(--ot-arrow) center/33px 33px no-repeat;image-rendering:pixelated;pointer-events:none;animation:otBounce .5s steps(2) infinite alternate}
 #ot-arrow.up{transform:rotate(180deg);animation-name:otBounceUp}
+#ot-arrow.lado{transform:rotate(90deg);animation-name:otBounceLado}
+@keyframes otBounceLado{to{translate:6px 0}}
 #ot-arrow[hidden]{display:none}
+/* 2.41 · foto do fim de semana */
+.nx-foto{display:block;width:100%;image-rendering:pixelated;border:4px solid #fff5df;box-shadow:0 3px 0 #0003;box-sizing:border-box}
+.tw-foto{display:block;width:264px;max-width:100%;image-rendering:pixelated;border:5px solid #fff5df;border-bottom-width:16px;margin:2px 0 6px;box-sizing:border-box}
 @keyframes otBounce{to{translate:0 6px}}@keyframes otBounceUp{to{translate:0 -6px}}
 
 /* ===== 1.58 · mais diegético ===== */
