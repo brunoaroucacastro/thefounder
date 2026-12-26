@@ -1,3 +1,10 @@
+# 2.58 · criação sem barra no topo e desconto por volume
+
+- Nas telas de criação, a barra azul do topo saiu. O cenário vai até a borda, com a caixa registradora e o despertador nos cantos.
+- Mural: as etiquetas dos atributos perderam o papel do fundo e ganharam um "?" ao lado, que explica cada um. O "?" da ficha voltou a responder.
+- Compra: lote maior sai mais barato. 300 unidades, 2%; 1.000, 4%; 3.000, 6%; 5.000, 8%; 10.000, 10%. Vale também para repor estoque.
+- Compra: qualquer quantidade marca a faixa em que ela está (150 fica em 100).
+
 # 2.57 · notícias no celular
 
 - Acontecimentos grandes chegam como manchete: o celular treme, vem para o meio da tela e abre o site O Bairro, com foto feita em 3D.

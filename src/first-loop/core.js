@@ -118,7 +118,7 @@ const Moments=typeof globalThis!=='undefined'&&typeof module==='undefined'?SaleM
  const discountTiers=[{quantity:100,discount:0},{quantity:300,discount:.02},{quantity:1000,discount:.04},{quantity:3000,discount:.06},{quantity:5000,discount:.08},{quantity:10000,discount:.10}];
  const validQuantity=(q,modern=false)=>Number.isSafeInteger(q)&&q>=(modern?1:100)&&(modern||q<=10000);
  const volumeDiscount=q=>{if(!validQuantity(q,true))throw Error('Escolha uma quantidade inteira positiva.');return discountTiers.filter(t=>q>=t.quantity).at(-1)?.discount||0;};
- const batchUnitCost=(s,q=s.batchSize)=>round(unitCost(s)*(s.prog?Prog.matIndex(s):1-volumeDiscount(q)));
+ const batchUnitCost=(s,q=s.batchSize)=>round(unitCost(s)*(s.prog?Prog.matIndex(s)*(1-(validQuantity(q,true)?volumeDiscount(q):0)):1-volumeDiscount(q)));
  const batchTotal=(s,q=s.batchSize)=>round(q*batchUnitCost(s,q));
  const productionTime=q=>8+Math.log2(q/100+1)*5;
  const maxMargin=s=>s.commercial?80:s.bulkDice?Math.min(80,Math.round(95-(place(s)?.fee||0)*100)):80;

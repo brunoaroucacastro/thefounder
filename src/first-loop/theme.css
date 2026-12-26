@@ -4762,30 +4762,27 @@ body.town-open #hud2{z-index:3500}
 /* 1.91 · minigames: o HUD vira uma barra fina no topo e a tela do jogo começa embaixo dela.
    Vale para qualquer tela nova: basta entrar na lista do :is() abaixo e começar em --hud-mini */
 :root{--hud-mini:48px}
-body:has(:is(#creator,#board-modal,#tw-mini):not([hidden])) #hud2{inset:0 0 auto 0;height:var(--hud-mini);display:flex;align-items:center;justify-content:flex-end;gap:22px;padding:0 14px;box-sizing:border-box;background:var(--p-noite-2);border-bottom:3px solid var(--p-noite-3)}
-body:has(:is(#creator,#board-modal,#tw-mini):not([hidden])) #hud2 :is(.h2-tl,.h2-tr){position:static;width:auto;padding:0;background:none;box-shadow:none;display:flex;align-items:center;gap:22px}
-body:has(:is(#creator,#board-modal,#tw-mini):not([hidden])) #hud2 :is(.h2-co,.h2-cal,.h2-week,#h2-week,.h2-tw,[data-h2=p1],[data-h2=p2],[data-h2=p3],.h2-stats>div:last-child,.h2-stats small){display:none}
-body:has(:is(#creator,#board-modal,#tw-mini):not([hidden])) #hud2 .h2-cash{margin:0;font-size:24px}
-body:has(:is(#creator,#board-modal,#tw-mini):not([hidden])) #hud2 .h2-cash small{font-size:14px}
-body:has(:is(#creator,#board-modal,#tw-mini):not([hidden])) #hud2 .h2-stats{display:none}
-body:has(#board-modal:not([hidden])) #hud2 .h2-stats{display:flex}
-body:has(#board-modal:not([hidden])) #hud2 .h2-stats>div{background:none;box-shadow:none;padding:0}
-body:has(#board-modal:not([hidden])) #hud2 .h2-stats b{font-size:24px;line-height:1}
-body:has(:is(#creator,#board-modal,#tw-mini):not([hidden])) #hud2 .h2-clk{display:flex;align-items:center;gap:16px}
-body:has(:is(#creator,#board-modal,#tw-mini):not([hidden])) #hud2 .h2-clk>b{font-size:24px}
-body:has(:is(#creator,#board-modal,#tw-mini):not([hidden])) #hud2 .h2-key{width:34px;height:26px}
-body:has(:is(#creator,#board-modal,#tw-mini):not([hidden])) #hud2 .h2-d{top:34px;right:0}
-body:has(:is(#creator,#board-modal,#tw-mini):not([hidden])) #hud2 .h2-menu{top:58px;right:14px}
+body:has(:is(#tw-mini,#nada):not([hidden])) #hud2{inset:0 0 auto 0;height:var(--hud-mini);display:flex;align-items:center;justify-content:flex-end;gap:22px;padding:0 14px;box-sizing:border-box;background:var(--p-noite-2);border-bottom:3px solid var(--p-noite-3)}
+body:has(:is(#tw-mini,#nada):not([hidden])) #hud2 :is(.h2-tl,.h2-tr){position:static;width:auto;padding:0;background:none;box-shadow:none;display:flex;align-items:center;gap:22px}
+body:has(:is(#tw-mini,#nada):not([hidden])) #hud2 :is(.h2-co,.h2-cal,.h2-week,#h2-week,.h2-tw,[data-h2=p1],[data-h2=p2],[data-h2=p3],.h2-stats>div:last-child,.h2-stats small){display:none}
+body:has(:is(#tw-mini,#nada):not([hidden])) #hud2 .h2-cash{margin:0;font-size:24px}
+body:has(:is(#tw-mini,#nada):not([hidden])) #hud2 .h2-cash small{font-size:14px}
+body:has(:is(#tw-mini,#nada):not([hidden])) #hud2 .h2-stats{display:none}
+body:has(:is(#tw-mini,#nada):not([hidden])) #hud2 .h2-clk{display:flex;align-items:center;gap:16px}
+body:has(:is(#tw-mini,#nada):not([hidden])) #hud2 .h2-clk>b{font-size:24px}
+body:has(:is(#tw-mini,#nada):not([hidden])) #hud2 .h2-key{width:34px;height:26px}
+body:has(:is(#tw-mini,#nada):not([hidden])) #hud2 .h2-d{top:34px;right:0}
+body:has(:is(#tw-mini,#nada):not([hidden])) #hud2 .h2-menu{top:58px;right:14px}
 #cr-back,#cr-quit{top:8px;height:30px;box-sizing:border-box;display:inline-flex;align-items:center;padding:0 12px;box-shadow:0 2px 0 var(--p-noite-3)}
 #cr-back{left:14px;justify-content:center}
 #cr-quit{left:70px}
-#board-modal.nb-board.bk{inset:var(--hud-mini) 0 0 0!important}
+#board-modal.nb-board.bk{inset:0!important}
 #town #tw-mini{padding-top:calc(var(--hud-mini) + 10px)}
 /* campanha: sem o HUD por cima, o título e o placar cabem numa faixa só */
 #board-modal.nb-board.wb .bpanel.ag.mk2.nwc .nwc-camp{padding-right:0!important}
 #board-modal.nb-board.wb .bpanel.ag.mk2.nwc .mk-top h2{display:none!important}
 #board-modal.nb-board.wb .bpanel.ag.mk2.nwc .mk-top p{display:block!important;font-size:15px!important}
-#board-modal.nb-board.wb .combo-pop{top:calc(var(--hud-mini) + 6px)!important;padding:4px 18px 6px!important;gap:0}
+#board-modal.nb-board.wb .combo-pop{top:8px!important;padding:4px 18px 6px!important;gap:0}
 #board-modal.nb-board.wb .combo-pop small{display:none}
 #board-modal.nb-board.wb .combo-pop b{font-size:18px}
 /* a aba do celular também sai da frente durante o minigame */
@@ -4793,7 +4790,7 @@ body:has(:is(#creator,#board-modal,#tw-mini):not([hidden])) #ph-peek{display:non
 /* o quadro chega mais perto (a foto volta à proporção dela) e sobra altura para as cartas */
 #board-modal.wb>.bk-scene>i.wb-bg{top:-4.5%;height:110%}
 /* a variação de caixa aparece ao lado do número, dentro da barra */
-body:has(:is(#creator,#board-modal,#tw-mini):not([hidden])) #hud2 .h2-cash .h2-d{top:5px;right:calc(100% + 12px)}
+body:has(:is(#tw-mini,#nada):not([hidden])) #hud2 .h2-cash .h2-d{top:5px;right:calc(100% + 12px)}
 @media (max-height:740px){#board-modal.nb-board.wb .bpanel.ag.mk2.nwc .mk-top p{font-size:13px!important}#board-modal.nb-board.wb .bpanel.ag.mk2.nwc .pk-paper{padding:10px 7px 6px!important}#board-modal.nb-board.wb .bpanel.ag.mk2.nwc .bhand.mk-hand{gap:8px 10px!important;padding-top:4px!important}#board-modal.nb-board.wb .bpanel.ag.mk2.nwc .pk-box b{font-size:13px!important;line-height:1.1!important}#board-modal.nb-board.wb .bpanel.ag.mk2.nwc .pk-box small{display:none!important}#board-modal.nb-board.wb .bjz .jz-row{height:46px}}
 /* alcance e personas em uma linha só */
 #board-modal.nb-board.wb .bpanel.ag.mk2.nwc .mk-score>div{display:flex!important;align-items:center!important;gap:10px!important;min-height:0!important;padding:4px 10px!important}
@@ -5192,15 +5189,17 @@ body:has([role=dialog][aria-modal=true]:not([hidden])) #moment,body.is-intro #mo
 #creator .m-post.sel::before{filter:drop-shadow(2px 0 0 #ffd477) drop-shadow(-2px 0 0 #ffd477) drop-shadow(0 2px 0 #ffd477) drop-shadow(0 -2px 0 #ffd477) drop-shadow(4px 7px 0 var(--som))}
 #creator .m-post.nofit:not(.sel){filter:brightness(.72) saturate(.7)}
 /* marcadores adesivos */
-#creator .m-tags{left:624px;top:428px;width:246px;height:160px;box-sizing:border-box;padding:7px 0 0 12px;transform:rotate(-1deg);background:var(--lp-grao),linear-gradient(90deg,#fbf3df,#eee0c2);box-shadow:4px 4px 0 var(--som)}
-#creator .m-tags button{display:flex;width:212px;height:23px;margin-bottom:1.5px;filter:drop-shadow(2px 2px 0 rgba(75,48,32,.38));transition:transform .1s}
+#creator .m-tags{left:624px;top:428px;width:246px;height:160px;box-sizing:border-box;padding:7px 0 0 6px}
+#creator .m-tg{display:flex;align-items:center;gap:10px;height:23px;margin-bottom:2px}
+#creator .m-q{flex:none;width:20px;height:20px;background:var(--lp-grao),#fbf3df;color:#252d49;font:400 12px/21px Oficina,monospace!important;text-align:center;box-shadow:2px 2px 0 rgba(75,48,32,.45);cursor:var(--c-dedo,pointer)}#creator .m-q:hover{background:#ffd477}
+#creator .m-tags button{display:flex;width:196px;height:23px;flex:none;filter:drop-shadow(2px 2px 0 rgba(75,48,32,.38));transition:transform .1s}
 #creator .m-tags i{width:44px;display:grid;place-items:center;background:var(--lp-grao),linear-gradient(rgba(255,255,255,.25) 0 2px,transparent 2px),color-mix(in srgb,var(--c) 60%,#fff)}
 #creator .m-tags span{flex:1;padding-left:10px;background:var(--lp-grao),linear-gradient(rgba(255,255,255,.3) 0 2px,transparent 2px 21px,rgba(30,16,50,.18) 21px),var(--c);color:var(--k);font:400 13px/23px var(--fd);clip-path:polygon(0 0,calc(100% - 13px) 0,100% 50%,calc(100% - 13px) 100%,0 100%)}
-#creator .m-tags button:nth-child(2n){transform:translateX(2px)}#creator .m-tags button:nth-child(3n){transform:translateX(-2px)}
+#creator .m-tg:nth-child(2n) button{transform:translateX(2px)}#creator .m-tg:nth-child(3n) button{transform:translateX(-2px)}
 #creator .m-tags button:disabled{opacity:.85}
 #creator .m-tags button:hover:not(:disabled){transform:translateX(9px)}
-#creator .m-tags button.on{transform:translateX(20px)!important}
-#creator .m-tags.ask{animation:mAsk .9s steps(2) infinite}@keyframes mAsk{50%{box-shadow:0 0 0 3px #ffd477,4px 4px 0 var(--som)}}
+#creator .m-tags button.on{transform:translateX(9px)!important}#creator .m-tags button.on span{box-shadow:inset 0 0 0 2px #fff5df}
+#creator .m-tags.ask{animation:mAsk .9s steps(2) infinite}@keyframes mAsk{50%{filter:brightness(1.22)}}
 /* compasso, bloco e carimbo */
 #creator .m-regua{left:882px;top:532px;width:290px;height:46px;background:var(--lp-regua) 0 0/100% 100%;filter:drop-shadow(4px 5px 0 rgba(75,48,32,.4))}
 #creator .m-st .m-obj{position:absolute;top:378px;height:200px}
@@ -5329,7 +5328,7 @@ body:has(#tw-mini:not([hidden])) #hud2{display:none!important}
 #hud2 #tw-phone-ui .ph-row{width:100%;box-sizing:border-box}
 
 /* ===== 2.09 · painel: caixa registradora, calendário e despertador ===== */
-body:not(:has(:is(#creator,#board-modal):not([hidden]))) #hud2{
+body:not(:has(:is(#nada):not([hidden]))) #hud2{
  --o:drop-shadow(2px 0 0 var(--p-noite-3)) drop-shadow(-2px 0 0 var(--p-noite-3)) drop-shadow(0 2px 0 var(--p-noite-3)) drop-shadow(0 -2px 0 var(--p-noite-3));
  --t:2px 0 var(--p-noite-3),-2px 0 var(--p-noite-3),0 2px var(--p-noite-3),0 -2px var(--p-noite-3),2px 2px var(--p-noite-3),-2px -2px var(--p-noite-3),2px -2px var(--p-noite-3),-2px 2px var(--p-noite-3),0 4px var(--p-noite-3);
  & .h2-box{position:fixed;background:none;box-shadow:none;padding:0}
@@ -5465,7 +5464,7 @@ body:has(#workshop-info:not([hidden]) .bk) #hud2{display:none}
 #game #workshop-info .bk .bk-paperbtn{background:#ffc94f!important;border:0!important;box-shadow:0 5px 0 #a8660f!important}
 
 /* ===== 2.10 · painel menor ===== */
-body:not(:has(:is(#creator,#board-modal):not([hidden]))) #hud2{
+body:not(:has(:is(#nada):not([hidden]))) #hud2{
  & .h2-tl{zoom:.86;left:22px;top:18px}
  & .h2-tr{width:auto;right:24px;top:18px}
  & .h2-cal,& .h2-clk>b{zoom:.6}
@@ -5624,3 +5623,21 @@ body:has(#jornal) #phone{opacity:0!important}
 .jn footer{flex:none;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px 16px}.jn footer div{display:grid;gap:4px}.jn footer div b{font:400 22px/1 Oficina,monospace}.jn footer div span{font-size:15px;line-height:1}.jn .ruim b{color:#b3352f}.jn .bom b{color:#267347}
 .jn-ok{all:unset;box-sizing:border-box;flex:none;padding:14px 18px;font:400 12px/1 Oficina,monospace;background:var(--p-sol-2);color:var(--p-noite-3);box-shadow:0 4px 0 #c87516;cursor:var(--c-dedo,pointer)}.jn-ok:hover{background:var(--p-sol-1)}.jn-ok:active{translate:0 3px;box-shadow:0 1px 0 #c87516}
 @media (max-height:640px){.jn-pg img{aspect-ratio:2/1}}
+
+/* ===== 2.58 · telas de criação: o cenário vai até o topo, com a caixa registradora e o despertador nos cantos ===== */
+#creator{top:0!important;height:100vh!important}
+body:has(:is(#creator,#board-modal):not([hidden])) #hud2{
+ & .h2-tl{zoom:.6;left:20px;top:18px}
+ & .h2-tr{right:12px;top:4px;width:auto}
+ & .h2-cal,& [data-h2=p1],& [data-h2=p2],& [data-h2=p3],& .h2-stats,& .h2-goal,& .h2-tw{display:none}
+ & .h2-clk>b{zoom:.56;margin-top:0}
+ & .h2-spd{zoom:.8;margin-top:6px;gap:16px}
+ & .h2-menu{top:104px;right:14px}
+}
+body:has(#board-modal:not([hidden])) #hud2{& .h2-stats{display:flex;zoom:1.25}& .h2-stats>div:last-child{display:none}}
+body.ot-on:has(:is(#creator,#board-modal):not([hidden])) #hud2 .h2-tr{right:calc(var(--ot-w) + 12px)}
+#cr-back,#cr-quit{left:12px;height:28px;background:var(--p-creme-1)}
+#cr-back{top:108px;width:44px;padding:0}#cr-quit{top:146px;padding:0 9px}
+#ax-pop{border:0;border-left:8px solid var(--ax,#8969db);background:#fbf3df;box-shadow:5px 6px 0 #151b3066;font:400 17px/1.25 var(--q-font);padding:12px 14px}#ax-pop b{font:400 13px/1.2 Oficina,var(--q-font)}
+#creator .cp-tr{grid-template-columns:1.3fr .85fr 1.05fr 1.1fr;column-gap:6px;padding-inline:8px;white-space:nowrap}
+#creator .cp-tr span em{margin-left:5px;font-size:13px;font-style:normal;color:var(--p-verde-3,#267347)}#creator .cp-tr.on span em{color:#c3f0b0}
