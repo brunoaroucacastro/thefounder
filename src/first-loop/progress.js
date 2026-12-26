@@ -91,8 +91,12 @@ const Progress=(()=>{
   else if(L.kind==='piece')grantPiece(s,'Veio da pesquisa desta semana. Já pode cair na prancheta.',k);
   else grantCard(s,'Veio da pesquisa desta semana. Já pode cair na próxima campanha.',k);}
  // ---------- lançamento: ponto de pesquisa, variedade, cópia e pedidos dos fãs ----------
+ // 2.37 · quem repete um nome conhecido leva junto a fama dele. O jogo só conta depois do lançamento
+ const nomeBase=n=>String(n||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\b(pro|plus|max|mini|novo|nova|ii|iii|iv|\d+)\b/g,' ').replace(/[^a-z0-9]+/g,' ').trim();
+ function guardaNome(s){const b=nomeBase(s.name),n=(s.reviews||[]).length;if(b.length<2||!s.productId||n<3)return;const P=ensure(s);(P.nomes??={})[b]={id:s.id,nota:Math.round(avgOf(s)*10)/10};const k=Object.keys(P.nomes);if(k.length>30)delete P.nomes[k[0]];}
+ function herdaNome(s){const P=ensure(s),v=P.nomes?.[nomeBase(s.name)];if(!v||(s.generation||1)>1)return;if(v.nota>=3.7)addFx(s,{id:'fama',kind:'buff',icon:'🏷️',name:'Nome que já conhecem',eff:'Conversão +8% em '+s.name,src:'O último com esse nome tinha nota '+String(v.nota).replace('.',','),mult:1.08,weeks:4,scope:'product'});else if(v.nota<=2.7)addFx(s,{id:'fama',kind:'debuff',icon:'🏷️',name:'Nome queimado',eff:'Conversão −8% em '+s.name,src:'O último com esse nome tinha nota '+String(v.nota).replace('.',','),mult:.92,weeks:4,scope:'product'});}
  function onLaunch(s){const P=ensure(s),key=s.id+':'+s.cycle,w=week(s),cat=s.productId;if(!cat)return;
-  if(!P.launched[key]){P.launched[key]=w;P.pts++;news(s,{kind:'pts',icon:'🔬',title:'+1 ponto de pesquisa',text:'Você ganha um a cada produto novo. Gaste no P&D.'});
+  if(!P.launched[key]){P.launched[key]=w;P.fx=(P.fx||[]).filter(f=>f.id!=="fama");herdaNome(s);P.pts++;news(s,{kind:'pts',icon:'🔬',title:'+1 ponto de pesquisa',text:'Você ganha um a cada produto novo. Gaste no P&D.'});
    const fresh=!P.cats.includes(cat);if(fresh&&P.cats.length)addFx(s,{id:'novidade',kind:'buff',icon:'🆕',name:'Novidade no ar',eff:'Conversão +10% em toda a empresa',src:'Lançou uma categoria nova',mult:1.1,weeks:3,scope:'all'});
    P.cats.push(cat);const last=P.cats.slice(-3);if(P.cats.length>=3&&last.every(c=>c===cat))addFx(s,{id:'umso',kind:'debuff',icon:'🔁',name:'Marca de um produto só',eff:'Conversão −10% em toda a empresa',src:'Três lançamentos seguidos de '+G.products.find(p=>p.id===cat).name.toLowerCase(),mult:.9,weeks:4,scope:'all'});
    if(new Set(P.cats).size>=2)achieve(s,'twoCats');}
@@ -122,7 +126,7 @@ const Progress=(()=>{
   if(!P.ach.credit&&s.productId&&s.cash<3000){P.ach.credit=week(s);news(s,{kind:'credit',icon:'📞',title:'O gerente do banco ligou',text:'Ele viu que o caixa está apertado e liberou um empréstimo. Fica em Finanças.'});}
   if(!P.ach.credit&&revenue>=CREDIT_AT){P.ach.credit=week(s)+1;news(s,{kind:'credit',icon:'🏦',title:'Crédito liberado',text:'Você faturou R$ 20 mil e o Banco do Bairro já empresta para você. Fica em Finanças.'});}}
  // ---------- semana: pesquisa termina, rivais se mexem, fãs pedem, quem ficou sem resposta reclama ----------
- function onWeek(s,publish,img){const P=ensure(s),w=week(s);finishLab(s);P.mat.weekChange=Math.round((P.mat.v-(P.mat.weekStart??1))*100);P.mat.weekStart=P.mat.v;
+ function onWeek(s,publish,img){const P=ensure(s),w=week(s);finishLab(s);guardaNome(s);P.mat.weekChange=Math.round((P.mat.v-(P.mat.weekStart??1))*100);P.mat.weekStart=P.mat.v;
   const cats=(s.unlocked||[]).filter(c=>RIVALS[c]),k=s.id+':wk:'+w;
   const R=P.rivals;for(const m of Object.values(R.m)){if(m.camp>0)m.camp--;if(m.out>0)m.out--;}
   for(const cat of cats)rivalWeek(s,cat);

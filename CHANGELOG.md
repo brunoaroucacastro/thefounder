@@ -1,3 +1,7 @@
+# 2.37 · o nome carrega a fama
+
+- Se você repetir o nome de um produto que foi bem avaliado ("Onda 2", "Onda Pro"), o novo já nasce conhecido. Se o antigo era ruim, o nome vem queimado. O jogo só conta depois do lançamento.
+
 # 2.36 · braço direito
 
 - Depois de umas oito semanas, um funcionário que gosta da empresa pergunta quem fecha a porta. Se você der a chave, ele vira seu braço direito.
