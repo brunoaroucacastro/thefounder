@@ -1,3 +1,13 @@
+# 2.60 · mecânica do Zap e calendário do quarto
+
+- As pessoas puxam assunto. Papo pode ficar sem resposta. Pergunta importante diz até quando, e se você sumir a pessoa decide sozinha.
+- As consequências chegam dias depois, sempre lembrando o que você respondeu.
+- O laço muda o que cada pessoa conta e aceita. Não tem barra na tela.
+- Dá para convidar alguém para o sábado ou o domingo. Convite aceito vira combinado e ocupa o dia. Avisar que não vai pesa um pouco menos que sumir.
+- Calendário na parede do quarto, com prazos, combinados e marcos. O calendário de cima também abre e mostra um número quando algo está perto.
+- Mensagem nova chega com o avião de papel, o celular vibrando e o número no ícone. Tem foto e lugar que marca no mapa da cidade.
+- Os textos ficam em src/first-loop/zap-historias.js e as regras em src/first-loop/zap.js.
+
 # 2.59 · a fábrica do Seu Nilton e a planta do produto
 
 - A barra de desenvolvimento virou uma planta azul: o produto se monta em linhas, ganha medidas, volume e cor, com a porcentagem subindo e um texto a cada 25%. As etiquetas mostram os dois atributos mais fortes do seu projeto.

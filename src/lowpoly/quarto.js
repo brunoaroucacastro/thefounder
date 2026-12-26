@@ -112,6 +112,9 @@ function vista(c,h,t=0,ch=0){const id=[c.top,c.bot,c.bld,c.lit>.35].join(),cv=()
  g.drawImage(VP.canvas,0,0);
  if(ch>0){g.fillStyle='rgba(70,84,112,.28)';g.fillRect(0,0,128,104);g.fillStyle='rgba(214,230,246,.6)';for(let i=0;i<34*ch;i++){const y=((i*53+passo*17)%120)-10,x=((i*31-passo*3)%128+128)%128;g.fillRect(x,y,1,6);}g.fillStyle='rgba(235,246,255,.8)';for(let i=0;i<9;i++){const y=(i*37+t*(3+i%4*4))%112|0,x=(i*29+7)%126;g.fillRect(x,y,2,3);g.fillStyle='rgba(235,246,255,.3)';g.fillRect(x,y-9,1,9);g.fillStyle='rgba(235,246,255,.8)';}}
  A.view.needsUpdate=true;}
+// 2.60 · calendário na parede: mês de verdade, com os dias marcados
+{const c=new T.Mesh(new T.PlaneGeometry(.56,.72),basic(A.cale=tex(56,72,g=>{g.fillStyle='#f3e6c4';g.fillRect(0,0,56,72);})));c.position.set(7.52,2.47,.07);c.rotation.z=-.03;add(tb(7.23,2.1,.0,.58,.74,.05,'wood',{ao:0}),c,box(7.5,2.8,.08,.06,.06,.05,'#dd5d2d',{ao:0}));}
+let calId='';function calParede(o){const id=JSON.stringify(o);if(id===calId)return;calId=id;const g=A.cale.image.getContext('2d'),r=(k,x,y,w,h)=>{g.fillStyle=k;g.fillRect(x,y,w,h);};r('#f3e6c4',0,0,56,72);r('#c8423a',0,0,56,15);r('#fff5df',12,5,32,5);for(let d=1;d<=o.n;d++){const i=d-1+o.ini,x=4+i%7*7,y=20+Math.floor(i/7)*8.4|0,m=o.m[d];r(m==='p'?'#d63c36':m==='c'?'#1676b9':m==='m'?'#e3a13f':d<o.hoje?'#cdbd93':'#8f8468',x,y,5,5);if(d===o.hoje){r('#252d49',x-1,y-1,7,1);r('#252d49',x-1,y+5,7,1);r('#252d49',x-1,y-1,1,7);r('#252d49',x+5,y-1,1,7);}}A.cale.needsUpdate=true;}
 function relogio(h){const id=Math.round(h*12);if(id===marcou)return;marcou=id;const g=A.clk.image.getContext('2d');g.fillStyle='#fff5df';g.fillRect(0,0,64,64);g.fillStyle='#7e5536';for(let i=0;i<12;i++){const a=i*Math.PI/6;g.fillRect(30+Math.cos(a)*25,30+Math.sin(a)*25,4,4);}const m=(a,n,w,c)=>{g.strokeStyle=c;g.lineWidth=w;g.beginPath();g.moveTo(32,32);g.lineTo(32+Math.sin(a)*n,32-Math.cos(a)*n);g.stroke();};m(h/12*Math.PI*2,14,6,'#9f3c20');m(h%1*Math.PI*2,22,4,'#252d49');A.clk.needsUpdate=true;}
 // 2.35 · quatro canais: jogo de corrida, jornal, futebol e chuvisco. Clicar na TV troca
 function tv(t,m={}){const g=A.tv.image.getContext('2d'),c=(m.tv||0)%4,r=(k,x,y,w,h)=>{g.fillStyle=k;g.fillRect(x,y,w,h);},u=t*9|0;
@@ -204,6 +207,6 @@ const flat={},slab=(g,x,y,w,h,z,d,b,col,tx)=>{const q=new T.BoxGeometry(w,h,d),p
  const m=group(0,-.1,0,mesh(new T.SphereGeometry(.6,8,6),'#d5d9d8',0,0,0,{ao:.25}),box(-.06,.42,-.38,.12,.14,.24,'#f4ab2d',{ao:0}),box(-.015,.3,-.62,.03,.26,.5,'#828c8e',{ao:0}));m.children[0].scale.set(.85,.72,1.2);m.rotation.set(.8,.5,0);poe('mouse',snap(m,116,102,eye(0,.2,4.2,0,116/102)));}}
 const fones={};function fone(c){return fones[c]||(fones[c]=(()=>{const h=headphones('#fff5df',c);h.rotation.y=-.5;return snap(h,116,102,cam3(25,0,.6,4,116/102,.06));})());}
 // aplica as cores e devolve as teclas da etiquetadora
-globalThis.LowPoly={onde:()=>GATO,quarto,projeta,fundo,arte,fone,teclas:LM};
+globalThis.LowPoly={calParede,onde:()=>GATO,quarto,projeta,fundo,arte,fone,teclas:LM};
 function poe(n,u){document.documentElement.style.setProperty('--lp-'+n,'url('+u+')');}
 export {lousa,mouse,tapetinho,impressora,muralEm,PONTOS,PERTO,camPerto,perto,salaDe,luzDe,temSala,tb,paintT,woodT,TX,tm,mt,basic,blob,pl,tom,A,SALAS,glowT,hemiSol,R,cam3,snap,snapR,poe,vista};

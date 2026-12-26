@@ -2,6 +2,7 @@
    rivais, fãs e o livro de deduções. Regras puras: só mudam o estado que recebem. */
 const Progress=(()=>{
  const G=typeof GadgetDesign!=='undefined'?GadgetDesign:require('./gadgets.js');
+ const Zp=typeof Zap!=='undefined'?Zap:require('./zap.js');
  const R=typeof MarketReach!=='undefined'?MarketReach:require('./market-reach.js');
  const U=G.U,copy=x=>JSON.parse(JSON.stringify(x));
  const ALL_PIECES=U.gridShapes.map((s,i)=>i),STARTER_PIECES=[0,1,2,3,4,5,6,7,9,31,14];
@@ -212,21 +213,7 @@ const Progress=(()=>{
  function vidaNexus(s,publish,k,w){if(!(s.social?.posts||[]).length)return;const F=s.life?.friends||{},am=Object.keys(VIZPOST).filter(i=>(F[i]||0)>=1),nome={duda:'Duda',teo:'Téo',lia:'Lia',ze:'Zé',ro:'Rô'},R=s.reviews||[],nota=R.length?R.reduce((n,r)=>n+r.stars,0)/R.length:0;
   if(am.length&&hash(k+'viz')<.75){const v=pick(am,k+'vizq'),fa=(F[v]||0)>=3&&nota>=4&&hash(k+'vizf')<.6;publish(s,{id:k+':viz',origin:'amigo',author:nome[v],handle:v,context:'Seu vizinho',text:fa?'Meu amigo faz o '+s.name+'. Não é porque é amigo não, é bom mesmo.':pick(VIZPOST[v],k+'vizt'),reactions:8+Math.floor(hash(k+'vl')*40)+(fa?30:0),comments:[]});if(fa&&s.productId)s.prog.rivals.conv[s.productId]=(s.prog.rivals.conv[s.productId]||0)+2;}
   const st=eqp(s);if(st.length&&hash(k+'eq')<.4){const a=pick(st,k+'eqq'),mal=(a.motivation||0)<35;publish(s,{id:k+':eq',origin:'amigo',author:a.name,context:'Trabalha com você',text:pick(mal?EQRUIM:EQPOST,k+'eqt'),reactions:5+Math.floor(hash(k+'el')*25),comments:[]});}}
- // 2.20 · Zap: toda semana alguém conhecido manda mensagem. c = convite para o fim de semana, que precisa ser cumprido
- const ZAP={
-  mom:[['Oi, meu amor. Você almoçou hoje?',[['Almocei! Arroz, feijão e salada.',2,'Que orgulho. Agora bebe água.'],['Café conta?',1,'CONTA NADA. Vou aí levar marmita.'],['Tô sem tempo, mãe.',0,'Tá bom. Bjs da mãe 💔']]],
-   ['Contei pra vizinha que você tem uma empresa. Ela perguntou o que faz.',[['Fala que eu faço {p}.',2,'Falei! Ela quer um. Ela não sabe pra quê.'],['Fala que eu mando.',1,'Quem manda aqui sou eu.'],['Depois eu explico.',0,'Você sempre fala isso.']]],
-   ['Como desliga a lanterna do celular? Tá ligada desde ontem.',[['Desliza de cima pra baixo e toca na lanterninha.',2,'CONSEGUI. Você é um gênio.'],['Liga aqui que eu te ajudo.',2,'Liguei, mas era só saudade mesmo.'],['Joga no Google.',0,'O que é jogar no Google?']]]],
-  duda:[['Falta gente pro vôlei no fim de semana. Vem?',[['Vou! Me espera na areia.',2,'Fechou! Se não aparecer, eu te busco.','c'],['Esse não dá. No próximo?',1,'Tá, mas vou cobrar.'],['Tenho empresa pra tocar.',0,'E eu tenho joelho ralado. E daí?']]],
-   ['Ganhei minha primeira partida valendo troféu. O troféu é de plástico.',[['Foto do troféu AGORA.',2,'Mandei. Ele já quebrou.'],['Parabéns!',1,'Valeu!!'],['Quanto vale?',0,'Valor emocional, conhece?']]]],
-  teo:[['Tô treinando sinuca escondido do Rô. Passa no bar no fim de semana?',[['Passo. Quero ver esse treino.',2,'Boa. Não conta pro Rô.','c'],['Vou contar pro Rô.',1,'Traição. Pura traição.'],['Não curto sinuca.',0,'Ninguém curte até ganhar.']]],
-   ['Entreguei um pacote seu hoje. A pessoa abriu na porta de tão ansiosa.',[['Que legal! O que ela falou?',2,'Falou "finalmente". Achei elogio.'],['Entregou no prazo?',1,'Cinco minutos antes, por favor.'],['Ok.',0,'Ok? Pedalei 9 km pra ouvir ok.']]]],
-  lia:[['Chegou uma coleção nova. Preciso de opinião sincera no fim de semana.',[['Eu passo aí. Sinceridade garantida.',2,'Oba. Só não seja sincero demais.','c'],['Manda foto que eu voto.',1,'Mandei 14. Boa sorte.'],['Não entendo de roupa.',0,'Dá pra ver.']]],
-   ['Uma cliente usou a jaqueta uma semana e quis devolver. O que você faria?',[['Trocaria por crédito na loja.',2,'Fiz isso. Ela saiu com duas.'],['Devolveria o dinheiro.',1,'Doeu, mas ela agradeceu.'],['Não aceitaria.',0,'Hum. Achei meio duro.']]]],
-  ze:[['Achei uma caixa de peça antiga aqui. Quer ver no fim de semana?',[['Quero! Guarda pra mim.',2,'Tá guardado. Embaixo do gato.','c'],['O que tem dentro?',1,'Se eu soubesse, não era surpresa.'],['Peça velha não me interessa.',0,'Toda peça boa um dia foi velha.']]],
-   ['Meu filho pediu pra trabalhar com tecnologia. Que conselho eu dou?',[['Deixa ele desmontar alguma coisa.',2,'Desmontou a TV. Obrigado, eu acho.'],['Que estude bastante.',1,'Foi o que eu falei. Ele revirou os olhos.'],['Que desista.',0,'Você tá bem?']]]],
-  ro:[['No fim de semana tem samba baixinho aqui. Guardo uma mesa?',[['Guarda. Eu vou.',2,'Mesa do fundo é sua. E a coxinha também.','c'],['Tem música alta?',1,'BAIXINHO, eu falei.'],['Samba não é comigo.',0,'Samba é com todo mundo.']]],
-   ['Mudei a receita da coxinha. O Téo parou de falar comigo.',[['Volta pra antiga.',2,'Voltei. Ele chorou. Comeu seis.'],['Deixa as duas no cardápio.',2,'Genial. Agora tem briga de torcida.'],['É só uma coxinha.',0,'SÓ?']]]]};
+ // 2.60 · as conversas com gente conhecida moram em zap.js e os textos em zap-historias.js. Aqui fica só o zap da concorrência
  // 2.48 · Zap do concorrente: ele escreve quando algo aconteceu entre vocês. paz = trégua de 4 semanas, briga = provocação em público
  const ZAPR={
   placa:[['Cinco placas. Você virou as CINCO placas.',[['Ficaram melhores assim.',1,'Meu funcionário pediu demissão. Era meu sobrinho.','briga'],['Exagerei. Paz por um mês?',2,'Paz. Mas o almoço é por sua conta.','paz'],['Que placas?',0,'Tem foto sua no Nexus, gênio.']]]],
@@ -234,13 +221,11 @@ const Progress=(()=>{
   foto:[['Quadro bonito o do seu escritório. Me contaram.',[['Vou contar no Nexus como você soube.',1,'Você não teria coragem.','briga'],['Um mês sem gracinha dos dois lados. Topa?',2,'Topo. Você joga limpo, isso irrita.','paz'],['Obrigado, fui eu que fiz.',0,'Dá pra ver.']]]],
   aposta:[['Paguei a aposta. Doeu mais que imposto.',[['Quer revanche?',1,'Quero. E dessa vez eu durmo antes.','briga'],['Foi por pouco. Trégua?',2,'Trégua. Preciso de um mês pra me recuperar.','paz'],['Guardei o comprovante.',0,'Emoldura logo.']]]]};
  const NOMEZ={mom:'Mãe',duda:'Duda',teo:'Téo',lia:'Lia',ze:'Zé',ro:'Rô'};
- const zapDe=s=>{const z=s.prog?.zap;if(z?.rival){const q=ZAPR[z.tipo]?.[0];if(!q)return null;const f=x=>x.replaceAll('{r}',z.empresa);return{who:'rival',cara:z.rival,nome:DONO[z.rival]+' · '+z.empresa,texto:f(q[0]),opts:q[1].map(o=>[f(o[0]),o[1],o[2],o[3]]),feito:z.feito,antes:null};}if(!z?.who||!ZAP[z.who]?.[z.i])return null;const q=ZAP[z.who][z.i],f=x=>x.replaceAll('{p}',s.name||'produtos');return{who:z.who,cara:z.who,nome:NOMEZ[z.who],texto:f(q[0]),opts:q[1].map(o=>[f(o[0]),o[1],o[2],o[3]]),feito:z.feito,antes:z.antes||null};};
- function novoZap(s,k,w){const P=s.prog,F=s.life?.friends||{};let antes=null;if(P.convite&&w>P.convite.week+1){const c=P.convite;P.convite=null;if((F[c.who]||0)>0)F[c.who]--;antes={who:c.who,cara:c.who,nome:NOMEZ[c.who],texto:'Fiquei te esperando no fim de semana. Tudo bem, né? Acontece.'};}
-  if(P.convite)return;const X=P.rivals?.recado;if(X){P.rivals.recado=null;if(ZAPR[X.tipo]){P.zap={rival:X.id,empresa:X.nome,cat:X.cat,tipo:X.tipo,week:w,antes};return;}}const L=['mom',...Object.keys(NOMEZ).filter(i=>i!=='mom'&&(F[i]||0)>=1)],who=pick(L.length>1&&hash(k+'zm')<.72?L.slice(1):L,k+'zq'),C=P.zapN??={};C[who]=(C[who]??-1)+1;P.zap={who,i:C[who]%ZAP[who].length,week:w,antes};}
+ const zapDe=s=>{const z=s.prog?.zap;if(z?.rival){const q=ZAPR[z.tipo]?.[0];if(!q)return null;const f=x=>x.replaceAll('{r}',z.empresa);return{who:'rival',cara:z.rival,nome:DONO[z.rival]+' · '+z.empresa,texto:f(q[0]),opts:q[1].map(o=>[f(o[0]),o[1],o[2],o[3]]),feito:z.feito,antes:null};}return null;};
+ function novoZap(s,k,w){const P=s.prog,X=P.rivals?.recado;P.convite=null;if(P.zap&&!P.zap.rival)P.zap=null;if(X){P.rivals.recado=null;if(ZAPR[X.tipo])P.zap={rival:X.id,empresa:X.nome,cat:X.cat,tipo:X.tipo,week:w};}}
  const recado=(s,r,cat,tipo)=>{s.prog.rivals.recado={id:r.id,nome:r.name,cat,tipo};};
  const emPaz=(s,id)=>s.prog.rivals?.treguaId===id&&(s.prog.rivals.tregua||-9)>week(s);
- function zapResp(s,i,publish){const q=zapDe(s),o=q?.opts[i];if(!o||q.feito!=null)throw Error('Essa conversa já acabou.');s.prog.zap.feito=i;if(s.prog.zap.rival){const z=s.prog.zap,V=s.prog.rivals,r=RIVALS[z.cat]?.find(x=>x.id===z.rival);if(o[3]==='paz'){V.tregua=week(s)+4;V.treguaId=z.rival;}else if(o[3]==='briga'&&r&&publish){s.campFollowers=(s.campFollowers||0)+45;rpost(s,publish,'briga:'+week(s),r,z.cat,{headline:DONO[r.id]+' postou o print da conversa com a '+(s.company||'concorrência'),text:'Olhem o que eu tenho que aturar. Escolham um lado aí.'});if(s.prog.office)s.prog.office.espiaW=-9;}return;}s.life??={};const F=s.life.friends??={};if(q.who!=='mom')F[q.who]=Math.max(0,Math.min(9,(F[q.who]||0)+(o[1]===2?1:0)));if(o[3]==='c')s.prog.convite={who:q.who,week:week(s)};}
- function cumpre(s){const c=s.prog.convite;if(!c)return;s.prog.convite=null;const F=s.life.friends;F[c.who]=Math.min(9,(F[c.who]||0)+1);}
+ function zapResp(s,i,publish){const q=zapDe(s),o=q?.opts[i];if(!o||q.feito!=null)throw Error('Essa conversa já acabou.');s.prog.zap.feito=i;if(s.prog.zap.rival){const z=s.prog.zap,V=s.prog.rivals,r=RIVALS[z.cat]?.find(x=>x.id===z.rival);if(o[3]==='paz'){V.tregua=week(s)+4;V.treguaId=z.rival;}else if(o[3]==='briga'&&r&&publish){s.campFollowers=(s.campFollowers||0)+45;rpost(s,publish,'briga:'+week(s),r,z.cat,{headline:DONO[r.id]+' postou o print da conversa com a '+(s.company||'concorrência'),text:'Olhem o que eu tenho que aturar. Escolham um lado aí.'});if(s.prog.office)s.prog.office.espiaW=-9;}}}
  // 2.17 · vida no escritório: uma vez por semana alguém da equipe puxa um assunto. {a} fala, {b} é o colega.
  const PAPOS=[
   ['Chefe, meu irmão vai casar na sexta. Posso sair às três?',[['Vai cedo e aproveita.',2,'Valeu mesmo! Trago bolo na segunda.'],['Pode, mas adianta a semana.',1,'Combinado. Já comecei.'],['Sexta é complicado.',0,'Tá. Eu dou um jeito.']]],
@@ -344,7 +329,7 @@ const Progress=(()=>{
   if(what.startsWith('virar:')){const[,id,a]=what.split(':');virar(s,id,a);return;}
   if(what.startsWith('zap:')){zapResp(s,+what.slice(4),publish);return;}
   if(what==='vitrine2'){addFx(s,{id:'vitrine2',kind:'buff',icon:'🪟',name:'Vitrine do Zé e da Lia',eff:'Conversão +4% em toda a empresa',src:'O manequim Gerente usa o seu produto',mult:1.04,weeks:4,scope:'all'});return;}
-  if(what==='cumpre'){cumpre(s);return;}
+  if(what.startsWith('z:')){Zp.act(s,what.slice(2));return;}
   if(what==='espia:1'||what==='espia:0'){espia(s,what==='espia:1',publish);return;}
   if(what.startsWith('foto:')){foto(s,what.slice(5),publish);return;}
   if(what==='cavalete'){cavalete(s,publish);return;}
@@ -382,6 +367,7 @@ const Progress=(()=>{
  const LIQ=2000;
  function matPrice(s){return matIndex(s);}
  function onBuy(s,q){const P=ensure(s),dv=Math.max(0,q)/LIQ;P.mat.v=Math.round(Math.min(1.6,P.mat.v+dv)*1000)/1000;P.mat.hist[P.mat.hist.length-1]=P.mat.v;{const c=P.mat.candles?.at(-1);if(c){c.c=P.mat.v;c.h=Math.max(c.h,P.mat.v+.005);c.you=(c.you||0)+q;}}P.mat.why='Sua compra de '+q.toLocaleString('pt-BR')+' unidades subiu a bolsa em '+Math.round(dv*100)+' pontos.';}
+ Zp.liga({addFx,carta:s=>grantCard(s,'Presente de quem gosta de você.',s.id+':zapc:'+week(s)),equipe:(s,n)=>{for(const x of eqp(s))animo(x,n);}});
  function onDay(s){const P=ensure(s),M=P.mat,d=s.weekly?.days||0,h=t=>hash(s.id+':mat:'+t+':'+d);
   M.phase??=hash(s.id+':phase')*Math.PI*2;M.m??=0;
   const wave=1+.26*Math.sin(2*Math.PI*d/30+M.phase);

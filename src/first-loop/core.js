@@ -6,6 +6,7 @@ const FirstLoop=(()=>{
  const G=typeof GadgetDesign!=='undefined'?GadgetDesign:require('./gadgets.js');
  const Learning=typeof MarketLearning!=='undefined'?MarketLearning:require('./learning.js');
  const Prog=typeof Progress!=='undefined'?Progress:require('./progress.js');
+ const ZapM=typeof Zap!=='undefined'?Zap:require('./zap.js');
  const Voice=typeof globalThis!=='undefined'&&typeof module==='undefined'?NexusVoice:require('./nexus-voice.js');
 const Moments=typeof globalThis!=='undefined'&&typeof module==='undefined'?SaleMoments:require('./moments.js');
  const founders=typeof FounderRules!=='undefined'?FounderRules:require('../founder-rules.js');
@@ -564,8 +565,10 @@ function stampProduct(s){if(!s.boardCampaign||!Array.isArray(s.designPieces)||!s
  function weekend(s,choice){
   const w=s.weekly,number=w.reports.length;
   if(w.stage!=='weekend'||!['work','social'].includes(choice))throw Error('Escolha entre trabalhar e viver o fim de semana.');
+  // 2.60 · cada combinado cumprido gasta um dia do fim de semana
+  const sobra=ZapM.livres(s).length;ZapM.fimDeSemana(s);if(!sobra)choice='social';
   w.choices.push({week:number,choice});
-  w.effect=choice==='work'?{choice:'work',workRate:SOLO_RATE,weekend:true,daysLeft:2,startWeek:number,endWeek:number}:null;
+  w.effect=choice==='work'?{choice:'work',workRate:SOLO_RATE,weekend:true,daysLeft:sobra,startWeek:number,endWeek:number}:null;
   w.stage='work';w.cashStart=s.cash;w.elapsed=0;s.paused=false;s.revision++;
   return s;
  }
@@ -650,14 +653,14 @@ function stampProduct(s){if(!s.boardCampaign||!Array.isArray(s.designPieces)||!s
    if(!s.weekly.effect?.weekend)s=hrTick(s);
    s.weekly.elapsed=Math.max(0,before.weekly.elapsed-secondsPerMinute);
    recordMovement(before,s,'dia útil');
-   s.weekly.minute++;
+   s.weekly.minute++;ZapM.anda(s);
    if(s.weekly.minute===60){
     s.weekly.minute=0;
     // os dias de fim de semana trabalhados não contam como dias úteis: nem salário, nem fechamento de semana
     if(s.weekly.effect?.weekend){const left=s.weekly.effect.daysLeft-1;s.weekly.effect=left>0?{...s.weekly.effect,daysLeft:left}:null;if(!left)log(s,'Fim de semana de trabalho encerrado. Segunda-feira, a equipe volta.');s.revision++;}
     else{
     s.weekly.days++;
-    if(s.prog)Prog.onDay(s);if(s.weekly.days%5===0){settleWeeklyObligations(s);closeWeek(s);if(s.prog)try{Prog.onWeek(s,publish);}catch(e){/* uma notícia com defeito nunca pode travar a semana */if(typeof console!=='undefined')console.error('onWeek',e);}}
+    if(s.prog)Prog.onDay(s);try{ZapM.onDia(s);}catch(e){if(typeof console!=='undefined')console.error('zap',e);}if(s.weekly.days%5===0){settleWeeklyObligations(s);closeWeek(s);if(s.prog)try{Prog.onWeek(s,publish);}catch(e){/* uma notícia com defeito nunca pode travar a semana */if(typeof console!=='undefined')console.error('onWeek',e);}}
     else s.revision++;
     }
    }
