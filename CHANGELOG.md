@@ -1,3 +1,11 @@
+# 2.14 · plantas novas e gente na rua
+
+- **Árvores e plantas:** o modelo Cartões PS1 com a pintura Guache que você aprovou entrou no jogo inteiro (cidade e vasos das salas). As antigas saíram.
+- **Pedestres:** 16 pessoas andam pela cidade, cada uma no seu horário. Parte delas usa fone ou sacola da sua marca, e quanto mais você vende, mais gente aparece com ela. Outras usam os concorrentes.
+- **Comentários curtos:** quem passa perto fala alguma coisa em um balão, sem parar o jogo.
+- **Caramelo:** o cachorro da praça passeia sozinho. Com um carinho, ele te segue por um tempo.
+- **Rua:** os carros freiam para gente e buzinam, entrou um táxi, e tem gaivota na praia.
+
 # 2.13 · Prédios Copacabana
 
 - Os 14 prédios, a igreja e o shopping agora são no estilo Copacabana dos anos 60: varandas em onda, quebra-sol, cobogó, marquise de concreto e painel de azulejo.

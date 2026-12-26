@@ -2,6 +2,7 @@
 import {T,mat,mesh,box,cyl,ball,group,tex,headphones,rng,MD} from './cena.js';
 import {cabeca,boneco} from './gente.js';export {cabeca,boneco};
 import {tb,paintT,woodT,TX,tm,mt,basic,blob,pl,tom,A,SALAS,glowT,hemiSol} from './quarto.js';
+import {folhagem} from "./plantas.js";
 
 // parede e objeto pintados com um ruído neutro; a cor vem dos vértices
 TX.liso=paintT(32,32,'#f6f6f6',['#e4e4e4','#ffffff','#ececec']);
@@ -11,10 +12,9 @@ export const bl=(x,y,z,r,c,s,o={})=>{const m=mesh(new T.SphereGeometry(r,o.a||7,
 export const GIRO={up:0,down:Math.PI,left:Math.PI/2,right:-Math.PI/2};
 
 /* ---------- pessoas ---------- */
-const PB={};export function quem(k,n=0){const id=[k.shirt,k.hair,k.skin,k.pants,k.style,k.cap,k.apron,k.trim,k.hood,k.oculos,n].join();return PB[id]||(PB[id]=boneco(k));}
+const PB={};export function quem(k,n=0){const id=[k.shirt,k.hair,k.skin,k.pants,k.style,k.cap,k.apron,k.trim,k.hood,k.oculos,k.fone,k.sacola,n].join();return PB[id]||(PB[id]=boneco(k));}
 export const cadeira=(c='#2b3145')=>{const g=group(0,0,0,blob(0,.05,1.3,1.2,.03),cb(-.32,.44,-.3,.64,.12,.6,c),cyl(0,.07,0,.05,.05,.36,4,'#505c60'),cb(-.3,.62,.24,.6,.5,.1,c));for(let i=0;i<5;i++){const a=i*1.257;g.add(mesh(new T.BoxGeometry(.36,.06,.09),'#252d49',Math.cos(a)*.18,.07,Math.sin(a)*.18,{r:[0,-a,0]}));}return g;};
-const folha=paintT(16,32,'#4f8f45',['#45803c','#62a256'],x=>{x.fillStyle='#8cc068';x.fillRect(7,0,2,32);});
-export function planta(x,z,pot='#f3e3bd',s=1,n=7){const g=group(x,0,z,blob(.05,.05,1.4,1.3),cb(-.3,0,-.28,.6,.46,.56,pot,{b:-.12}),cb(-.26,.44,-.24,.52,.03,.48,'#4b3020')),m=tm(folha);for(let i=0;i<n;i++){const a=i*6.283/n+.2,q=mesh(new T.ConeGeometry(.2,1.1,4),'#ffffff',Math.sin(a)*.25,.9,Math.cos(a)*.25,{ao:.4,mat:m});q.scale.z=.35;q.rotation.order='YXZ';q.rotation.set(Math.cos(a)*.55,0,-Math.sin(a)*.55);g.add(q);}g.scale.setScalar(s);return g;}
+export function planta(x,z,pot='#f3e3bd',s=1,n=7){const g=group(x,0,z,blob(.05,.05,1.4,1.3),cb(-.3,0,-.28,.6,.46,.56,pot,{b:-.12}),cb(-.26,.44,-.24,.52,.03,.48,'#4b3020'),folhagem(n));g.scale.setScalar(s);return g;}
 export const monitor=(x,y,z,t,w=1.1,h=.66)=>{const g=group(x,y,z,cb(-w/2,.12,0,w,h,.1,'#2b3145'),cb(-.09,.02,.02,.18,.12,.08,'#2b3145'),cb(-.26,0,-.06,.52,.03,.26,'#2b3145')),s=new T.Mesh(new T.PlaneGeometry(w-.12,h-.12),basic(t));s.position.set(0,.12+h/2,.106);g.add(s);return g;};
 const teclado=(x,y,z,w=.8)=>{const g=group(x,y,z,cb(0,0,0,w,.05,.3,'#e8e2d2'));for(let j=0;j<3;j++)for(let i=0;i<9;i++)g.add(box(.05+i*(w-.1)/9,.05,.04+j*.08,(w-.1)/9-.02,.015,.055,'#fffaf0',{ao:0}));return g;};
 // quadro com moldura e desenho pintado
