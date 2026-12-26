@@ -1,3 +1,8 @@
+# 2.46 · visita no escritório
+
+- Vizinho com três corações ou mais aparece no escritório durante a semana. O Rô traz coxinha, o Seu Zé mexe na cafeteira, a Duda faz todo mundo alongar. A equipe se anima.
+- Agora nem todo visitante é espião: olhe bem antes de clicar.
+
 # 2.45 · quadros de verdade
 
 - O gráfico na parede do escritório mostra as suas vendas das últimas seis semanas. A última barra fica verde se subiu e vermelha se caiu.
