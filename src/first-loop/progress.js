@@ -210,7 +210,7 @@ const Progress=(()=>{
  // vizinhos, equipe e donos de concorrentes também usam o Nexus
  const VIZPOST={duda:['Vôlei às 8h. Quem atrasar busca a bola no mar.','Joelho ralado, sorriso no rosto. Bom sábado.','Preciso de gente alta pro time. Não aceito desculpa.'],teo:['27 entregas hoje. A bike merece um troféu.','Ladeira da rua 4: eu te odeio.','Entreguei uma pizza pra um cachorro. Longa história.'],lia:['Chegou jaqueta nova. Já separei uma pra mim, foi mal.','Vesti o manequim com pijama e ninguém reparou.','Hoje eu vendi três chapéus. Três!'],ze:['Consertei um rádio de 1974. Ele só pega jogo antigo.','Cola quente não é conserto. Repitam comigo.','Achei um parafuso no chão. Agora tenho medo de tudo que consertei hoje.'],ro:['Coxinha às 17h. Fila às 16h.','O taco bom sumiu. Eu sei quem foi.','Hoje tem samba baixinho. Baixinho, gente.']};
  const EQPOST=['Meu chefe perdeu no pebolim. De novo.','Primeira semana boa do mês. A gente merece um bolo.','A cafeteira do trabalho fala comigo. Ou eu tô com sono.','Hoje eu embalei tanta caixa que sonhei com fita.'],EQRUIM=['Alguém conhece vaga? É pra um amigo.','Segunda-feira de novo. Como?'];
- function vidaNexus(s,publish,k,w){if(!(s.social?.posts||[]).length)return;const F=s.life?.friends||{},am=Object.keys(VIZPOST).filter(i=>(F[i]||0)>=1),nome={duda:'Duda',teo:'Téo',lia:'Lia',ze:'Zé',ro:'Rô'},R=s.reviews||[],nota=R.length?R.reduce((n,r)=>n+r.stars,0)/R.length:0;
+ function vidaNexus(s,publish,k,w){if(!(s.social?.posts||[]).length)return;const F=s.life?.friends||{},am=Object.keys(VIZPOST).filter(i=>(F[i]||0)>=1),nome={duda:'Duda',teo:'Juca',lia:'Lia',ze:'Zé',ro:'Rô'},R=s.reviews||[],nota=R.length?R.reduce((n,r)=>n+r.stars,0)/R.length:0;
   if(am.length&&hash(k+'viz')<.75){const v=pick(am,k+'vizq'),fa=(F[v]||0)>=3&&nota>=4&&hash(k+'vizf')<.6;publish(s,{id:k+':viz',origin:'amigo',author:nome[v],handle:v,context:'Seu vizinho',text:fa?'Meu amigo faz o '+s.name+'. Não é porque é amigo não, é bom mesmo.':pick(VIZPOST[v],k+'vizt'),reactions:8+Math.floor(hash(k+'vl')*40)+(fa?30:0),comments:[]});if(fa&&s.productId)s.prog.rivals.conv[s.productId]=(s.prog.rivals.conv[s.productId]||0)+2;}
   const st=eqp(s);if(st.length&&hash(k+'eq')<.4){const a=pick(st,k+'eqq'),mal=(a.motivation||0)<35;publish(s,{id:k+':eq',origin:'amigo',author:a.name,context:'Trabalha com você',text:pick(mal?EQRUIM:EQPOST,k+'eqt'),reactions:5+Math.floor(hash(k+'el')*25),comments:[]});}}
  // 2.60 · as conversas com gente conhecida moram em zap.js e os textos em zap-historias.js. Aqui fica só o zap da concorrência
@@ -220,7 +220,7 @@ const Progress=(()=>{
   espia:[['Aquele rapaz de boné não tem nada a ver com a {r}. Só pra constar.',[['Ele deixou o crachá aqui.',1,'...Que crachá?','briga'],['Então paramos por aqui. Trégua?',2,'Trégua. Devolve o boné.','paz'],['Claro que não tem.',0,'Isso foi ironia? Não dá pra saber por mensagem.']]]],
   foto:[['Quadro bonito o do seu escritório. Me contaram.',[['Vou contar no Nexus como você soube.',1,'Você não teria coragem.','briga'],['Um mês sem gracinha dos dois lados. Topa?',2,'Topo. Você joga limpo, isso irrita.','paz'],['Obrigado, fui eu que fiz.',0,'Dá pra ver.']]]],
   aposta:[['Paguei a aposta. Doeu mais que imposto.',[['Quer revanche?',1,'Quero. E dessa vez eu durmo antes.','briga'],['Foi por pouco. Trégua?',2,'Trégua. Preciso de um mês pra me recuperar.','paz'],['Guardei o comprovante.',0,'Emoldura logo.']]]]};
- const NOMEZ={mom:'Mãe',duda:'Duda',teo:'Téo',lia:'Lia',ze:'Zé',ro:'Rô'};
+ const NOMEZ={mom:'Mãe',duda:'Duda',teo:'Juca',lia:'Lia',ze:'Zé',ro:'Rô'};
  const zapDe=s=>{const z=s.prog?.zap;if(z?.rival){const q=ZAPR[z.tipo]?.[0];if(!q)return null;const f=x=>x.replaceAll('{r}',z.empresa);return{who:'rival',cara:z.rival,nome:DONO[z.rival]+' · '+z.empresa,texto:f(q[0]),opts:q[1].map(o=>[f(o[0]),o[1],o[2],o[3]]),feito:z.feito,antes:null};}return null;};
  function novoZap(s,k,w){const P=s.prog,X=P.rivals?.recado;P.convite=null;if(P.zap&&!P.zap.rival)P.zap=null;if(X){P.rivals.recado=null;if(ZAPR[X.tipo])P.zap={rival:X.id,empresa:X.nome,cat:X.cat,tipo:X.tipo,week:w};}}
  const recado=(s,r,cat,tipo)=>{s.prog.rivals.recado={id:r.id,nome:r.name,cat,tipo};};
@@ -311,14 +311,14 @@ const Progress=(()=>{
  // trégua: com respeito, o dono topa parar a guerra de preço
  function tregua(s){const R=s.prog.rivals,r=rivalNaCidade(s);if(!r)throw Error('Ninguém para combinar.');const m=R.m[r.id];if((R.tregua||-9)>week(s))throw Error('A trégua já está valendo.');R.tregua=week(s)+4;R.treguaId=r.id;m.cut=0;m.under=0;}
  // 2.15 · pedido de vizinho: alguém procura um produto com um atributo. Mostrar um que serve rende um post e um amigo.
- const VIZ={duda:'durability',teo:'versatility',antonio:'practicality',ze:'economy',lia:'quality',kaique:'performance',ro:'durability',marina:'practicality'};
+ const VIZ={duda:'durability',teo:'versatility',antonio:'practicality',ze:'economy',lia:'quality',kaique:'performance',ro:'durability',carol:'practicality'};
  const vitrine=s=>[...((s.sold||0)>0||s.phase==='selling'?[s]:[]),...(s.portfolio||[])].filter(x=>x&&x.attributes&&x.name);
  function pedido(s){const q=s.prog?.town?.pedido;return q&&q.until>=week(s)?q:null;}
  function novoPedido(s,k,w){const T=s.prog.town;if(T.pedido&&T.pedido.until>=w)return;T.pedido=null;if(!vitrine(s).length||hash(k+'ped')>.65)return;const who=pick(Object.keys(VIZ).filter(x=>x!==T.pedUlt),k+'pedw');T.pedUlt=who;T.pedido={who,axis:VIZ[who],min:(s.level||4)>=6?3:2,until:w+3};}
  function mostrar(s,publish){const T=s.prog.town,q=pedido(s);if(!q)throw Error('Ninguém está procurando nada agora.');const b=vitrine(s).sort((a,b)=>(b.attributes[q.axis]||0)-(a.attributes[q.axis]||0))[0];if(!b)throw Error('Você ainda não tem produto para mostrar.');
   T.ok=(b.attributes[q.axis]||0)>=q.min;T.nome=b.name;if(!T.ok)return;T.pedido=null;T.favores=(T.favores||0)+1;
   addFx(s,{id:'vizinhanca',kind:'buff',icon:'🏘',name:'O bairro indica você',eff:'Conversão +5% em toda a empresa',src:'Você resolveu o pedido de um vizinho',mult:1.05,weeks:2,scope:'all'});
-  const N={duda:'Duda',teo:'Téo',antonio:'Antônio',ze:'Zé dos Gadgets',lia:'Lia',kaique:'Kaique',ro:'Rô do Bar',marina:'Marina'}[q.who];
+  const N={duda:'Duda',teo:'Juca',antonio:'Antônio',ze:'Zé dos Gadgets',lia:'Lia',kaique:'Kaique',ro:'Rô do Bar',carol:'Carol'}[q.who];
   if(s.social?.posts)publish(s,{id:s.id+':viz:'+week(s)+':'+q.who,origin:'consumer',fan:true,sentiment:'positive',authorId:'viz-'+q.who,author:N,context:'Do seu bairro',text:{durability:'Derrubei o '+b.name+' duas vezes e ele nem ligou. Quem fez mora aqui do lado!',versatility:'Usei o '+b.name+' em tudo que tenho em casa. Funcionou em tudo.',practicality:'Liguei o '+b.name+' sozinho, sem chamar meu neto. Gostei.',economy:'O '+b.name+' cabe no bolso do meu cliente. Difícil achar isso hoje.',quality:'O '+b.name+' é bonito até do lado de dentro. Reparem no acabamento.',performance:'Testei o '+b.name+' no limite. Não travou nenhuma vez.'}[q.axis],reactions:40+Math.floor(hash(s.id+':vl:'+week(s))*160),comments:['Onde compra?','É daqui do bairro? Que legal.']});
   if(T.favores%3===0)grantPiece(s,'Presente de '+N+'. O bairro gosta de você.',s.id+':fav:'+T.favores);}
  function townAct(s,what,publish=()=>{}){const P=ensure(s),wk=week(s);
@@ -330,6 +330,7 @@ const Progress=(()=>{
   if(what.startsWith('zap:')){zapResp(s,+what.slice(4),publish);return;}
   if(what==='vitrine2'){addFx(s,{id:'vitrine2',kind:'buff',icon:'🪟',name:'Vitrine do Zé e da Lia',eff:'Conversão +4% em toda a empresa',src:'O manequim Gerente usa o seu produto',mult:1.04,weeks:4,scope:'all'});return;}
   if(what.startsWith('z:')){Zp.act(s,what.slice(2));return;}
+  if(what.startsWith('h:')){Zp.Hi.act(s,what.slice(2));return;}
   if(what==='espia:1'||what==='espia:0'){espia(s,what==='espia:1',publish);return;}
   if(what.startsWith('foto:')){foto(s,what.slice(5),publish);return;}
   if(what==='cavalete'){cavalete(s,publish);return;}

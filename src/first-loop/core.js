@@ -438,8 +438,10 @@ function weeklyMood(s,result){const t=s.team;if(!t?.staff?.length)return;teamNor
  function productDiceMods(s){return areaStaff(s,'product').flatMap(p=>{const base=Math.round((p.level>=7?2:p.level>=4?1:0)*areaBonusMult(s,p)),v=base+(hasOwn(p,'P1')?3:0);return v>0?[{label:'Equipe · '+p.name+' (produto)',value:v,source:'team'}]:[];});}
  function mktMult(s,personas){const st=areaStaff(s,'marketing');if(!st.length)return 1;const bonus=st.reduce((n,p)=>n+.03*p.level*areaBonusMult(s,p),0),mood=st.reduce((n,p)=>n*moodFx(p).marketing,1);return(1+bonus)*mood*(hasSkill(s,'M10')?1+.1*(Number(personas)||0):1);}
  // talentos do bairro: profissão escondida; amizade 2 revela o currículo, amizade 3 permite convidar
- const TOWN_TALENTS={marina:{area:'product',name:'Marina',job:'designer de produto'},antonio:{area:'product',name:'Antônio',job:'engenheiro aposentado'},kaique:{area:'marketing',name:'Kaique',job:'criador de conteúdo'},freq1:{area:'marketing',name:'Davi',job:'publicitário'},freq2:{area:'product',name:'Helena',job:'prototipista'}};
+ const TOWN_TALENTS={carol:{area:'product',name:'Carol',job:'designer de produto'},antonio:{area:'product',name:'Antônio',job:'engenheiro aposentado'},kaique:{area:'marketing',name:'Kaique',job:'criador de conteúdo'},freq1:{area:'marketing',name:'Davi',job:'publicitário'},freq2:{area:'product',name:'Helena',job:'prototipista'},daniel:{area:'product',name:'Daniel',job:'analista de operação'}};
  function townTalent(s,npc){const T=TOWN_TALENTS[npc];if(!T)return null;s.team=s.team||{staff:[],seq:0};s.team.talents=s.team.talents||{};if(!s.team.talents[npc]){const c=makeCandidate(s,T.area);c.name=T.name;c.town=npc;c.job=T.job;c.motivation=90;c.pName=SKILLS[c.profile]?.name||'';c.pDesc=SKILLS[c.profile]?.desc||'';c.tName=c.trait+' · '+(TRAITS[c.trait]||[''])[0];c.tDesc=(TRAITS[c.trait]||['','',''])[1]+': '+(TRAITS[c.trait]||['','',''])[2];c.title=levelTitle(c.level);s.team.talents[npc]=c;}return s.team.talents[npc];}
+ // 2.61 · o Daniel sai da Atlas pela história, sem processo seletivo
+ ZapM.Hi.liga({contrata(s,npc){const c=townTalent(s,npc),t=s.team;t.staff=t.staff||[];if(!c||t.staff.some(p=>p.id===c.id)||(t.agenda||[]).some(p=>p.id===c.id))return;if(s.office&&t.staff.length<s.office.capacity)hireDirect(s,c,'vindo da Atlas');else t.agenda=[...(t.agenda||[]),c];}});
  function hireDirect(s,c,why){const t=s.team;teamMood(s,5);t.staff.push({...c,hiredDay:s.weekly?.days||0});if(s.weekly)s.weekly.obligations.push({id:'salary:'+c.id,category:'salary',amount:c.salary,startDay:s.weekly.days,active:true});log(s,c.name+' entrou para '+hrAreas[c.area]+' '+why+'.','milestone');}
  function entpBoost(s,d){(s.team?.staff||[]).forEach(p=>{if(p.trait==='ENTP')p.motivation=Math.max(0,Math.min(100,p.motivation+d));});}
 // carimba a pontuação da montagem: 100% com a bancada cheia, −5% por casa vazia, ± motivação de quem é de produto
@@ -566,7 +568,7 @@ function stampProduct(s){if(!s.boardCampaign||!Array.isArray(s.designPieces)||!s
   const w=s.weekly,number=w.reports.length;
   if(w.stage!=='weekend'||!['work','social'].includes(choice))throw Error('Escolha entre trabalhar e viver o fim de semana.');
   // 2.60 · cada combinado cumprido gasta um dia do fim de semana
-  const sobra=ZapM.livres(s).length;ZapM.fimDeSemana(s);if(!sobra)choice='social';
+  const sobra=ZapM.livres(s).length;ZapM.fimDeSemana(s);if(!sobra)choice='social';ZapM.Hi.passou(s,choice);
   w.choices.push({week:number,choice});
   w.effect=choice==='work'?{choice:'work',workRate:SOLO_RATE,weekend:true,daysLeft:sobra,startWeek:number,endWeek:number}:null;
   w.stage='work';w.cashStart=s.cash;w.elapsed=0;s.paused=false;s.revision++;

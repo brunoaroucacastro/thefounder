@@ -1,3 +1,19 @@
+# 2.61 · a história: quatro romances, a família e o bairro
+
+- Clara, Marina, Theo e Rafael têm história completa, da primeira conversa à família ou à amizade de sempre.
+- Regra da casa: só o jogador começa um romance, em opção marcada com ♥. A pessoa pode dizer não. Ninguém insiste, e as amizades são completas para qualquer protagonista.
+- Afinidade, compatibilidade, sinal de interesse, estado romântico e rota recusada são variáveis separadas.
+- O arco do pai: a demissão, a descoberta, a caixa e o nome que o jogador escreve.
+- Breno, Daniel e Nina entram como amigos com história própria. Daniel pode ir trabalhar com você.
+- Na cidade, quem tem cena ganha "!" e chama quando você passa. Uma seta na borda mostra a direção.
+- Acontecimentos de rua: alguém corre até você, há corridas com relógio e gente conversando em balões. Dá para ignorar tudo.
+- Quatro grupos no Zap: vôlei, mesa do bar, obra e família.
+- A mãe pergunta pela foto de infância e o jogo fica sabendo se você é ele ou ela. Dá para trocar no guarda-roupa antes de um romance.
+- O entregador Téo virou Juca e a Marina da galeria virou Carol, para não confundir com os personagens novos.
+- Correção: com escritório, o fim de semana não é mais pulado sozinho durante o primeiro produto.
+- Roteiro completo em docs/ROTEIRO-COMPLETO.pdf, gerado por scripts/roteiro.cjs a partir dos arquivos que o jogo lê.
+- Conferido: 12 testes de lógica da história e fotos da cidade, do bar, da casa e do Zap. A partida inteira não foi jogada.
+
 # 2.60 · mecânica do Zap e calendário do quarto
 
 - As pessoas puxam assunto. Papo pode ficar sem resposta. Pergunta importante diz até quando, e se você sumir a pessoa decide sozinha.

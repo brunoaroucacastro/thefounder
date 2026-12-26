@@ -5676,3 +5676,5 @@ body.ot-on:has(:is(#creator,#board-modal):not([hidden])) #hud2 .h2-tr{right:calc
 #zcal .prazo::before{content:'';position:absolute;inset:1px 3px;border:4px solid #d63c36;border-radius:48% 52% 46% 54%/55% 47% 53% 45%;rotate:-5deg}#zcal .marco svg{padding:3px;background:#fff;rotate:-7deg;box-shadow:1px 2px 0 #0003}
 #zcal footer{display:flex;flex-wrap:wrap;gap:4px 20px;min-height:27px;padding:12px 18px 16px;font-size:19px}#zcal footer b{margin-right:8px;font-weight:400;color:#8a6b45}#zcal footer .prazo::before{display:none}#zcal footer .prazo{color:#b3372f}
 @media(prefers-reduced-motion:reduce){.vibra,.zn-tres i{animation:none!important}}
+#town .tw-nome{display:block;width:100%;box-sizing:border-box;margin:6px 0 14px;padding:10px 12px;border:0;border-bottom:3px solid #1d4f9e;background:#0000;color:#1d4f9e;font:28px var(--q-font);outline:0;user-select:text}
+#phone .ph-zmsg small{font-family:var(--q-font)!important;font-size:14px!important}
