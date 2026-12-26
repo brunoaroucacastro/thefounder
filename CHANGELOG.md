@@ -1,3 +1,8 @@
+# 2.49 · dardos no bar
+
+- O alvo da parede do bar agora funciona. São cinco dardos, a mão balança mais a cada um, e o recorde da casa é do Téo.
+- Bater o recorde rende amizade com o Rô e com o Téo. Depois disso, você joga contra a sua própria marca.
+
 # 2.48 · o concorrente no seu Zap
 
 - Depois de uma disputa de placas, de um espião pego, de uma foto vazada ou de uma aposta ganha, o dono da concorrente escreve para você no Zap.

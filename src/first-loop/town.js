@@ -698,7 +698,7 @@ const Town=(()=>{
    {const fl=Math.sin(R.t*1.3)>.93&&Math.floor(R.t*20)%2?'#DD5D2D':'#F3E3BD';let x=9.6*TT;for(const ch of 'BAR'){PXF[ch].forEach((row,j)=>[...row].forEach((q,i)=>{if(q==='X')F(x+i*2,-36+j*2,2,2,fl);}));x+=8;}}}});
   S.lamps.push({x:10.3,y:.2,z:2.6,r:40,col:'rgba(255,110,180,.25)',indoor:true});
   S.decor=()=>{F(0.2*TT,6.6*TT+2,8,1.1*TT-4,'#7E5536');};
-  S.box(1,2,6,1,1.1,'#7E5536',{top:'#9A704C'});S.solid(1,0,6,2);
+  S.box(1,2,6,1,1.1,'#7E5536',{top:'#9A704C'});S.solid(1,0,6,2);S.hot({id:'dardo',x:0,y:0,w:1,d:.4,h:2.4,label:'Dardos',stand:[0,2],use:dardos});
   S.put(1,2,6,1,()=>{const t=2*TT-1.1*ZH;for(const x of [2.2,3.2]){F(x*TT,t-6,2,6,'#D5D9D8');F(x*TT-1,t-7,4,1,'#929C9D');}F(5.5*TT-3,t-8,6,8,'#F4AB2D');F(5.5*TT-2,t-7,2,3,'#F3E3BD');F(3.9*TT,t-4,5,4,'#F3E3BD');},false,3);
   for(const x of [2,4,6])S.put(x,3,1,1,()=>{F((x+.47)*TT,3.5*TT-8,2,8,'#505C60');O((x+.5)*TT,3.5*TT-9,4,2,'#DD5D2D');O((x+.5)*TT,3.5*TT-10,3,1,'#DD5D2D');});
   // jukebox
@@ -815,7 +815,7 @@ const Town=(()=>{
   cv.addEventListener('pointerdown',onClick);cv.addEventListener('pointermove',e=>{if(!R)return;const h=pick(e);R.hover=h;cv.style.cursor=h?'var(--c-dedo,pointer)':'';});
   document.getElementById('tw-phone').onclick=()=>{if(!busy())openPhone();};
   document.getElementById('tw-end').onclick=()=>{if(busy())return;dialog('','Encerrar o fim de semana e voltar ao trabalho na segunda-feira?',[{t:'💼 Voltar ao trabalho',fn:()=>finish('rest')},{t:'Ainda não'}],{name:'Fim de semana',col:'#48B875'});};document.getElementById('tw-home').onclick=()=>{if(busy())return;if(R.scene.id==='home'){toast('Você já está em casa.');return;}advance(30);go('home',{x:8,y:1});toast('Você volta para casa (+30 min).');};}
- const busy=()=>!R||R.dialog||R.mini||R.phone||R.diaryOpen;
+ const busy=()=>!R||R.dialog||R.mini||R.phone||R.diaryOpen||R.dardo;
  function hud(){if(!R)return;const g=api.get(),L=R.light||light(R.min);{const wk=g.weekly?.reports?.length||1,di=R.day==='sat'?5:6;document.getElementById('tw-day').innerHTML='SEMANA '+wk+' <span class="tw-strip">'+['S','T','Q','Q','S','S','D'].map((l,k)=>'<i class="'+(k===di?'on':'')+(k>4?' fds':'')+'">'+l+'</i>').join('')+'</span> '+(R.day==='sat'?'SÁB':'DOM')+' '+(window.TheFounderDate?window.TheFounderDate(wk,di):'');}document.getElementById('tw-clock').textContent=hhmm(R.min);
   document.getElementById('tw-sun').textContent=R.min<17*60?'☀️':R.min<19*60?'🌇':'🌙';document.getElementById('tw-where').textContent=R.scene.name;document.getElementById('tw-cash').textContent=money(g.cash);
   document.getElementById('tw-home').hidden=R.scene.id==='home';document.getElementById('tw-badge').hidden=!R.phoneBadge;}
@@ -976,6 +976,26 @@ const Town=(()=>{
   menu('',l.map(id=>({t:PEOPLE[id].name,fn:()=>recebe(id,hoje)})).concat({t:'Hoje não'}),'Quem você chama para jantar?',{name:'Mesa de jantar'});}
  function recebe(id,hoje){const J=JANTA[id],S=R.scene;PEOPLE.visita={...PEOPLE[id],at:()=>true};S.npcs=S.npcs.filter(n=>n.id!=='visita');const n={...npc('visita',5.5,4.72,{sit:true}),visita:id};S.npcs.push(n);R.p.x=5.5;R.p.y=6.9;R.p.path=[];advance(25);Amb.pop();
   dialog(id,esc(J.pista),PRATOS.map(([k,nome])=>({t:nome+' · R$ 35'+(life().flags?.lv_cozinha&&k===J.gosta?' · tem cara de ser este':''),fn:()=>{const ok=k===J.gosta;if(!spend(35,{flags:{jantar:hoje},friends:{[id]:friend(id)+(ok?2:1)}}))return;S.janta=true;advance(70);emote(n,ok?'♥':'♪');if(ok)Amb.heart();diary('🍽',(ok?'Acertou o prato e jantou':'Jantou')+' com '+PEOPLE[id].name+' em casa.');say(id,ok?J.sim:'Tá gostoso! Não era o que eu imaginava, mas repeti.',()=>say(id,J.hist,null,{mood:'happy'}),{mood:ok?'happy':undefined});}})));}
+ // 2.49 · dardos no bar: cinco dardos, a mão balança e o recorde fica na lousa
+ const DARDO=[[7,50],[16,25],[38,15],[62,10],[84,5]];
+ function dardos(){const F=life().flags||{},rec=F.dardos||110,dono=F.dardos?'você':'Téo';
+  let cx=document.getElementById('tw-dardo');cx?.remove();const box=document.createElement('div');box.id='tw-dardo';box.innerHTML='<canvas width="220" height="212"></canvas><p></p>';root.appendChild(box);const k=box.firstChild,g=k.getContext('2d'),p=box.lastChild;
+  const D=R.dardo={n:0,tot:0,m:[110,110],p:[],t:Math.random()*9,voa:null,fim:0,ult:null};const txt=()=>{p.innerHTML='<b>'+D.tot+'</b><i>'+'<u></u>'.repeat(5-D.n)+'</i><span>Recorde '+rec+' · '+(F.dardos?'você':'Téo')+'</span>';};txt();
+  const mira=()=>{const q=D.t,a=17+D.n*2.4;return[D.m[0]+Math.sin(q*2.3)*a+Math.sin(q*5.1)*a*.35,D.m[1]+Math.cos(q*1.7)*a+Math.cos(q*4.3)*a*.35];};
+  const joga=()=>{if(D.voa||D.fim)return;D.voa={a:mira(),t:0};D.n++;Amb.pop();txt();};
+  const fecha=()=>{removeEventListener('keydown',tecla,true);box.remove();if(R)R.dardo=null;};
+  const tecla=e=>{const s=6;if(e.code==='Space'||e.code==='Enter')joga();else if(e.code==='Escape'){fecha();}else if(e.code==='ArrowLeft')D.m[0]-=s;else if(e.code==='ArrowRight')D.m[0]+=s;else if(e.code==='ArrowUp')D.m[1]-=s;else if(e.code==='ArrowDown')D.m[1]+=s;else return;e.preventDefault();e.stopPropagation();};
+  addEventListener('keydown',tecla,true);k.onpointermove=e=>{const b=k.getBoundingClientRect();D.m=[(e.clientX-b.left)/b.width*220,(e.clientY-b.top)/b.height*212];};box.onpointerdown=e=>{e.preventDefault();joga();};
+  const acaba=()=>{D.fim=1;const tot=D.tot,bateu=tot>rec;setTimeout(()=>{if(!R){box.remove();return;}fecha();advance(10);if(bateu){const novo=!F.dardos;save({flags:{dardos:tot},...(novo?{friends:{ro:friend('ro')+1,teo:friend('teo')+1}}:{})});Amb.heart();diary('🎯','Recorde nos dardos do bar: '+tot+' pontos.');say('ro',novo?'Tirou o recorde do Téo! Ele vai fingir que não se importa. Vou escrever seu nome na lousa.':'Bateu você mesmo. Já gastei meio giz com esse nome.',null,{mood:'happy'});}else say('ro',tot>=rec-15?tot+' pontos. O recorde é '+rec+'. Quase, hein?':tot+' pontos. O recorde é '+rec+(dono==='Téo'?', do Téo.':', seu mesmo.')+' A parede agradece os que acertaram o alvo.',null);},1100);};
+  const pinta=dt=>{if(!box.isConnected||!R||R.dardo!==D){box.remove();removeEventListener('keydown',tecla,true);return;}D.t+=dt;g.clearRect(0,0,220,212);const O=(r,q)=>{g.fillStyle=q;for(let y=-r;y<=r;y++){const w=Math.floor(Math.sqrt(r*r-y*y));g.fillRect(110-w,110+y,w*2,1);}};
+   O(100,'#1f1712');O(97,'#2b3145');for(const[r,A,B]of[[84,'#e2503f','#2b8c80'],[78,'#1f2646','#fff3d6'],[62,'#2b8c80','#e2503f'],[56,'#fff3d6','#1f2646'],[38,'#1f2646','#fff3d6']]){for(let y=-r;y<=r;y+=2)for(let x=-r;x<=r;x+=2){if(x*x+y*y>r*r)continue;const s=Math.floor((Math.atan2(y,x)/Math.PI/2+1.025)*20)%2;g.fillStyle=s?A:B;g.fillRect(110+x,110+y,2,2);}}
+   O(16,'#2b8c80');O(7,'#e2503f');
+   const dardo=(x,y,e)=>{const s=1+e*2.2;g.save();g.translate(Math.round(x),Math.round(y));g.scale(s,s);g.fillStyle='#0005';g.fillRect(2,3,14,3);g.fillStyle='#d5d9d8';g.fillRect(0,0,6,2);g.fillStyle='#f4ab2d';g.fillRect(5,-1,8,4);g.fillStyle='#e2503f';g.fillRect(13,-4,7,4);g.fillStyle='#fff3d6';g.fillRect(13,2,7,4);g.restore();};
+   for(const q of D.p)dardo(q[0],q[1],0);if(D.voa){D.voa.t+=dt*4.5;const e=Math.min(1,D.voa.t);dardo(D.voa.a[0]+(1-e)*50,D.voa.a[1]+(1-e)*90,1-e);if(e>=1){const a=D.voa.a,d=Math.hypot(a[0]-110,a[1]-110),v=DARDO.find(q=>d<=q[0])?.[1]||0;D.tot+=v;D.p.push(a);D.ult={v,a,t:0};D.voa=null;txt();Amb.pop();if(v>=25)Amb.heart();if(D.n>=5)acaba();}}
+   else if(!D.fim){const[x,y]=mira().map(Math.round);g.fillStyle='#1f2646';g.fillRect(x-9,y-2,18,4);g.fillRect(x-2,y-9,4,18);g.fillStyle='#ffd86b';g.fillRect(x-8,y-1,16,2);g.fillRect(x-1,y-8,2,16);}
+   if(D.ult&&(D.ult.t+=dt)<1.1){g.font='16px Fliperama,Oficina,monospace';g.textAlign='center';const s=D.ult.v?'+'+D.ult.v:'fora';g.fillStyle='#1f2646';for(const[i,j]of[[-2,0],[2,0],[0,-2],[0,2]])g.fillText(s,D.ult.a[0]+i,D.ult.a[1]-14-D.ult.t*14+j);g.fillStyle='#fff3d6';g.fillText(s,D.ult.a[0],D.ult.a[1]-14-D.ult.t*14);}
+  };
+  D.pinta=pinta;let a=performance.now();const laco=n=>{const dt=Math.min(.05,(n-a)/1000);a=n;pinta(dt);if(box.isConnected)requestAnimationFrame(laco);};requestAnimationFrame(laco);D.joga=joga;}
  // 2.47 · fogos: cada copa ganha (100, 500, 2.000 vendas) o bairro comemora numa noite
  function fogos(dt){if(R.fogos){R.fogos.t+=dt;const n=Math.floor(R.fogos.t/.75);if(n!==R.fogos.n&&R.fogos.t<24){R.fogos.n=n;Amb.fogo?.();if(n%4===1){const l=R.scene.npcs.filter(q=>present(q)&&Math.hypot(q.x-R.p.x,q.y-R.p.y)<9);const q=l[n%Math.max(1,l.length)];if(q)bal(q,['Olha isso!','Que lindo!','Ficou caro, hein?','Mais um! Mais um!'][n%4]);}}if(R.fogos.t>27)R.fogos=null;return;}
   if(R.scene.id!=='street'||R.min<19.5*60||busy()||chuva()>.15||R.p.y>40)return;const g=api.get(),k=g.prog?Progress.lembrancas(g).copas:0,F=life().flags||{};if(k<=(F.fogos||0))return;save({flags:{fogos:k}});R.fogos={t:0,n:-1,k};const q=[100,500,2000][k-1].toLocaleString('pt-BR');toast('O bairro soltou fogos pelas suas '+q+' vendas!');diary('🎆','Teve fogos na praça pelas '+q+' vendas da '+(g.company||'empresa')+'.');}
