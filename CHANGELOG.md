@@ -1,3 +1,11 @@
+# 2.10 · painel menor, prateleira de produtos e pedidos em conversa
+
+- Caixa registradora, calendário e despertador menores.
+- Os produtos à venda ficam numa prateleira, em 3D, com o estoque na etiqueta. A ficha embaixo mostra vendas por hora, lucro por hora, estoque, vendidos e nota; passe o mouse em outro produto para trocar.
+- Quem chega durante a venda aparece numa conversa, igual às da cidade. Setas e ESPAÇO respondem.
+- As mensagens do Nexus chegam num aviãozinho de papel, que depois voa para o celular.
+- As descobertas usam a mesma chapa escura das conversas.
+
 # 2.09 · caixa registradora, despertador e banco em 3D
 
 - O painel saiu do celular. Caixa registradora com o dinheiro no visor, coração com os seguidores e cabecinha com os clientes. À direita, calendário de parede e despertador digital.
