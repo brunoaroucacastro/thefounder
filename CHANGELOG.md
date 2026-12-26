@@ -1,3 +1,8 @@
+# 2.42 · sebo da praça
+
+- Dona Lurdes abriu uma banca de livros usados na praça. Um livro por fim de semana, lido ali mesmo no banco.
+- Cada livro muda uma coisa para sempre: mais tempo na pescaria, uma avaliação ruim a mais resolvida por semana, conversas melhores com a equipe, fotos que rendem mais ou a dica do prato no jantar.
+
 # 2.41 · foto do bairro
 
 - O celular da cidade ganhou uma câmera. Você tira a foto de onde está e posta no Nexus, uma vez por fim de semana.
