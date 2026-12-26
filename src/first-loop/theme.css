@@ -5532,6 +5532,10 @@ body:is(:has(#moment:not([hidden])),:has(#tut-pop)) #notice{visibility:hidden!im
 /* ===== 2.17 · conversa com a equipe no escritório ===== */
 #of-fala{position:absolute;z-index:60;left:50%;bottom:26px;transform:translateX(-50%);width:min(720px,calc(100% - 24px))}
 #of-fala[hidden]{display:none}
+.nx-alta{padding:10px!important}.nx-alta h4{margin:6px 0!important;line-height:1.5!important}
+#phone .ph-post.brand,#phone .ph-post.brand :is(header b,p,p b,summary){color:var(--p-noite-3)!important}#phone .ph-post.brand header b{display:block}#phone .ph-post.brand>p{white-space:normal!important;font:400 14px/1.35 var(--q-font)!important}
+.rv-pop .rv-up{color:#267347;font-weight:700}.rv-pop .rv-no{color:var(--p-cinza-3)}.rv-pop .rv-go{display:block;margin:8px 0 0 auto}.rv-gest{display:grid;gap:6px;margin-top:8px}.rv-gest button{text-align:left}
+.nx-alta{background:#ffe2a3!important}.nx-alta small{font:400 9px Oficina,monospace;color:#9f3c20}.nx-alta h4{margin:6px 0 2px!important}.nx-alta p{margin:0 0 6px!important}
 #of-fala .tw-opts button{font-family:var(--q-font)!important;letter-spacing:0;text-align:left;font-weight:400!important;cursor:var(--c-dedo,pointer)}
 #of-fala .tw-say{background:var(--p-creme-1);border:3px solid var(--p-noite-3);border-radius:0;padding:14px 16px;box-shadow:0 8px 0 #0004;color:var(--p-noite-3)}
 #of-fala .tw-say b{display:inline-block;background:var(--p-produto-2);color:var(--p-creme-1);border-radius:0;padding:2px 10px;font-weight:900;font-size:13px;margin-bottom:6px}

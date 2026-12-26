@@ -1,3 +1,10 @@
+# 2.18 · Nexus e avaliações viram jogo
+
+- **Assunto da semana:** toda semana o bairro comenta uma coisa. No perfil do Nexus você escolhe o que a empresa posta. Acertou o tom, o post estoura: mais seguidores e conversão +5% por uma semana. Errou, pega mal.
+- **Seus conhecidos postam:** vizinhos com quem você fez amizade e pessoas da sua equipe aparecem no feed. Amigo próximo elogia o produto quando a nota é boa.
+- **Ir atrás de uma nota baixa:** uma vez por semana você escolhe uma avaliação ruim e o gesto que resolve o problema. Acertou, a pessoa atualiza a nota em +2 estrelas.
+- Corrigido: os posts da sua empresa apareciam com o texto quase invisível.
+
 # 2.17 · escritório vivo
 
 - **Canto de descanso:** pebolim, cafeteira soltando fumaça, sofá e mesinha ocupam a metade vazia da sala.
