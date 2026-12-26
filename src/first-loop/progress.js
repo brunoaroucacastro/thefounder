@@ -282,6 +282,11 @@ const Progress=(()=>{
  // 2.46 · visita: um vizinho amigo aparece no escritório durante a semana
  function novaVisita(s,k,w){const O=s.prog.office;if(!O)return;O.vis=null;if(!s.office||!eqp(s).length||O.espia||w-(O.visW??-9)<2)return;const F=s.life?.friends||{},l=['ro','ze','duda','teo','lia'].filter(i=>(F[i]||0)>=3&&i!==O.visU);if(!l.length||hash(k+'vis')>.45)return;O.vis=O.visU=pick(l,k+'visq');O.visW=w;}
  function visita(s){const O=s.prog.office;if(!O?.vis)throw Error('Ninguém veio hoje.');O.vis=null;for(const x of eqp(s))animo(x,5);}
+ // 2.50 · folga: a equipe aparece na cidade no fim de semana. Cada um tem o seu gosto, que você só descobre conversando
+ const GOSTOS={livro:'lê tudo que acha',praia:'vive na praia',pesca:'pesca no píer',cao:'é louco por cachorro',samba:'toca no samba'};
+ const gostoDe=p=>Object.keys(GOSTOS)[Math.floor(hash('gosto'+p.id+p.name)*5)];
+ function deFolga(s){if(!s.office||!s.prog)return[];const w=week(s),l=eqp(s).filter(p=>p.folgaW!==w&&!p.town);const usados={};return l.filter(p=>hash('folga'+p.id+w)<.7).map(p=>({id:p.id,name:p.name,gosto:gostoDe(p),sabe:!!p.gosto})).filter(x=>!usados[x.gosto]&&(usados[x.gosto]=1));}
+ function folga(s,id,c){const a=eqp(s).find(x=>x.id===id);if(!a||a.folgaW===week(s))throw Error('Vocês já conversaram neste fim de semana.');a.folgaW=week(s);if(c==='t'){animo(a,-6);return;}animo(a,a.gosto?6:9);a.gosto=GOSTOS[gostoDe(a)];}
  const niverDe=(s,w)=>w>1?eqp(s).find(x=>(w+Math.floor(hash(x.id+'niver')*10))%10===0):null;
  const bracoDe=s=>{const b=s.prog?.office?.braco;return b?eqp(s).find(x=>x.id===b.id)||null:null;};
  function papoEspecial(s,q,i){const a=q.a,O=s.prog.office;if(O.papo.tipo==='braco'){if(i===0){O.braco={id:a.id,week:week(s)};for(const x of eqp(s))animo(x,x===a?15:3);news(s,{kind:'fx',icon:'🔑',title:a.name.split(' ')[0]+' é seu braço direito',text:'Não desanima fácil e puxa o resto da equipe toda semana.'});}else{a.casa=i===1?4:0;animo(a,i===1?2:-8);}O.papo=null;return;}if(O.papo.tipo==='niver'){if(i===0){if(s.cash<BOLO)throw Error('Falta caixa para o bolo.');s.cash=Math.round((s.cash-BOLO)*100)/100;s.operatingCost=Math.round(((s.operatingCost||0)+BOLO)*100)/100;for(const x of eqp(s))animo(x,x===a?12:5);liga(s,8);O.festa={id:a.id,week:week(s)};}else animo(a,i===1?6:-6);}
@@ -344,6 +349,7 @@ const Progress=(()=>{
   if(what.startsWith('foto:')){foto(s,what.slice(5),publish);return;}
   if(what==='cavalete'){cavalete(s,publish);return;}
   if(what==='visita'){visita(s);return;}
+  if(what.startsWith('folga:')){const[,id,c]=what.split(':');folga(s,id,c);return;}
   if(what==='pebolim'){pebolim(s);return;}
   if(what==='deco'){for(const x of eqp(s))animo(x,5);return;}
   if(what==='apostar'){apostar(s);return;}
@@ -442,6 +448,6 @@ const Progress=(()=>{
   const t=reveal(s,'Fofoca do Seu Zé');return t?'Conserto muita coisa aqui, sabe? '+t:'Dos concorrentes, já te contei tudo o que eu sei.';}
  function deduceRival(s,rid,axis){const slot=deduceSlot(s);if(!slot.ok)throw Error(slot.why);const r=allRivals().find(x=>x.id===rid),K=ensure(s).rivals.k[rid];if(!r)throw Error('Concorrente indisponível.');if(!AXIS[axis])throw Error('Escolha um atributo.');if(K.weak)throw Error('Já sabemos o ponto fraco.');if(K.wrong.includes(axis))throw Error('Esse atributo já foi descartado.');s.prog.tried[slot.window.id]=true;const ok=r.weak===axis;if(ok){K.weak=true;K.focus=true;}else K.wrong.push(axis);return ok;}
  function tagCandidates(s,list){if(!stage2(s)||!list?.length)return;const cats=(s.unlocked||[]).filter(c=>RIVALS[c]);if(!cats.length||hash(s.id+':cand:'+(s.team?.seq||0))>=.3)return;const cat=pick(cats,s.id+':cc:'+(s.team?.seq||0)),r=pick(RIVALS[cat],s.id+':cr:'+(s.team?.seq||0));list[0].ex={id:r.id,name:r.name};}
- return{cavaleteNaRua,clienteNaRua,hash,pick,RIVAL_AT,boardStage,boardScene,startLevel,devCostNew,nextGoal,ALL_PIECES,STARTER_PIECES,ALL_CARDS,STARTER_CARDS,CARD_NAMES,RIVALS,ACH,replyOptions,RESEARCH_COST,CREDIT_AT,LINE_KIND,LINE_SYM,AXIS,ensure,research,finishLab,onLaunch,onWeek,addFx,effects,factor,fit,achieve,checkAch,reply,countPost,consumerComments,boardBonus,useBoard,ranking,truth,deduceSlot,deduce,bookStats,townAct,onHire,allRivals,rivalPrices,avgRivalPrice,nearestRival,priceComp,matIndex,matPrice,onBuy,onDay,onReview,onBoard,boardPress,deduceRival,tagCandidates,catSold,stage2,nextSecret,lockedPieces,lockedCards,lockedCats,week,pedido,vitrine,rivalNaCidade,campanhaNaRua,metaAposta,opcoesFila,DONO,papoDe,dupla,emAlta,podeVirar,gestos,zapDe,NOMEZ,lembrancas,semana:week};
+ return{deFolga,cavaleteNaRua,clienteNaRua,hash,pick,RIVAL_AT,boardStage,boardScene,startLevel,devCostNew,nextGoal,ALL_PIECES,STARTER_PIECES,ALL_CARDS,STARTER_CARDS,CARD_NAMES,RIVALS,ACH,replyOptions,RESEARCH_COST,CREDIT_AT,LINE_KIND,LINE_SYM,AXIS,ensure,research,finishLab,onLaunch,onWeek,addFx,effects,factor,fit,achieve,checkAch,reply,countPost,consumerComments,boardBonus,useBoard,ranking,truth,deduceSlot,deduce,bookStats,townAct,onHire,allRivals,rivalPrices,avgRivalPrice,nearestRival,priceComp,matIndex,matPrice,onBuy,onDay,onReview,onBoard,boardPress,deduceRival,tagCandidates,catSold,stage2,nextSecret,lockedPieces,lockedCards,lockedCats,week,pedido,vitrine,rivalNaCidade,campanhaNaRua,metaAposta,opcoesFila,DONO,papoDe,dupla,emAlta,podeVirar,gestos,zapDe,NOMEZ,lembrancas,semana:week};
 })();
 if(typeof module!=='undefined')module.exports=Progress;

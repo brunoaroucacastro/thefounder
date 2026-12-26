@@ -1,3 +1,8 @@
+# 2.50 · a equipe de folga
+
+- No fim de semana, quem trabalha com você aparece na cidade: no sebo, na areia, no píer, com o Caramelo ou no samba.
+- Conversar fora do trabalho revela do que a pessoa gosta, anima e fica anotado na mesa dela na tela da equipe. Falar de trabalho na folga desanima.
+
 # 2.49 · dardos no bar
 
 - O alvo da parede do bar agora funciona. São cinco dardos, a mão balança mais a cada um, e o recorde da casa é do Téo.
