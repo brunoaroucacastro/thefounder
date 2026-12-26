@@ -1,3 +1,9 @@
+# 2.38 · pesca no píer
+
+- Na ponta do píer dá para pescar, sem abrir tela nenhuma. A boia afunda e você tem um instante para puxar no ESPAÇO.
+- Sai sardinha, tainha, robalo, baiacu, bota e garrafa com bilhete. Tainha e robalo o Rô aceita de presente.
+- O pescador do píer comenta tudo. Andar cancela a pescaria.
+
 # 2.37 · o nome carrega a fama
 
 - Se você repetir o nome de um produto que foi bem avaliado ("Onda 2", "Onda Pro"), o novo já nasce conhecido. Se o antigo era ruim, o nome vem queimado. O jogo só conta depois do lançamento.
