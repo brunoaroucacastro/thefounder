@@ -1,3 +1,7 @@
+# 2.52 · o feed tem cara
+
+- No Nexus, cliente, vizinho e gente da equipe aparecem com o próprio rosto, nos posts e nos comentários. Marca continua com a letra, na cor dela.
+
 # 2.51 · rostos no celular
 
 - Os contatos do celular e as conversas do Zap mostram o rosto de cada pessoa, inclusive dos donos das concorrentes.
