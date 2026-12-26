@@ -1,3 +1,8 @@
+# 2.45 · quadros de verdade
+
+- O gráfico na parede do escritório mostra as suas vendas das últimas seis semanas. A última barra fica verde se subiu e vermelha se caiu.
+- O quadro do lado mostra você e os concorrentes, na ordem de quem vende mais.
+
 # 2.44 · o bilhete do marketing
 
 - Quem é de marketing na sua equipe deixa um bilhete nas avaliações com as notas baixas separadas por causa. Sem essa pessoa, você lê os comentários e deduz sozinho.
