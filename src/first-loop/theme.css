@@ -5532,6 +5532,7 @@ body:is(:has(#moment:not([hidden])),:has(#tut-pop)) #notice{visibility:hidden!im
 /* ===== 2.17 · conversa com a equipe no escritório ===== */
 #of-fala{position:absolute;z-index:60;left:50%;bottom:26px;transform:translateX(-50%);width:min(720px,calc(100% - 24px))}
 #of-fala[hidden]{display:none}
+.ph-zi{display:grid;place-items:center;width:100%;height:100%;background:#e36c3e;color:#fff5df;font:400 14px Oficina,monospace}.ph-znovo{display:inline-block;min-width:16px;padding:4px 0;text-align:center;text-decoration:none;background:#267347;color:#fff5df}.ph-zcomb{margin:14px 6px;text-align:center;font-size:12px}.ph-zopts{padding:0 9px 10px}
 .nx-alta{padding:10px!important}.nx-alta h4{margin:6px 0!important;line-height:1.5!important}
 #phone .ph-post.brand,#phone .ph-post.brand :is(header b,p,p b,summary){color:var(--p-noite-3)!important}#phone .ph-post.brand header b{display:block}#phone .ph-post.brand>p{white-space:normal!important;font:400 14px/1.35 var(--q-font)!important}
 .rv-pop .rv-up{color:#267347;font-weight:700}.rv-pop .rv-no{color:var(--p-cinza-3)}.rv-pop .rv-go{display:block;margin:8px 0 0 auto}.rv-gest{display:grid;gap:6px;margin-top:8px}.rv-gest button{text-align:left}

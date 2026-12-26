@@ -1,3 +1,10 @@
+# 2.20 · conversas no Zap e convites
+
+- **Zap:** toda semana sua mãe ou um vizinho amigo manda mensagem, com três respostas para escolher.
+- **Convites:** alguns chamam você para o fim de semana. Aceitou e apareceu, a amizade cresce. Aceitou e sumiu, a pessoa manda mensagem e você perde um coração.
+- O estande do concorrente na praça aparece mais vezes, mesmo sem campanha pesada.
+- A motivação da equipe sobe um pouco mais devagar com pebolim e conversas.
+
 # 2.19 · praia cheia
 
 - **Banhistas** nas cadeiras e toalhas, crianças com castelo de areia, menino soltando pipa, gente nadando e um veleiro passando.

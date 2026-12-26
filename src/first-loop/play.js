@@ -2393,7 +2393,7 @@ node.innerHTML='<div class="dice-popup '+kind+'">'+button('×','diceClose','aria
   {id:'cli',ic:'👥',bg:'linear-gradient(#41adfb,#1676b9)',nm:'Clientes',go:()=>$('clients')?.click()},
   {id:'prod',ic:'🏆',bg:'linear-gradient(#c4aeff,#513a9b)',nm:'Produtos',go:()=>$('products')?.click()},
   {id:'nexus',ic:'💬',bg:'linear-gradient(#f5c1c4,#d6534f)',nm:'Nexus',go:()=>$('nexus')?.click(),badge:()=>{const b=$('nexus-unread');return b&&!b.hidden?b.textContent.trim():'';}},
-  {id:'equipe',ic:'📋',bg:'linear-gradient(#ffd477,#c87516)',nm:'Equipe',on:()=>!!g.weekly},{id:'zap',ic:'✆',bg:'linear-gradient(#a5e6b5,#48b875)',nm:'Zap'},
+  {id:'equipe',ic:'📋',bg:'linear-gradient(#ffd477,#c87516)',nm:'Equipe',on:()=>!!g.weekly},{id:'zap',ic:'✆',bg:'linear-gradient(#a5e6b5,#48b875)',nm:'Zap',badge:()=>{const z=C.Prog.zapDe(g);return z&&z.feito==null?'1':'';}},
   {id:'notas',ic:'📝',bg:'linear-gradient(#ffd477,#ffd477)',nm:'Notas'}];
  const PH_DOCK=['loja','fin','banco','cli'];
  function phOn(a){try{return !a.on||a.on();}catch(_){return false;}}
@@ -2490,6 +2490,7 @@ node.innerHTML='<div class="dice-popup '+kind+'">'+button('×','diceClose','aria
   o+='<div class="ph-grp"><button type="button" class="ph-cell ph-link" data-phnew="1"><span>＋ Desenvolver novo produto</span><b>›</b></button></div>';
   return o+'</div>';}
  function phNxPaint(v){for(const c of v.querySelectorAll('[data-social-image]')){try{PilotWorld.headphones(c.getContext('2d'),50,39,c.dataset.socialImage,c.dataset.color,2.4);}catch(_){}}}
+ document.addEventListener('click',e=>{const b=e.target.closest?.('[data-zapr]');if(!b)return;e.stopPropagation();try{const n=C.act(g,{type:'life',prog:'zap:'+b.dataset.zapr,patch:{}});persist(n);g=n;const o=C.Prog.zapDe(g).opts[+b.dataset.zapr];FX.play(o[1]===2?'win':'key');}catch(err){notify(err.message);}phPaint(true);},true);
  document.addEventListener('click',e=>{const b=e.target.closest?.('[data-nxpost]');if(!b)return;e.stopPropagation();try{const n=C.act(g,{type:'life',prog:'post:'+b.dataset.nxpost,patch:{}});persist(n);g=n;const r=g.prog.nexus.nota;FX.play(r===2?'win':'key');notify(['Pegou mal. Conversão −3% por uma semana.','Foi bem: +18 seguidores.','Estourou! +70 seguidores e +5% de conversão por uma semana.'][r]);}catch(err){notify(err.message);}phPaint(true);},true);
  document.addEventListener('click',e=>{const t=e.target.closest?.('#phone [data-phnx],#phone [data-phnxmore],#phone [data-phgo2],#phone [data-phnew]');if(!t)return;
   if(t.dataset.phnx){phNxTab=t.dataset.phnx;phNxLimit=20;FX.play('key');phPaint(true);return;}
@@ -2533,9 +2534,11 @@ node.innerHTML='<div class="dice-popup '+kind+'">'+button('×','diceClose','aria
   staff.forEach(d=>{const m=phMood(d);msgs.push([d.name,m.cls==='ok'?'Cheguei cedo hoje. Esse projeto tá bom demais!':m.cls==='mid'?'Seguindo aqui, tudo certo.':m.cls==='warn'?'Tô meio cansado essa semana…':'Não tô aguentando mais, viu.','in']);});
   if(T.search&&!T.candidates)msgs.push(['RH','Estamos buscando alguém de '+C.hrAreas[T.search.area]+'.','in']);if(T.candidates)msgs.push(['RH','Chegaram 2 candidatos. Dá uma olhada no Quadro.','in']);
   const chats=[{id:'work',nm:'Trabalho',ic:PH_ICONSVG.equipe,last:msgs[msgs.length-1]}];if(L)chats.push({id:'bank',nm:'Banco do Bairro',ic:PH_ICONSVG.banco,last:['Banco','Lembrete: parcela de '+money(L.installment)+' nesta semana.','in']});
+  const Z=C.Prog.zapDe(g);if(Z){const fim=Z.feito!=null?Z.opts[Z.feito]:null;chats.unshift({id:'amigo',nm:Z.nome,ic:'<i class="ph-zi">'+esc(Z.nome[0])+'</i>',novo:!fim,last:fim?[Z.nome,fim[2],'in']:[Z.nome,Z.texto,'in']});if(Z.antes)chats.splice(1,0,{id:'antes',nm:Z.antes.nome,ic:'<i class="ph-zi">'+esc(Z.antes.nome[0])+'</i>',last:[Z.antes.nome,Z.antes.texto,'in']});}
   let o='<div class="ph-zbar">'+(phZap?'<button type="button" class="ph-zback" data-phzap="">‹</button>':'')+'<b>'+(phZap?chats.find(c=>c.id===phZap)?.nm||'Zap':'Zap')+'</b></div>';
-  if(!phZap)return o+'<div class="ph-zlist">'+chats.map(c=>'<button type="button" data-phzap="'+c.id+'"><span class="ph-zav">'+c.ic+'</span><span><b>'+c.nm+'</b><small>'+esc(c.last[0])+': '+esc(c.last[1])+'</small></span><em>'+clock+'</em></button>').join('')+'</div>';
-  const cm=phZap==='bank'?[chats.find(c=>c.id==='bank')?.last].filter(Boolean):msgs;
+  if(!phZap)return o+'<div class="ph-zlist">'+chats.map(c=>'<button type="button" data-phzap="'+c.id+'"><span class="ph-zav">'+c.ic+'</span><span><b>'+c.nm+'</b><small>'+esc(c.last[0])+': '+esc(c.last[1])+'</small></span><em>'+(c.novo?'<u class="ph-znovo">1</u>':clock)+'</em></button>').join('')+'</div>';
+  if(phZap==='amigo'&&Z){const m=(w,x,k)=>'<div class="ph-zmsg '+k+'">'+esc(x)+'<em>'+clock+' ✓✓</em></div>',f=Z.feito!=null?Z.opts[Z.feito]:null;return o+'<div class="ph-zchat">'+m(Z.nome,Z.texto,'in')+(f?m('Você',f[0],'me')+m(Z.nome,f[2],'in')+(f[3]==='c'?'<p class="ph-zcomb">📌 Combinado para o fim de semana</p>':''):'')+'</div>'+(f?'':'<div class="nx-reply ph-zopts">'+Z.opts.map((x,i)=>'<button type="button" data-zapr="'+i+'"><span>'+esc(x[0])+'</span></button>').join('')+'</div>');}
+  const cm=phZap==='antes'?[chats.find(c=>c.id==='antes')?.last].filter(Boolean):phZap==='bank'?[chats.find(c=>c.id==='bank')?.last].filter(Boolean):msgs;
   return o+'<div class="ph-zchat">'+cm.map(([w,t,k])=>'<div class="ph-zmsg '+k+'">'+(k==='me'?'':'<small>'+esc(w)+'</small>')+esc(t)+'<em>'+clock+' ✓✓</em></div>').join('')+'</div>';}
  document.addEventListener('click',e=>{const t=e.target.closest?.('#phone [data-phtm],#phone [data-phtmsel],#phone [data-phtmback],#phone [data-phtmold],#phone [data-phnote],#phone [data-phzap],#phone .ph-note [data-action]');if(!t||t.disabled)return;e.stopPropagation();
   if(t.dataset.phtmsel){phTm=+t.dataset.phtmsel;FX.play('key');phPaint(true);return;}
