@@ -5733,3 +5733,10 @@ body:has(#knowledge-book:is(.pd-estante,.pd-aberto):not([hidden])) #hud2,body.co
 :is(.co-post,.co-carta).nao em{display:block!important;width:100%!important;text-align:center!important}
 :is(.co-post,.co-carta).nao{place-content:center!important}#colecao.mural .co-st{margin-top:9px}
 #knowledge-book .co-carta{height:160px}#knowledge-book .co-cartas{gap:18px 20px;padding:4px}
+/* ===== 2.65 · celular de verdade: deitado, tela inteira encolhida ===== */
+html.mob,html.mob body{height:100%;overflow:hidden;overscroll-behavior:none;background:#151b30;-webkit-text-size-adjust:100%;text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+html.mob *{-webkit-touch-callout:none}html.mob :not(input,textarea){-webkit-user-select:none;user-select:none}html.mob :is(body,button,a,label,canvas){touch-action:manipulation}html.mob :is(#town-cv,#tw-mini-cv,#tw-dardo canvas,.mk-draw){touch-action:none!important}
+#vira{display:none}@media (orientation:portrait){html.mob #vira{position:fixed;inset:0;z-index:99999;display:grid;place-content:center;justify-items:center;gap:26px;background:#151b30;color:#fff5df;font:400 24px/1.2 Oficina,var(--q-font);text-align:center}}
+#vira i{width:132px;height:198px;background:var(--lp-h-cel) center/100% 100% no-repeat;animation:viraCel 2.4s steps(8) infinite}@keyframes viraCel{0%,25%{rotate:0deg}60%,100%{rotate:-90deg}}
+html.mob #hud2 .h2-spd{gap:4px;zoom:1.35}html.mob #hud2 .h2-key{padding:6px 3px}
+html.mob #hud2 .h2-tel{bottom:-70px}

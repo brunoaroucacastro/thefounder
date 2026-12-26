@@ -1,3 +1,10 @@
+# 2.65 · dá para jogar no celular
+
+- Em tela de toque pequena, o jogo inteiro encolhe para caber com o aparelho deitado. Em pé, aparece o aviso para virar o celular.
+- Botões de tempo e o celular do canto ficaram maiores para o dedo.
+- Som pelo WebAudio no celular, com volume dos Ajustes funcionando no iPhone. Tela cheia some dos Ajustes onde o aparelho não permite.
+- Pronto para virar ícone na tela de início.
+
 # 2.64 · quarto sem setas
 
 - Saíram as setas giratórias do quarto e do escritório. Ficam o contorno ao passar o mouse e o objeto piscando em azul quando há projeto esperando.
