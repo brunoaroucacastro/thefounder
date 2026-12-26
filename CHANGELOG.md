@@ -1,3 +1,9 @@
+# 2.30 · roupas, acessórios e cabelo
+
+- A **Lia** tem mais cinco roupas (listrada, time da rua, florida, colete e gravata), óculos escuros e boné. São três novidades por semana.
+- **Provador:** você se vê de corpo inteiro com a peça antes de comprar.
+- **Guarda-roupa de casa:** troca roupa, acessório e corte de cabelo (seis cortes). O visual vale em todo lugar, inclusive no quarto e no escritório.
+
 # 2.29 · sinuca com o concorrente
 
 - De dia, o dono da empresa concorrente fica na praça. A partir das 18h ele vai para o bar.

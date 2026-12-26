@@ -14,7 +14,10 @@ const Town=(()=>{
  const hhmm=m=>String(Math.floor(m/60)).padStart(2,'0')+':'+String(Math.floor(m%60)).padStart(2,'0');
  const FONT='"Nunito Sans","Segoe UI",system-ui,sans-serif';
  const START=10*60,LIMIT=23*60,DAYLEN=LIMIT-START;
- const OUTFITS={basic:{name:'Camiseta lisa',shirt:'#8A6AA5',price:0},tee:{name:'Camiseta laranja',shirt:'#F49A70',price:60},hoodie:{name:'Moletom roxo',shirt:'#8A6AA5',price:120,hood:true},jacket:{name:'Jaqueta jeans',shirt:'#1676B9',trim:'#9AD7FF',price:180}};
+ const OUTFITS={basic:{name:'Camiseta lisa',shirt:'#8A6AA5',price:0},tee:{name:'Camiseta laranja',shirt:'#F49A70',price:60},hoodie:{name:'Moletom roxo',shirt:'#8A6AA5',price:120,hood:true},jacket:{name:'Jaqueta jeans',shirt:'#1676B9',trim:'#9AD7FF',price:180},
+  // 2.30 · mais roupas e os acessórios
+  listrada:{name:'Camiseta listrada',shirt:'#FFF3D6',listra:'#E2503F',price:90},time:{name:'Camisa do time da rua',shirt:'#F4C53D',faixa:'#2F8F5C',pants:'#2F5FA8',price:110},florida:{name:'Camisa florida',shirt:'#1F8A8A',flor:true,gola:'#FFF3D6',pants:'#C9A56A',price:160},colete:{name:'Camisa com colete',shirt:'#FFF3D6',colete:'#7A6A3A',longa:true,price:190},social:{name:'Camisa com gravata',shirt:'#DCE6F2',gravata:'#C8324E',longa:true,pants:'#2B3145',price:240}};
+ const ACES={escuros:{name:'Óculos escuros',price:80},bone:{name:'Boné laranja',price:50}},CORTES=[['spike','Espetado'],['short','Curto'],['curly','Cacheado'],['long','Comprido'],['bun','Coque'],['bald','Careca']];
  const PRIZES=[{id:'chaveiro',name:'Chaveiro de dado',col:'#F4AB2D',r:10,tol:20},{id:'gato',name:'Pelúcia de gato',col:'#616C6F',r:16,tol:26},{id:'pato',name:'Patinho de borracha',col:'#FFD477',r:13,tol:22},{id:'fone',name:'Mini fone',col:'#8A6AA5',r:13,tol:16},{id:'robo',name:'Robozinho',col:'#929C9D',r:14,tol:18}];
 
  /* ---------- luz do dia ---------- */
@@ -750,7 +753,7 @@ const Town=(()=>{
  function go(id,at){if(R.scene.id==='street'&&id!=='street')R.lastStreet={x:R.p.x,y:R.p.y};R.scene=BUILD[id](api.get(),life());const sp=at||R.scene.spawn;R.p={x:sp.x+.5,y:sp.y+.5,path:[],face:1};R.fade=1;R.particles=[];advance(2);save();hud();Amb.scene(id);
   if(!R.seen[id]){R.seen[id]=1;const first={street:'Primeira volta no bairro.',bar:'Conheceu o Bar da Praça.',gallery:'Conheceu a Galeria do Bairro.'}[id];if(first)diary('📍',first);}}
  // o mesmo visual vale para o quarto, o escritório e a cidade: cabelo, pele e camisa do fundador, ou a roupa comprada na loja
- const look=g=>{const f=g?.founder||{},cor=(c,d)=>/^#[0-9a-f]{6}$/i.test(c||'')?c:d,id=g?.life?.outfit,o=OUTFITS[id]||OUTFITS.basic;return {shirt:o===OUTFITS.basic?cor(f.shirt,o.shirt):o.shirt,trim:o.trim,hood:o.hood,hair:cor(f.hair,'#4B3020'),skin:cor(f.skin,'#E8B991'),pants:'#46516F',style:'spike',seed:0};},pal=()=>look(api.get());
+ const look=g=>{const f=g?.founder||{},cor=(c,d)=>/^#[0-9a-f]{6}$/i.test(c||'')?c:d,id=g?.life?.outfit,o=OUTFITS[id]||OUTFITS.basic;const F=g?.life?.flags||{},x={};for(const i of['gravata','gola','faixa','listra','flor','colete','longa'])if(o[i])x[i]=o[i];if(F.acess==='escuros')x.oculos=x.lente=true;return {...x,cap:'#E36C3E',shirt:o===OUTFITS.basic?cor(f.shirt,o.shirt):o.shirt,trim:o.trim,hood:o.hood,hair:cor(f.hair,'#4B3020'),skin:cor(f.skin,'#E8B991'),pants:o.pants||'#46516F',style:F.acess==='bone'?'cap':F.corte||'spike',seed:0};},pal=()=>look(api.get());
  const friend=id=>(life().friends||{})[id]||0;
 
  /* ---------- loja online durante o fim de semana ---------- */
@@ -927,9 +930,13 @@ const Town=(()=>{
   say(n.id,r?.result==='hired'?'Fechado! Segunda-feira eu tô lá no escritório.':'Topo sim! Quando tiver uma mesa livre, me chama. Fico na sua agenda.',null,{mood:'happy'});}
  function order(v,line,log){if(spend(v)){advance(20);diary('🍽',log);say('ro',line);}}
  function buyPopcorn(){menu('bene',[{t:'Comprar por '+money(6),fn:()=>{if(spend(6)){advance(10);diary('🍿','Comeu pipoca na praça.');say('bene','Doce, com canela. Cuidado que os pombos vêm em cima!');}}},{t:'Agora não'}],'Pipoca quentinha! Vai uma?');}
- function clothes(){const L=life(),opts=Object.entries(OUTFITS).filter(([id])=>id!=='basic').map(([id,o])=>{const own=(L.owned||[]).includes(id);return {t:(own?'✓ Já é sua · ':'')+o.name+(own?'':' · '+money(o.price)),disabled:own,fn:()=>dialog('lia','Levar <b>'+esc(o.name)+'</b> por '+money(o.price)+'?',[{t:'Comprar e vestir',fn:()=>{if(spend(o.price,{owned:[...(life().owned||['basic']),id],outfit:id})){advance(15);diary('🛍','Comprou '+o.name+'.');say('lia','Ficou ótimo em você! Volta sempre.',null,{mood:'happy'});}}},{t:'Agora não'}])};});
-  opts.push({t:'Só olhando'});menu('lia',opts,'Olha o que chegou essa semana:');}
- function wardrobe(){const L=life();menu('',[...(L.owned||['basic']).map(id=>({t:(L.outfit===id?'✓ ':'')+OUTFITS[id].name,fn:()=>{save({outfit:id});advance(5);toast('Você trocou de roupa.');}})),{t:'Fechar'}],'Guarda-roupa',{name:'Guarda-roupa'});}
+ // provador: você se vê com a peça antes de decidir. Três novidades por semana
+ const comO=(outfit,flags)=>{const G=api.get(),L=life();return look({...G,life:{...L,outfit:outfit||L.outfit,flags:{...(L.flags||{}),...(flags||{})}}});};
+ function clothes(){const L=life(),own=L.owned||[],todas=[...Object.keys(OUTFITS).filter(i=>i!=='basic'),...Object.keys(ACES)],f=todas.filter(i=>!own.includes(i));if(!f.length)return say('lia','Você já tem a loja inteira no armário! Semana que vem eu invento alguma coisa.',null,{mood:'happy'});
+  const l=[0,1,2].map(i=>f[(R.week*2+i)%f.length]).filter((x,i,q)=>q.indexOf(x)===i);menu('lia',[...l.map(id=>{const o=OUTFITS[id]||ACES[id];return{t:o.name+' · '+money(o.price),fn:()=>prova(id,o)};}),{t:'Só olhando'}],'Olha o que chegou essa semana:');}
+ function prova(id,o){const ac=!!ACES[id];dialog('','<b>'+esc(o.name)+'</b> por '+money(o.price)+'. Vai levar?',[{t:'Levar e já sair usando',fn:()=>{if(spend(o.price,{owned:[...(life().owned||['basic']),id],...(ac?{flags:{acess:id}}:{outfit:id})})){advance(15);diary('🛍','Comprou '+o.name+'.');say('lia','Ficou ótimo em você! Volta sempre.',null,{mood:'happy'});}}},{t:'Agora não',fn:()=>setTimeout(clothes,0)}],{k:{...(ac?comO(null,{acess:id}):comO(id)),corpo:!ac},name:'Provador',col:'#F49A70',mood:'happy'});}
+ function wardrobe(){const L=life(),F=L.flags||{},own=L.owned||['basic'],ro=own.filter(i=>OUTFITS[i]),ac=['',...own.filter(i=>ACES[i])],prox=(l,x)=>l[(l.indexOf(x)+1)%l.length],at=ac.includes(F.acess)?F.acess:'',co=F.corte||'spike',de=p=>()=>{save(p);setTimeout(wardrobe,0);};
+  dialog('','Você se olha no espelho.',[{t:'Roupa: '+(OUTFITS[L.outfit]||OUTFITS.basic).name+(ro.length>1?' ▸':''),disabled:ro.length<2,fn:de({outfit:prox(ro,L.outfit)})},{t:'Acessório: '+(ACES[at]?.name||'nenhum')+(ac.length>1?' ▸':''),disabled:ac.length<2,fn:de({flags:{acess:prox(ac,at)}})},{t:'Cabelo: '+CORTES.find(c=>c[0]===co)[1]+' ▸',fn:de({flags:{corte:prox(CORTES.map(c=>c[0]),co)}})},{t:'Pronto',fn:()=>advance(5)}],{k:{...comO(),corpo:true},name:'Guarda-roupa'});}
  // 2.28 · chamar alguém para jantar: a pessoa dá uma pista do que quer comer
  const PRATOS=[['massa','Macarrão com molho'],['pizza','Pizza caseira'],['peixe','Peixe no forno']],JANTA={
   duda:{gosta:'massa',pista:'Amanhã tem jogo cedo. Preciso de muita energia!',sim:'Era isso! Se eu ganhar amanhã, metade é sua.',hist:'Eu quase parei de jogar uma vez. Foi a turma da praia que me buscou em casa.'},

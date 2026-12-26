@@ -12,7 +12,7 @@ export const bl=(x,y,z,r,c,s,o={})=>{const m=mesh(new T.SphereGeometry(r,o.a||7,
 export const GIRO={up:0,down:Math.PI,left:Math.PI/2,right:-Math.PI/2};
 
 /* ---------- pessoas ---------- */
-const PB={};export function quem(k,n=0){const id=[k.shirt,k.hair,k.skin,k.pants,k.style,k.cap,k.apron,k.trim,k.hood,k.oculos,k.fone,k.sacola,n].join();return PB[id]||(PB[id]=boneco(k));}
+const PB={};export function quem(k,n=0){const id=[k.shirt,k.hair,k.skin,k.pants,k.style,k.cap,k.apron,k.trim,k.hood,k.oculos,k.fone,k.sacola,k.gravata,k.gola,k.faixa,k.listra,k.flor,k.colete,k.longa,k.lente,n].join();return PB[id]||(PB[id]=boneco(k));}
 export const cadeira=(c='#2b3145')=>{const g=group(0,0,0,blob(0,.05,1.3,1.2,.03),cb(-.32,.44,-.3,.64,.12,.6,c),cyl(0,.07,0,.05,.05,.36,4,'#505c60'),cb(-.3,.62,.24,.6,.5,.1,c));for(let i=0;i<5;i++){const a=i*1.257;g.add(mesh(new T.BoxGeometry(.36,.06,.09),'#252d49',Math.cos(a)*.18,.07,Math.sin(a)*.18,{r:[0,-a,0]}));}return g;};
 export function planta(x,z,pot='#f3e3bd',s=1,n=7){const g=group(x,0,z,blob(.05,.05,1.4,1.3),cb(-.3,0,-.28,.6,.46,.56,pot,{b:-.12}),cb(-.26,.44,-.24,.52,.03,.48,'#4b3020'),folhagem(n));g.scale.setScalar(s);return g;}
 export const monitor=(x,y,z,t,w=1.1,h=.66)=>{const g=group(x,y,z,cb(-w/2,.12,0,w,h,.1,'#2b3145'),cb(-.09,.02,.02,.18,.12,.08,'#2b3145'),cb(-.26,0,-.06,.52,.03,.26,'#2b3145')),s=new T.Mesh(new T.PlaneGeometry(w-.12,h-.12),basic(t));s.position.set(0,.12+h/2,.106);g.add(s);return g;};
