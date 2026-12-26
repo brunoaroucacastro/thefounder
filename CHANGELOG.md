@@ -1,3 +1,8 @@
+# 2.36 · braço direito
+
+- Depois de umas oito semanas, um funcionário que gosta da empresa pergunta quem fecha a porta. Se você der a chave, ele vira seu braço direito.
+- O braço direito não desanima fácil, anima o resto da equipe toda semana e ganha uma plaquinha dourada na mesa. Só cabe uma pessoa.
+
 # 2.35 · quarto que responde
 
 - Clique nas coisas do quarto: a TV troca entre quatro canais, as luzinhas mudam de ritmo, a planta balança e o pufe afunda.
