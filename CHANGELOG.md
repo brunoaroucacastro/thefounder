@@ -1,3 +1,7 @@
+# 2.47 · fogos na praça
+
+- Ao chegar a 100, 500 e 2.000 vendas, o bairro solta fogos na praça na primeira noite em que você aparecer por lá.
+
 # 2.46 · visita no escritório
 
 - Vizinho com três corações ou mais aparece no escritório durante a semana. O Rô traz coxinha, o Seu Zé mexe na cafeteira, a Duda faz todo mundo alongar. A equipe se anima.
