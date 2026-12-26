@@ -1,3 +1,12 @@
+# 2.09 · caixa registradora, despertador e banco em 3D
+
+- O painel saiu do celular. Caixa registradora com o dinheiro no visor, coração com os seguidores e cabecinha com os clientes. À direita, calendário de parede e despertador digital.
+- A meta aparece quando avança, ou ao passar o mouse na caixa registradora.
+- O celular vira um ícone no canto. Na cidade, "Voltar pro quarto" e "Encerrar o dia" ficam dentro dele.
+- Banco refeito: a tela inteira é a sala do gerente em 3D, com mesa, cofre, luminária e o gerente falando.
+- O pedido de crédito fica numa prancheta, e você assina na linha para entregar. A confiança do banco vira corações.
+- Na negociação, os documentos ficam na mesa: pegue mais um na pilha de pastas ou toque a campainha para fechar.
+
 # 2.08 · minigames em tela cheia, celular no lugar do painel e falas novas
 
 - Sinuca, vôlei e garrinha ocupam a tela toda, sem a moldura de popup.
