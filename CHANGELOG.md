@@ -1,3 +1,7 @@
+# 2.44 · o bilhete do marketing
+
+- Quem é de marketing na sua equipe deixa um bilhete nas avaliações com as notas baixas separadas por causa. Sem essa pessoa, você lê os comentários e deduz sozinho.
+
 # 2.43 · disputa de placas
 
 - Em alguns fins de semana, a concorrente espalha cinco placas na praça e deixa um funcionário tomando conta.
