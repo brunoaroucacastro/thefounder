@@ -1,3 +1,8 @@
+# 2.22 · o gato passeia e a equipe dá dicas
+
+- **O gato** troca de lugar no quarto: desce da cama, atravessa a sala e dorme no tapete ou no sol da janela. O carinho funciona onde ele estiver.
+- **Dicas da equipe:** entre uma piada e outra, quem trabalha com você comenta o que vê nos números: estoque que não dura a semana, campanha cansada, concorrente mais barato, defeito que se repete nas notas.
+
 # 2.21 · chuva de verão e lembranças
 
 - **Chuva de verão:** em alguns dias cai um pé-d'água de duas horas à tarde. O céu escurece, aparecem poças, os guarda-chuvas abrem e a praia esvazia. O Jair troca o mate por guarda-chuva.
