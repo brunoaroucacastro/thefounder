@@ -1,3 +1,8 @@
+# 2.53 · patinete elétrico
+
+- Dez patinetes de aluguel ficam pela cidade. Chegou perto, ESPAÇO sobe (R$ 5) e você anda quase duas vezes mais rápido.
+- ESPAÇO desce, e o patinete fica onde você largou. Entrar numa porta, conversar ou pisar na areia também faz descer.
+
 # 2.52 · o feed tem cara
 
 - No Nexus, cliente, vizinho e gente da equipe aparecem com o próprio rosto, nos posts e nos comentários. Marca continua com a letra, na cor dela.
