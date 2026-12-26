@@ -1,3 +1,9 @@
+# 2.34 · o cliente da nota baixa
+
+- No fim de semana, quem deu nota baixa pode estar na praça, com uma exclamação em cima. A pessoa repete a avaliação dela e você decide como resolver.
+- Pessoalmente sai de graça. Se acertar, a nota sobe e ela conta no Nexus. Vale a mesma regra de uma nota por semana.
+- Os retratos das conversas não cortam mais o topo do cabelo.
+
 # 2.33 · a janela tem vida
 
 - A vista da janela mudou: nuvens passando, passarinhos de dia, estrelas e um avião de noite.
