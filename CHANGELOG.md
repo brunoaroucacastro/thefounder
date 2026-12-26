@@ -1,3 +1,8 @@
+# 2.31 · o bairro repara em você
+
+- Os vizinhos comentam o que você fez: a chuva, o Caramelo no seu escritório, a roupa nova, o jantar em casa, a aposta que você ganhou e o clima da sua equipe.
+- Corrigido: a Marina repetia toda semana que tinha visto a placa do escritório novo.
+
 # 2.30 · roupas, acessórios e cabelo
 
 - A **Lia** tem mais cinco roupas (listrada, time da rua, florida, colete e gravata), óculos escuros e boné. São três novidades por semana.
