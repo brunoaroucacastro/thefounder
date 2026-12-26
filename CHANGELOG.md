@@ -1,3 +1,8 @@
+# 2.33 · a janela tem vida
+
+- A vista da janela mudou: nuvens passando, passarinhos de dia, estrelas e um avião de noite.
+- Em alguns dias chove enquanto você trabalha, com gota escorrendo no vidro. É só clima, não muda as vendas.
+
 # 2.32 · trânsito
 
 - Carros de verdade na rua: sedã, fusquinha, kombi com bagagem no teto, picape com caixas, táxi e ônibus com passageiros. O estacionamento também varia.

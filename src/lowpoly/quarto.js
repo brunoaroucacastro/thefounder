@@ -83,9 +83,21 @@ A.proto=group(6.12,1.1,1.12);A.proto.scale.setScalar(.32);A.proto.visible=false;
 
 /* ---------- hora do dia ---------- */
 let viu='',marcou='';
-function vista(c,h){const id=[c.top,c.bot,c.bld,c.lit>.35].join();if(id===viu)return;viu=id;const g=A.view.image.getContext('2d'),r=rng(5),q=g.createLinearGradient(0,0,0,104),mx=(a,b,k)=>'#'+new T.Color(a).lerp(new T.Color(b),k).getHexString();q.addColorStop(0,c.top);q.addColorStop(1,c.bot);g.fillStyle=q;g.fillRect(0,0,128,104);
- g.fillStyle=c.lit>.7?'#f3e3bd':'#ffe9b0';const sy=c.lit>.7?16:18+Math.max(0,h-14)*7;g.fillRect(28,sy,12,12);g.fillRect(26,sy+3,16,6);
- for(let l=0;l<2;l++)for(let i=0;i<7;i++){const k=(l?26:46)+r()*26|0,x=i*21-9+l*9,w=17+r()*5|0,base=l?mx(c.bld,'#1d2340',.35):mx(c.bld,c.bot,.3);g.fillStyle=mx(base,'#ffffff',(i%3)*.05);g.fillRect(x,104-k,w,k);g.fillStyle=mx(base,'#ffffff',.22);g.fillRect(x,104-k,w,2);g.fillRect(x+4,99-k,2,5);for(let y=110-k;y<102;y+=7)for(let n=3;n<w-3;n+=5){g.fillStyle=r()<c.lit*.7?'#ffd98a':mx(base,c.lit>.35?'#141830':'#dff0fa',.3);g.fillRect(x+n,y,3,4);}}A.view.needsUpdate=true;}
+// 2.33 · a vista tem céu com nuvens que andam, pássaros, avião de noite e chuva escorrendo no vidro
+let VC=null,VP=null,VT=-1;
+function vista(c,h,t=0,ch=0){const id=[c.top,c.bot,c.bld,c.lit>.35].join(),cv=()=>{const k=document.createElement('canvas');k.width=128;k.height=104;return k.getContext('2d');};if(!VC){VC=cv();VP=cv();}
+ const passo=Math.floor(t*(ch>0?9:3));if(id===viu&&passo===VT)return;VT=passo;if(id!==viu){viu=id;const g=VC,r=rng(5),q=g.createLinearGradient(0,0,0,104),mx=(a,b,k)=>'#'+new T.Color(a).lerp(new T.Color(b),k).getHexString();q.addColorStop(0,c.top);q.addColorStop(1,c.bot);g.fillStyle=q;g.fillRect(0,0,128,104);
+ if(ch<=0){g.fillStyle=c.lit>.7?'#f3e3bd':'#ffe9b0';const sy=c.lit>.7?16:18+Math.max(0,h-14)*7;g.fillRect(28,sy,12,12);g.fillRect(26,sy+3,16,6);}
+ if(c.lit>.7&&ch<=0){g.fillStyle='#ffffff';for(let i=0;i<16;i++)g.fillRect(r()*128|0,r()*46|0,1,1);}
+ const p=VP;p.clearRect(0,0,128,104);
+ for(let l=0;l<2;l++)for(let i=0;i<7;i++){const k=(l?26:46)+r()*26|0,x=i*21-9+l*9,w=17+r()*5|0,base=l?mx(c.bld,'#1d2340',.35):mx(c.bld,c.bot,.3);p.fillStyle=mx(base,'#ffffff',(i%3)*.05);p.fillRect(x,104-k,w,k);p.fillStyle=mx(base,'#ffffff',.22);p.fillRect(x,104-k,w,2);p.fillRect(x+4,99-k,2,5);for(let y=110-k;y<102;y+=7)for(let n=3;n<w-3;n+=5){p.fillStyle=r()<c.lit*.7?'#ffd98a':mx(base,c.lit>.35?'#141830':'#dff0fa',.3);p.fillRect(x+n,y,3,4);}}}
+ const g=A.view.image.getContext('2d');g.drawImage(VC.canvas,0,0);const nv=(x,y,w,a)=>{g.globalAlpha=a;g.fillStyle=ch>0?'#8b95a8':c.lit>.7?'#4a568c':'#ffffff';g.fillRect(x,y,w,5);g.fillRect(x+4,y-4,w*.45|0,4);g.fillRect(x+w*.5|0,y-2,w*.3|0,2);g.fillRect(x+3,y+5,w-8,2);g.globalAlpha=1;};
+ for(let i=0;i<(ch>0?7:3);i++){const w=22+i%3*9,x=((i*47+t*(ch>0?2.4:1.1)*(1+i%2*.5))%(150+w)|0)-w;nv(x,8+(i*13)%34,w,ch>0?.7:.62);}
+ if(ch<=0&&c.lit<.6){const a=(t%46)*6;if(a<150)for(let i=0;i<3;i++){const x=a-i*8|0,y=30+i*4+Math.sin(t*2+i)*2|0,u=(passo+i)%2;g.fillStyle='#2b3048';g.fillRect(x,y,2,1);g.fillRect(x-2,y-(u?1:0),2,1);g.fillRect(x+2,y-(u?1:0),2,1);}}
+ if(ch<=0&&c.lit>.7){const x=130-(t%60)*3|0;if(x>-4){g.fillStyle=passo%4<2?'#ff6a5a':'#fff5df';g.fillRect(x,22,2,1);}}
+ g.drawImage(VP.canvas,0,0);
+ if(ch>0){g.fillStyle='rgba(70,84,112,.28)';g.fillRect(0,0,128,104);g.fillStyle='rgba(214,230,246,.6)';for(let i=0;i<34*ch;i++){const y=((i*53+passo*17)%120)-10,x=((i*31-passo*3)%128+128)%128;g.fillRect(x,y,1,6);}g.fillStyle='rgba(235,246,255,.8)';for(let i=0;i<9;i++){const y=(i*37+t*(3+i%4*4))%112|0,x=(i*29+7)%126;g.fillRect(x,y,2,3);g.fillStyle='rgba(235,246,255,.3)';g.fillRect(x,y-9,1,9);g.fillStyle='rgba(235,246,255,.8)';}}
+ A.view.needsUpdate=true;}
 function relogio(h){const id=Math.round(h*12);if(id===marcou)return;marcou=id;const g=A.clk.image.getContext('2d');g.fillStyle='#fff5df';g.fillRect(0,0,64,64);g.fillStyle='#7e5536';for(let i=0;i<12;i++){const a=i*Math.PI/6;g.fillRect(30+Math.cos(a)*25,30+Math.sin(a)*25,4,4);}const m=(a,n,w,c)=>{g.strokeStyle=c;g.lineWidth=w;g.beginPath();g.moveTo(32,32);g.lineTo(32+Math.sin(a)*n,32-Math.cos(a)*n);g.stroke();};m(h/12*Math.PI*2,14,6,'#9f3c20');m(h%1*Math.PI*2,22,4,'#252d49');A.clk.needsUpdate=true;}
 function tv(t){const g=A.tv.image.getContext('2d');g.fillStyle='#6fb8e8';g.fillRect(0,0,32,24);g.fillStyle='#88a51b';g.fillRect(0,17,32,7);const o=t*9|0;g.fillStyle='#526b0d';for(let i=0;i<3;i++)g.fillRect((i*13-o%36+72)%36-3,11,4,6);g.fillStyle='#dd5d2d';g.fillRect(12,13-((t*3|0)%3?0:4),4,4);A.tv.needsUpdate=true;}
 
@@ -100,7 +112,7 @@ let ult=null;const PADRAO={t:0,sky:{top:'#6fb8e8',bot:'#cfeaf5',bld:'#7f93b8',li
 const GATO={x:2.25,y:5.7,z:.64},LG=[{p:[2.25,5.7,.64],e:[[3.55,5.6,0],[3.65,4.35,0]]},{p:[4.55,4.35,.03],e:[]},{p:[1.75,2.15,.03],e:[]}];
 function gato(t){const T0=70,i=Math.floor(t/T0),e=t-i*T0,a=LG[(i+2)%3],b=LG[i%3],L=i<1?[b.p]:[a.p,...a.e,...b.e.slice().reverse(),b.p];let n=e*1.15,x,y,z,g=0,anda=false;for(let k=1;k<L.length;k++){const[u,v]=[L[k-1],L[k]],d=Math.hypot(v[0]-u[0],v[1]-u[1]);if(n<d){const f=n/d,alto=Math.abs(v[2]-u[2])>.2;x=u[0]+(v[0]-u[0])*f;y=u[1]+(v[1]-u[1])*f;z=u[2]+(v[2]-u[2])*f+(alto?Math.sin(f*Math.PI)*.35:0);g=Math.atan2(v[1]-u[1],-(v[0]-u[0]));anda=true;break;}n-=d;}
  if(!anda)[x,y,z]=b.p;Object.assign(GATO,{x,y,z});A.cat.visible=!anda;A.gato.visible=anda;const c=anda?A.gato:A.cat;c.position.set(x,z,y);if(anda){c.rotation.y=g;c.userData.pe.forEach((q,k)=>q.rotation.z=Math.sin(t*11+(k===0||k===3?0:Math.PI))*.55);c.userData.r.rotation.x=Math.sin(t*3)*.25;}else c.rotation.y=(i%3)*1.9;}
-function pose(o){ult=o;gato(o.t);const{t,sky,hour}=o,n=Math.max(sky.lit,o.curtain*.45),w=o.who||{};fundador(o.cor);vista(sky,hour);relogio(o.clock);
+function pose(o){ult=o;gato(o.t);const{t,sky,hour}=o,n=Math.max(sky.lit,o.curtain*.45),w=o.who||{};fundador(o.cor);vista(sky,hour,o.t,o.chuva||0);relogio(o.clock);
  hemi.intensity=1.55-n*.62;sol.intensity=1.55*(1-n*.72);A.lamp.intensity=3.2+n*4;A.glow.material.opacity=.7+n*.3;hemi.color.set('#e4e2f0').lerp(new T.Color('#8f9be0'),n*.7);
  A.curt.forEach((c,i)=>{c.scale.x=1+o.curtain*1.62;c.position.x=(i?2.78:.6)+(i?-1:1)*o.curtain*.42;c.rotation.x=Math.sin(t*1.3+i)*.03;});
  const mesa=w.modo==='mesa';A.who.visible=mesa||w.modo==='anda';A.dorm.visible=w.modo==='dorme';A.chair.rotation.y=mesa?0:.5;
