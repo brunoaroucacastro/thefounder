@@ -1,3 +1,9 @@
+# 2.24 · pelada na quadra e samba no coreto
+
+- **Pelada:** durante o dia tem jogo na quadra da escola, com passe, defesa e placar. Fale com alguém do time para receber a bola e chutar.
+- **Samba:** no sábado, a partir das 18h, uma roda com surdo, pandeiro e cavaquinho ocupa o coreto aceso. O som aumenta quando você chega perto.
+- **Rua:** remendos, rachaduras, bueiros e bocas de lobo no asfalto, amarelinha na praça, folhas na calçada, orelhão, caixa de correio, bicicletas e cones.
+
 # 2.23 · histórias entre os vizinhos
 
 - **Téo e Duda:** ele gosta dela e só sabe falar de pneu. Um capítulo por fim de semana, e os seus conselhos decidem o final. Se der certo, o Téo passa a jogar vôlei com ela na praia.
