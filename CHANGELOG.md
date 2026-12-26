@@ -1,3 +1,8 @@
+# 2.28 · jantar em casa
+
+- **Chamar alguém para jantar:** depois das 17h, use a mesa de jantar da sua casa. A pessoa senta com você e dá uma pista do que quer comer. Acertou o prato, a amizade cresce mais. Cada um tem uma história para contar.
+- A sala ganhou mesa com quatro cadeiras, tapete, luminária, fruteira e estante de livros.
+
 # 2.27 · galeria cheia
 
 - As vitrines da Lia e do Zé agora têm coisas dentro, com letreiro em cima.
