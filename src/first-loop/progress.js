@@ -273,7 +273,7 @@ const Progress=(()=>{
   if(ok){s.prog.vitorias=(s.prog.vitorias||0)+1;R.conv[A.cat]=(R.conv[A.cat]||0)+6;rpost(s,publish,k+':aposta',r,A.cat,{headline:d+' pagou a aposta: "A '+(s.company||'concorrência')+' vendeu mesmo"',text:'Eu duvidei em público, então admito em público. '+v+' unidades numa semana. Parabéns.'});news(s,{kind:'fx',icon:'🏆',title:'Você ganhou a aposta',text:'Vendeu '+v+', e a meta era '+A.n+'. '+d+' admitiu no Nexus, e clientes da '+r.name+' estão trocando de marca.'});}
   else{addFx(s,{id:'perdeuaposta',kind:'debuff',icon:'🙃',name:'Perdeu a aposta',eff:'Conversão −5% em toda a empresa',src:d+' contou para todo mundo',mult:.95,weeks:1,scope:'all'});rpost(s,publish,k+':aposta',r,A.cat,{headline:d+' ganhou a aposta e contou para todo mundo',text:'Faltou pouco, '+(s.company||'pessoal')+'. Semana que vem tem mais?'});news(s,{kind:'fx',icon:'🙃',title:'Você perdeu a aposta',text:'Vendeu '+v+', e a meta era '+A.n+'. '+d+' não perdeu a chance de postar.'});}}
  // lembranças que o escritório ganha com o tempo
- const lembrancas=s=>({cao:(s.life?.flags?.caramelo||0)>=2,copas:[100,500,2000].filter(n=>(s.history||[]).filter(h=>h.cycle!==s.cycle).reduce((a,h)=>a+(h.sold||0),0)+(s.sold||0)>=n).length,aposta:s.prog?.vitorias||0,festa:!!s.prog?.office?.festa&&s.prog.office.festa.week===week(s)});
+ const lembrancas=s=>({cao:(s.life?.flags?.caramelo||0)>=2,copas:[100,500,2000].filter(n=>(s.history||[]).filter(h=>h.cycle!==s.cycle).reduce((a,h)=>a+(h.sold||0),0)+(s.sold||0)>=n).length,aposta:s.prog?.vitorias||0,deco:['globo','violao','vitrola','aquario','arcade'].filter(i=>s.life?.flags?.['deco_'+i]),festa:!!s.prog?.office?.festa&&s.prog.office.festa.week===week(s)});
  // estande: você conversa com a fila do concorrente. Acertar o ponto fraco dele leva gente embora.
  function fila(s,axis){const R=s.prog.rivals,r=campanhaNaRua(s);if(!r)throw Error('O estande já foi embora.');if(R.filaWeek===week(s))throw Error('A fila já ouviu você neste fim de semana.');R.filaWeek=week(s);const K=R.k[r.id],ok=r.weak===axis;if(ok){K.weak=K.focus=true;R.conv[r.cat]=(R.conv[r.cat]||0)+5;}else if(!K.wrong.includes(axis))K.wrong.push(axis);s.prog.town.fila=ok;}
  const opcoesFila=s=>{const r=campanhaNaRua(s);if(!r)return[];const K=s.prog.rivals.k[r.id],o=Object.keys(AXIS).filter(a=>a!==r.weak&&!(K.wrong||[]).includes(a)).sort((a,b)=>hash(s.id+a+week(s))-hash(s.id+b+week(s))).slice(0,2);return[r.weak,...o].sort((a,b)=>hash(s.id+b+week(s)+'o')-hash(s.id+a+week(s)+'o'));};
@@ -299,6 +299,7 @@ const Progress=(()=>{
   if(what==='vitrine2'){addFx(s,{id:'vitrine2',kind:'buff',icon:'🪟',name:'Vitrine do Zé e da Lia',eff:'Conversão +4% em toda a empresa',src:'O manequim Gerente usa o seu produto',mult:1.04,weeks:4,scope:'all'});return;}
   if(what==='cumpre'){cumpre(s);return;}
   if(what==='pebolim'){pebolim(s);return;}
+  if(what==='deco'){for(const x of eqp(s))animo(x,5);return;}
   if(what==='apostar'){apostar(s);return;}
   if(what==='tregua'){tregua(s);return;}
   if(what.startsWith('fila:')){fila(s,what.slice(5));return;}

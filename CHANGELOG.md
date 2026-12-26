@@ -1,3 +1,8 @@
+# 2.26 · objetos para o escritório
+
+- A **Casa & Cia**, na galeria, passa a vender objetos para o escritório: globo, violão, vitrola, aquário e fliperama. São duas novidades por semana.
+- Cada compra aparece na sua sala, funcionando: o disco gira, os peixes nadam e a tela do fliperama pisca. A equipe gosta e comenta.
+
 # 2.25 · aniversário no escritório e proposta de concorrente
 
 - **Aniversário:** quem trabalha com você faz aniversário. Se você pagar o bolo (R$ 60), o escritório ganha balões, bandeirinhas e vela acesa naquela semana, e todo mundo se anima.
