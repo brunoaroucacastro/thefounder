@@ -1,3 +1,9 @@
+# 2.21 · chuva de verão e lembranças
+
+- **Chuva de verão:** em alguns dias cai um pé-d'água de duas horas à tarde. O céu escurece, aparecem poças, os guarda-chuvas abrem e a praia esvazia. O Jair troca o mate por guarda-chuva.
+- **Caramelo:** faça carinho nele em dois passeios e ele passa a dormir no seu escritório.
+- **Lembranças no escritório:** copas na estante com 100, 500 e 2.000 unidades vendidas, e um quadro para a primeira aposta que você ganhar.
+
 # 2.20 · conversas no Zap e convites
 
 - **Zap:** toda semana sua mãe ou um vizinho amigo manda mensagem, com três respostas para escolher.
