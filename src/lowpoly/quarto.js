@@ -56,8 +56,8 @@ add(blob(2.98,.42,1.1,1.1),tb(2.68,0,.08,.56,.44,.6,'wood'),tb(2.72,.44,.12,.48,
 // cadeira e fundador
 {const g=group(4.78,0,1.98,blob(0,.05,1.3,1.2,.03),tb(-.32,.44,-.3,.64,.12,.6,'black'),mesh(new T.CylinderGeometry(.05,.05,.36,4),'#505c60',0,.25,0),tb(-.3,.62,.24,.6,.5,.1,'black'));for(let i=0;i<5;i++){const a=i*1.257;g.add(mesh(new T.BoxGeometry(.36,.06,.09),'#252d49',Math.cos(a)*.18,.07,Math.sin(a)*.18,{r:[0,-a,0]}));}S.add(g);A.chair=g;}
 const tom=(c,k)=>'#'+new T.Color(c).multiplyScalar(k).getHexString();
-let quem='';function fundador(k){const id=k.shirt+k.hair+k.skin;if(id===quem)return;quem=id;for(const n of['who','dorm'])if(A[n])A[n].removeFromParent();const f={...k,style:'spike'};
- A.eu=boneco({...f,fone:1});A.who=A.eu.g;CENA.add(A.who);
+let quem='';function fundador(k){const id=k.shirt+k.hair+k.skin+k.trim+k.hood;if(id===quem)return;quem=id;for(const n of['who','dorm'])if(A[n])A[n].removeFromParent();const f={...k,style:'spike'};
+ A.eu=boneco(f);A.who=A.eu.g;CENA.add(A.who);
  const h=cabeca(f,'dorme');h.scale.setScalar(1.05);h.rotation.set(1.35,0,-1.57,'YXZ');A.dorm=group(.66,.86,5.42,h);const c=mesh(new T.SphereGeometry(.5,8,5),'#4f9cb6',1.45,-.28,0,{ao:.3});c.scale.set(2.1,.62,.95);A.dorm.add(c);CENA.add(A.dorm);}
 // planta
 {const g=group(.55,0,.75,blob(.05,.05,1.4,1.3),tb(-.34,0,-.32,.68,.52,.62,'terra',{b:-.12}));A.plant=group(0,.5,0);const lf=paintT(16,32,'#4f8f45',['#45803c','#62a256'],x=>{x.fillStyle='#8cc068';x.fillRect(7,0,2,32);});for(let i=0;i<7;i++){const a=i*.9+.2,q=mesh(new T.ConeGeometry(.2,1.1,4),'#ffffff',Math.sin(a)*.25,.42,Math.cos(a)*.25,{ao:.4,mat:tm(lf)});q.scale.z=.35;q.rotation.order='YXZ';q.rotation.set(Math.cos(a)*.55,0,-Math.sin(a)*.55);A.plant.add(q);}g.add(A.plant);S.add(g);}

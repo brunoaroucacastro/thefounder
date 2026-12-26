@@ -1,3 +1,10 @@
+# 2.12 · andar no quarto e no escritório
+
+- Setas ou WASD andam no quarto e no escritório. ESPAÇO usa o objeto que estiver perto: cofrinho, caixas, mesas, cama. Subir na cadeira senta de volta, e depois de 20 segundos parado o personagem volta sozinho para a mesa.
+- O personagem é o mesmo no quarto, no escritório, na cidade e no vôlei: cabelo, pele e camisa iguais. A roupa comprada na loja aparece em todos os lugares.
+- Clicar nas caixas abre a tela de repor estoque. Antes não abria nada.
+- No escritório, os avisos dizem "No escritório". O aviso de preço em relação ao rival ficou mais curto e não passa mais por cima do número.
+
 # 2.11 · bonecos novos
 
 - Todos os personagens foram refeitos no modelo Equilibrado: quarto, escritório, estágio, cidade, vôlei, banco, conversas e fotos.

@@ -741,7 +741,8 @@ const Town=(()=>{
  function diary(icon,text){R.dayLog.push({icon,text});}
  function go(id,at){if(R.scene.id==='street'&&id!=='street')R.lastStreet={x:R.p.x,y:R.p.y};R.scene=BUILD[id](api.get(),life());const sp=at||R.scene.spawn;R.p={x:sp.x+.5,y:sp.y+.5,path:[],face:1};R.fade=1;R.particles=[];advance(2);save();hud();Amb.scene(id);
   if(!R.seen[id]){R.seen[id]=1;const first={street:'Primeira volta no bairro.',bar:'Conheceu o Bar da Praça.',gallery:'Conheceu a Galeria do Bairro.'}[id];if(first)diary('📍',first);}}
- function pal(){const o=OUTFITS[life().outfit]||OUTFITS.basic;return {shirt:o.shirt,trim:o.trim,hood:o.hood,hair:'#4B3020',skin:'#E8B991',pants:'#4B3020',style:'short',seed:0};}
+ // o mesmo visual vale para o quarto, o escritório e a cidade: cabelo, pele e camisa do fundador, ou a roupa comprada na loja
+ const look=g=>{const f=g?.founder||{},cor=(c,d)=>/^#[0-9a-f]{6}$/i.test(c||'')?c:d,id=g?.life?.outfit,o=OUTFITS[id]||OUTFITS.basic;return {shirt:o===OUTFITS.basic?cor(f.shirt,o.shirt):o.shirt,trim:o.trim,hood:o.hood,hair:cor(f.hair,'#4B3020'),skin:cor(f.skin,'#E8B991'),pants:'#46516F',style:'spike',seed:0};},pal=()=>look(api.get());
  const friend=id=>(life().friends||{})[id]||0;
 
  /* ---------- loja online durante o fim de semana ---------- */
@@ -1615,6 +1616,6 @@ const Town=(()=>{
  document.addEventListener('keydown',e=>{if(!R||R.mini||e.repeat||e.code!=='KeyL'||!window.LightingSystem||R.scene?.id!=='street'||/INPUT|TEXTAREA/.test(document.activeElement?.tagName||''))return;LightingSystem.cycle();});
  const debug={state:()=>R,step:(sec=1)=>{for(let i=0;i<sec*20&&R;i++){R.t+=.05;if(!R.mini)update(.05);}if(R)draw();},click:(cx,cy)=>{if(T3()){const r=cv.getBoundingClientRect(),p=LowPoly.cidadeTela(cx/TT,cy/TT,0);onClick({clientX:r.left+p[0]*r.width,clientY:r.top+p[1]*r.height});return;}const k=R.view,r=cv.getBoundingClientRect();onClick({clientX:r.left+(cx+k.ox)*k.s,clientY:r.top+(cy+k.oy)*k.s});},P,
   poolLevel:k=>{if(k)poolLevel=k;return poolLevel;},poolLevels:()=>POOL_LEVELS,mini:(kind,opp)=>{if(M)miniClose();({pool,volley,claw})[kind](opp||'Téo');},closeMini:()=>miniClose(),M:()=>M,go,bedroomDoor,phone:callMom,openPhone,invite,petCat,waterPlant,setMin:m=>{R.min=m;R.light=light(m);}};
- return {open,close,isOpen:()=>!!R,debug};
+ return {open,close,look,isOpen:()=>!!R,debug};
 })();
 if(typeof module!=='undefined')module.exports=Town;
