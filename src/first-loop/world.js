@@ -278,6 +278,13 @@ const PilotWorld=(()=>{
  const AREA3={product:'#8A6AA5',marketing:'#F49A70',finance:'#7B9718'},HAIR3=['#4B3020','#583926','#C99B4B','#9F3C20','#4B3020'],SKIN3=['#E8B991','#DFA77E','#BB805A','#EFC9A7'];
  function equipe3D(s){const cm=commute(s);return SEATS.map((seat,i)=>{const p=(s.team?.staff||[])[i];if(!p)return null;const h=[...String(p.name||'')].reduce((n,ch)=>n+ch.charCodeAt(0),0),k={shirt:AREA3[p.area]||'#8A6AA5',hair:HAIR3[h%5],skin:SKIN3[h%4],pants:'#46516F',style:['short','long','bun','curly'][h%4]};
   if(cm>0){const e=Math.max(0,Math.min(1,cm*1.15-i*.1));k.fora=e>=.97;if(e>0)k.anda={x:seat.x+(DOOR.x-seat.x)*e,y:seat.y+(DOOR.y-seat.y)*e};}return k;});}
+ // cara do fundador: venda e resposta de cliente na hora; cansaço, dúvida e aperto de vez em quando
+ const FE={e:'',ate:0,pausa:0,sold:null,mid:null};
+ function emoFund(s,t){if(t<FE.pausa-60)FE.ate=FE.pausa=0;const poe=(e,d,p)=>{FE.e=e;FE.ate=t+d;FE.pausa=t+p;},m=s.moment,v=s.sold||0;
+  if(m?.done&&FE.mid!==m.id){FE.mid=m.id;if(m.tone==='good')poe('feliz',3.5,14);else if(m.tone==='bad')poe('triste',3.5,14);}
+  if(FE.sold!=null&&v>FE.sold&&t>FE.pausa)poe('feliz',2.6,14);FE.sold=v;
+  if(t<FE.ate)return FE.e;const h=hourOf(s);if(t%17>4)return 'neutro';
+  return h>=21||h<5?'cansado':(s.cash||0)<0?'medo':DESIGN.includes(s.phase)||RESEARCH.includes(s.phase)||(s.phase==='selling'&&!s.stock)?'pensando':'neutro';}
  function quarto3D(c,s,t,v){if(document.body.classList.contains('town-open'))return;const of=!!s.office;if(DRAWN&&document.body.classList.contains('creator-on'))return;DRAWN=true;
   if(!TELA)TELA=mk(20,13);const [x0,y0]=A(4.175,.6,1.0),tg=TELA[1];tg.setTransform(1,0,0,1,-x0,-(y0-14));screenPx(tg,s,t,v);
   const alvo=ROOM.curtain?1:0;ROOM.cp+=(alvo-ROOM.cp)*.18;if(Math.abs(alvo-ROOM.cp)<.01)ROOM.cp=alvo;
@@ -285,7 +292,7 @@ const PilotWorld=(()=>{
   if(cm>0){const T=wk>=0?BDOOR:of?DOOR:BEDSIDE,h=Math.abs(T.x-DESK.x)>Math.abs(T.y-DESK.y),volta=(sw>=0&&ROOM.sleepBack);who=cm<.97?{modo:'anda',x:DESK.x+(T.x-DESK.x)*cm,y:DESK.y+(T.y-DESK.y)*cm,dir:h?((T.x<DESK.x)!==volta?'left':'right'):volta?'up':'down',move:true}:{modo:of||wk>=0?'fora':'dorme'};}
   else if(sitting)who={modo:'mesa',digita:!ROOM.phone&&(!!s.job||DESIGN.includes(s.phase)||RESEARCH.includes(s.phase)||s.phase==='selling')};
   else{const dx=a.x-(a._px??a.x),dy=a.y-(a._py??a.y);a._px=a.x;a._py=a.y;if(Math.abs(dx)+Math.abs(dy)>.0005)a._dir=Math.abs(dx)>Math.abs(dy)?(dx>0?'right':'left'):(dy>0?'down':'up');who={modo:'anda',x:a.x,y:a.y,dir:a.moving?(a._dir||'down'):(s.crew?'right':'down'),move:!!a.moving,carrega:!!s.crew&&!a.moving};}
-  let n=Math.min(5,Math.ceil((s.stock||0)/25));if(s.crew)n=Math.max(n,Math.ceil(Math.max(0,Math.min(1,(s.crew.elapsed||0)/(s.crew.duration||1)))*4));
+  who.emo=emoFund(s,t);let n=Math.min(5,Math.ceil((s.stock||0)/25));if(s.crew)n=Math.max(n,Math.ceil(Math.max(0,Math.min(1,(s.crew.elapsed||0)/(s.crew.duration||1)))*4));
   const q=s.weekly,h=hourOf(s),clk=q&&q.stage==='work'?8+((q.minute||0)+Math.min(1,(q.elapsed||0)/.4))*10/60:h;
   c.save();c.imageSmoothingEnabled=true;c.clearRect(0,0,width,height);globalThis.LowPoly.quarto(c,width,height,{sala:of?'escritorio':null,equipe:of?equipe3D(s,t):null,estoque:of?stockOf(s):null,t,sky:skyAt(h),hour:h,clock:clk,curtain:ROOM.cp,who,cor:colors(s),caixas:n,phone:ROOM.phone,tela:TELA[0]});
   if(of){c.restore();return;}

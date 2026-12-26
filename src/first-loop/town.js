@@ -100,7 +100,7 @@ const Town=(()=>{
   c.strokeStyle='#9F3C20';c.lineWidth=.9;c.lineCap='round';c.beginPath();c.arc(4.4,-41.3,1.6,.2,Math.PI-.2);c.stroke();c.lineCap='butt';
   c.restore();}
  // retrato grande para o diálogo, em pixel art: o mesmo sprite do bairro visto de perto (20×20 pixels de arte ampliados)
- function portrait(cv2,k,mood){if(globalThis.LowPoly?.retrato){LowPoly.retrato(cv2,k,mood==='happy');return;}const x=cv2.getContext('2d'),W=cv2.width,H=cv2.height,S2=Math.max(1,Math.floor(Math.min(W,H)/20)),[pc,pg]=mkc(20,20),bg=lit(k.shirt||'#8A6AA5',.62);
+ function portrait(cv2,k,mood){if(globalThis.LowPoly?.retrato){LowPoly.retrato(cv2,k,mood==='happy'?'feliz':mood);return;}const x=cv2.getContext('2d'),W=cv2.width,H=cv2.height,S2=Math.max(1,Math.floor(Math.min(W,H)/20)),[pc,pg]=mkc(20,20),bg=lit(k.shirt||'#8A6AA5',.62);
   F(0,0,20,20,bg,pg);for(let y=0;y<20;y+=4)for(let xx=(y/4)%2*2;xx<20;xx+=4)F(xx,y,1,1,lit(bg,.35),pg);F(0,17,20,3,lit(k.shirt||'#8A6AA5',.35),pg);
   pg.drawImage(charSprite(k,'down',0),1,2);if(mood==='happy')for(const [a2,b,w] of [[14,2,1],[16,2,1],[13,3,5],[14,4,3],[15,5,1]])F(a2,b,w,1,'#E36C3E',pg);
   x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,W,H);x.imageSmoothingEnabled=false;x.drawImage(pc,0,0,20*S2,20*S2);}
@@ -879,7 +879,7 @@ const Town=(()=>{
   lia:[{game:'hang',place:'street',label:'pipoca na praça',until:20*60}],ze:[{game:'hang',place:'bar',label:'um café no bar',until:20*60}],ro:[{game:'hang',place:'bar',label:'uma prosa no balcão'}]};
  function invite(id){if(R.plan){say('','Você já combinou '+R.plan.label+' com '+PEOPLE[R.plan.who].name+' às '+hhmm(R.plan.at)+'.',null,{name:'Celular'});return;}
   const slots=[];for(const o of INVITES[id]||[])for(const at of [Math.ceil((R.min+60)/30)*30,Math.ceil((R.min+120)/30)*30])if(at<=22*60&&(!o.from||at>=o.from)&&(!o.until||at<=o.until))slots.push({...o,at});
-  if(!slots.length){say(id,'Hoje já não dá mais, foi mal! Me chama amanhã?');advance(5);return;}
+  if(!slots.length){say(id,'Hoje já não dá mais, foi mal! Me chama amanhã?',null,{mood:'triste'});advance(5);return;}
   menu(id,[...slots.slice(0,4).map(s=>({t:'📅 '+s.label[0].toUpperCase()+s.label.slice(1)+' às '+hhmm(s.at),fn:()=>{R.plan={who:id,...s};save();advance(5);Amb.pop();say(id,'Fechado! Te encontro '+(s.place==='bar'?'no bar':s.game==='volley'?'na praia':'na praça')+' às '+hhmm(s.at)+'.',null,{mood:'happy'});}})),{t:'Deixa pra outra hora'}],'Oi! O que você tá pensando?');}
  function keepPlan(n){const pl=R.plan;R.plan=null;const k=friend(n.id);save({friends:{[n.id]:k+2}});diary('⭐','Cumpriu o combinado: '+pl.label+' com '+PEOPLE[n.id].name+'.');emote(n,'♥');Amb.heart();
   if(pl.game==='volley')volley(PEOPLE[n.id].name);else if(pl.game==='pool')pool(PEOPLE[n.id].name);else{advance(45);say(n.id,{duda:'Nossa, nem vi a hora passar. Valeu por ter vindo, viu? Semana que vem tem de novo?',teo:'Pipoca e praça. Programa de rico, só que barato. Valeu, parceiro!',lia:'Obrigada pelo convite! Faz tempo que eu não parava pra ver o movimento.',ze:'O café tava fraco, mas o papo foi bom. Na próxima eu pago.',ro:'Do lado de cá do balcão a conversa é outra, né? Volta sempre.'}[n.id]||'Valeu!',null,{mood:'happy'});}}
@@ -887,7 +887,7 @@ const Town=(()=>{
    R.phoneBadge=true;hud();toast('📱 '+PEOPLE[pl.who].name+': "Te esperei... tudo bem, fica pra próxima."');}
   else if(!R.plan.warned&&R.min>=R.plan.at-30){R.plan.warned=true;toast('📅 Daqui a pouco: '+R.plan.label+' com '+PEOPLE[R.plan.who].name+' às '+hhmm(R.plan.at)+'.');}}
  function callMom(){const L=life(),F=L.flags||{};advance(10);
-  if(F.momMissed){dialog('','Oi, meu bem. Domingo passado eu fiz lasanha e fiquei te esperando... Tudo bem, eu sei que a empresa toma tempo. Só me avisa da próxima vez, tá?',[{t:'Desculpa, mãe. Vou avisar.',fn:()=>save({flags:{momMissed:false,momHurt:(F.momHurt||0)+1}})}],{name:'Mãe',col:'#D6534F',k:MOM});return;}
+  if(F.momMissed){dialog('','Oi, meu bem. Domingo passado eu fiz lasanha e fiquei te esperando... Tudo bem, eu sei que a empresa toma tempo. Só me avisa da próxima vez, tá?',[{t:'Desculpa, mãe. Vou avisar.',fn:()=>save({flags:{momMissed:false,momHurt:(F.momHurt||0)+1}})}],{name:'Mãe',col:'#D6534F',k:MOM,mood:'triste'});return;}
   if(R.day==='sat'&&!F.momLunch){dialog('','Oi, meu bem! Tá comendo direito? Amanhã vou fazer aquele almoço de domingo. Vem?',[{t:'Vou sim!',fn:()=>{save({flags:{momLunch:'yes'}});diary('📞','Combinou o almoço de domingo com a mãe.');toast('Almoço com a mãe marcado para domingo.');}},{t:'Esse domingo não vai dar.',fn:()=>{save({flags:{momLunch:'no'}});say('','Tudo bem, a gente remarca. Não esquece de descansar.',null,{name:'Mãe',col:'#D6534F',k:MOM});}},{t:'Ainda não sei.'}],{name:'Mãe',col:'#D6534F',k:MOM});return;}
   const lines=F.momLunch==='yes'?['Te espero amanhã, hein! Vou fazer lasanha.']:['Oi, meu bem! Só liguei pra ouvir sua voz. Se cuida.','Vi uma reportagem sobre empresas novas e lembrei de você. Tô orgulhosa, sabia?','Sua tia mandou beijo. Disse que viu seu produto na internet!'];
   dialog('',lines[Math.floor(Math.random()*lines.length)],[{t:'Beijo, mãe.',fn:()=>diary('📞','Ligou para a mãe.')}],{name:'Mãe',col:'#D6534F',k:MOM});}
@@ -1058,13 +1058,14 @@ const Town=(()=>{
   LUZ.pass(g,lw,lh,n,wm,mask);}
  /* 2.04 · quadro low poly: o desenho vem de lowpoly.js e os textos ficam nítidos por cima */
  const T3=()=>globalThis.LowPoly&&LowPoly.cidade;
+ const EMO3={'♥':'encantado','♪':'feliz'},emo3=n=>n.emoteT>0?EMO3[n.emote]:R.plan&&R.plan.who===n.id&&R.plan.place===R.scene.id&&R.min>R.plan.at+30?'triste':undefined;
  function draw3D(){const S=R.scene,L=lightRaw(R.min),dpr=window.devicePixelRatio||1,q=Math.min(1.5,dpr),W=cv.clientWidth,H=cv.clientHeight,w=Math.round(W*q),h=Math.round(H*q);if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h;}const real=cv.getContext('2d');R.labels=[];
   const tl=(x,y,z)=>{const p=LowPoly.cidadeTela(x,y,z);return [p[0]*W,p[1]*H];},alto=S.indoor?2.15:1.65,gente=S.npcs.filter(present);
   let bola=null;if(S.id==='street'&&R.min<19*60){const b=(R.t*.9)%2,f=b<1?b:2-b;bola=[8.2+f*3.4,Math.sin(f*Math.PI)*1.9+1,43.6+f*.9];}
   LowPoly.cidade(real,w,h,{S,perto:perto3(),yaw:R.yaw??Math.PI,dt:R.dt||.016,mapa:S.id==='street'?cityData():null,pecas:S.pecas,icones:[CICONS,CIPAL],vida:life(),roupas:Object.values(OUTFITS),min:R.min,t:R.t,night:L.night,dusk:L.dusk,sky:L.sky,tvOn:!!R.tvOn,coffee:R.coffee,cars:S.cars,pigeons:S.pigeons,cat:S.cat,bola,
-   p:{k:pal(),x:R.p.x,y:R.p.y,dir:facing(R.p,R.p.x,R.p.y,false),move:R.p.walk},npcs:gente.map(n=>({id:n.id,k:n.k,x:n.x,y:n.y,dir:n.sit?'down':facing(n,n.x,n.y,true),move:!!n.walking,sit:!!n.sit,fase:n.k.seed||0,escala:/^kid/.test(n.id)?.78:1}))});
+   p:{k:pal(),x:R.p.x,y:R.p.y,dir:facing(R.p,R.p.x,R.p.y,false),move:R.p.walk,emo:gente.some(n=>n.emoteT>0&&n.emote==='♥')?'feliz':R.min>=22*60&&R.t%17<4?'cansado':undefined},npcs:gente.map(n=>({id:n.id,k:n.k,x:n.x,y:n.y,dir:n.sit?'down':facing(n,n.x,n.y,true),move:!!n.walking,sit:!!n.sit,emo:emo3(n),fase:n.k.seed||0,escala:/^kid/.test(n.id)?.78:1}))});
   real.setTransform(q,0,0,q,0,0);const lb=(x,y,z,o)=>{const p=tl(x,y,z);R.labels.push({...o,x:p[0],y:p[1]+(o.dy||0)});};
-  for(const n of gente){if(n.emoteT>0)lb(n.x,n.y,alto,{emoji:n.emote,size:18,a:Math.min(1,n.emoteT),dy:-10-(2.2-n.emoteT)*14});else if(R.plan&&R.plan.who===n.id&&R.plan.place===S.id)lb(n.x,n.y,alto,{emoji:'⭐',size:16,a:1,dy:-12+Math.sin(R.t*4)*4});if(R.hover?.npc===n&&n.name)lb(n.x,n.y,alto,{seta:1,dy:-8});}
+  for(const n of gente){if(n.emoteT>0&&EMO3[n.emote]);else if(n.emoteT>0)lb(n.x,n.y,alto,{emoji:n.emote,size:18,a:Math.min(1,n.emoteT),dy:-10-(2.2-n.emoteT)*14});else if(R.plan&&R.plan.who===n.id&&R.plan.place===S.id)lb(n.x,n.y,alto,{emoji:'⭐',size:16,a:1,dy:-12+Math.sin(R.t*4)*4});if(R.hover?.npc===n&&n.name)lb(n.x,n.y,alto,{seta:1,dy:-8});}
   if(S.cat&&R.hover?.cat)lb(S.cat.x,S.cat.y,.9,{seta:1});
   if(R.hover?.hot){const h2=R.hover.hot;lb(h2.x+h2.w/2,h2.y+h2.d/2,h2.h+.35,{seta:1});}
   for(const p of R.particles){const [x,y]=tl(p.x,p.y,p.z),a=Math.min(1,p.life);if(p.kind==='leaf'){real.save();real.globalAlpha=a;real.translate(x,y);real.rotate(p.rot);real.fillStyle=p.col;real.fillRect(-4,-2,8,4);real.restore();}else if(p.kind==='note')R.labels.push({emoji:'♪',x:x+Math.sin(p.life*5)*8,y,size:16,a});else if(p.kind==='heart')R.labels.push({emoji:'❤️',x,y:y-26,size:16,a});}

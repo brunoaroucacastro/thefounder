@@ -2,7 +2,7 @@
 import {T,mesh,box,group,ball,tex,U} from './cena.js';
 import {tb,paintT,tm,basic,blob,snap,snapR,cam3,poe} from './quarto.js';
 import {cb,cl,bl,boneco,cabeca,planta} from './salas.js';
-const GER={shirt:'#f3e3bd',hair:'#929c9d',skin:'#c99468',pants:'#2d3653',gravata:'#252d49',style:'liso'};
+const GER={shirt:'#f3e3bd',hair:'#929c9d',skin:'#c99468',pants:'#2d3653',gravata:'#252d49',style:'short',colete:'#3f6b52',oculos:1,bigode:1,velho:1,longa:1};
 let B=null;
 function sala(){const S=new T.Scene();S.background=new T.Color('#2a1c20');
  const p1=paintT(64,64,'#d9b98a',['#cfae7f','#e2c596']),p2=paintT(32,32,'#3f6b52',['#38614a','#47755b'],g=>{g.fillStyle='#2c4f3c';g.fillRect(0,0,2,32);g.fillStyle='#5c8a6d';g.fillRect(2,0,1,32);});p1.repeat.set(12,4);p2.repeat.set(24,2);
@@ -23,18 +23,14 @@ function sala(){const S=new T.Scene();S.background=new T.Color('#2a1c20');
  // plaquinha, papéis e caneca
  S.add(cb(-.5,.94,.62,1,.2,.1,'#8a5232'),cb(-.44,.97,.715,.88,.13,.02,'#ffd866',{ao:0}));for(let i=0;i<5;i++){const q=cb(-.36,0,-.24,.72,.035,.5,i%2?'#fff5df':'#eadfc3',{ao:0}),k=group(1.75,.94+i*.036,.85,q);k.rotation.y=(i%3-1)*.09;S.add(k);}S.add(cl(1.1,.94,.72,.1,.085,.2,8,'#dd5d2d'));
  S.add(new T.HemisphereLight('#fff2dd','#a07a66',1.55));const d=new T.DirectionalLight('#ffdfa8',1.5);d.position.set(-3,5,5);S.add(d);
- const b=boneco(GER,false);b.g.position.set(0,.16,.02);S.add(b.g);
- // rosto do gerente: queixo, costeletas, bigode, sobrancelha e óculos de aro fino
- const hd=b.g.children[b.g.children.length-1].children.find(o=>o.isGroup&&o.children.length>4),ar1='#3a2c30',G='#b9c0c2';hd.add(cb(-.19,-.31,-.24,.38,.2,.36,GER.skin,{b:-.06}),cb(-.16,-.125,-.37,.32,.07,.08,G,{ao:0}),box(-.05,-.055,-.385,.1,.1,.09,'#b98056',{ao:0}));for(const s of[-1,1]){hd.add(cb(s*.29-.04,-.12,-.16,.08,.26,.2,GER.hair),box(s*.12-.075,.1,-.355,.15,.035,.05,G,{ao:0}));const x=s*.125;hd.add(box(x-.095,.065,-.37,.19,.02,.02,ar1,{ao:0}),box(x-.095,-.065,-.37,.19,.02,.02,ar1,{ao:0}),box(x-.095,-.065,-.37,.02,.15,.02,ar1,{ao:0}),box(x+.075,-.065,-.37,.02,.15,.02,ar1,{ao:0}));}hd.add(box(-.03,.02,-.37,.06,.02,.02,ar1,{ao:0}));
- // colete verde com botões
- const tr=b.g.children[b.g.children.length-1];for(const s of[-1,1])tr.add(cb(s*.16-.1,.6,-.262,.2,.6,.06,'#3f6b52',{ao:.1}));for(let i=0;i<3;i++)tr.add(box(.085,.64+i*.14,-.275,.03,.03,.02,'#f4ab2d',{ao:0}));
- const nt=tex(128,24,(g,w,h)=>{g.fillStyle='#ffd866';g.fillRect(0,0,w,h);g.fillStyle='#4b3020';g.font='13px Oficina,monospace';g.textAlign='center';g.textBaseline='middle';g.fillText('GERENTE',w/2,h/2+1);}),nm=new T.Mesh(new T.PlaneGeometry(.88,.165),basic(nt));nm.position.set(0,1.045,.74);S.add(nm);const cam=new T.PerspectiveCamera(36,2,.1,40);return {S,b,hd,cam,x:null};}
+ const b=boneco(GER,false);b.g.position.set(0,.34,.02);S.add(b.g);
+ const nt=tex(128,24,(g,w,h)=>{g.fillStyle='#ffd866';g.fillRect(0,0,w,h);g.fillStyle='#4b3020';g.font='13px Oficina,monospace';g.textAlign='center';g.textBaseline='middle';g.fillText('GERENTE',w/2,h/2+1);}),nm=new T.Mesh(new T.PlaneGeometry(.88,.165),basic(nt));nm.position.set(0,1.045,.74);S.add(nm);const cam=new T.PerspectiveCamera(36,2,.1,40);return {S,b,cam,x:null};}
 const EV=[[-1.42,2.12,5.15,-1.42,1.18],[0,2.5,4.75,0,1.02]];
 // desenha direto na tela do banco; modo 0 = formulário, 1 = negociação
-function banco(t,modo,fala,feliz){if(!B){B=sala();B.cv=document.createElement('canvas');B.cv.id='bk-cv';B.r=new T.WebGLRenderer({canvas:B.cv,antialias:true});B.r.setPixelRatio(1);}
+function banco(t,modo,fala,emo){if(!B){B=sala();B.cv=document.createElement('canvas');B.cv.id='bk-cv';B.r=new T.WebGLRenderer({canvas:B.cv,antialias:true});B.r.setPixelRatio(1);}
  const w=innerWidth,h=innerHeight;if(B.w!==w||B.h!==h){B.w=w;B.h=h;B.r.setSize(w,h,false);B.cam.aspect=w/h;}
  const e=EV[modo],k=B.x==null?1:.16;B.x=B.x||[...e];B.x.forEach((v,i)=>B.x[i]+=(e[i]-v)*k);const c=B.cam;c.position.set(B.x[0],B.x[1],B.x[2]);c.lookAt(B.x[3],B.x[4],.6);c.updateProjectionMatrix();
- B.b.pose({dir:'down',t,fala,modo:'senta',lift:fala?Math.abs(Math.sin(t*8))*.025:0});B.b.g.rotation.y=Math.PI+(modo?0:.12);B.hd.rotation.x=.02+(fala?Math.sin(t*9)*.05:Math.sin(t*1.3)*.015);if(feliz)B.b.g.position.y=.16+Math.abs(Math.sin(t*5))*.04;else B.b.g.position.y=.16;
+ B.b.pose({giro:Math.PI+(modo?0:.12),t,fala,modo:'senta',emo,simbolo:.7,baixa:.28,lado:.16,lift:emo==='feliz'||emo==='encantado'?Math.abs(Math.sin(t*5))*.03:0});
  U.ps.value=1;U.res.value.set(w/2,h/2);B.r.render(B.S,c);return B.cv;}
 /* ===== peças do painel ===== */
 const cil=(r,h,n,c,x=0,y=0,z=0)=>mesh(new T.CylinderGeometry(r,r,h,n).rotateX(Math.PI/2),c,x,y,z,{ao:.15});
@@ -45,7 +41,7 @@ const desperta=()=>{const g=group(0,0,0,cb(-1.55,-.78,-.6,3.1,1.4,1.05,'#dd5d2d'
 const co=()=>{const s=new T.Shape([[0,-.95],[-.95,.1],[-.95,.55],[-.6,.85],[-.25,.85],[0,.55],[.25,.85],[.6,.85],[.95,.55],[.95,.1]].map(p=>new T.Vector2(...p)));return mesh(new T.ExtrudeGeometry(s,{depth:.4,bevelEnabled:true,bevelSize:.1,bevelThickness:.12,bevelSegments:1}),'#e2453f',0,0,-.2,{ao:.35});};
 const PECAS=[['h-caixa',()=>fita([registra(0),registra(1)],208,132,cam3(24,0,.55,5.4,208/132,0))],['h-hora',()=>fita([desperta()],156,96,cam3(24,0,.75,5.4,156/96,0))],
  ['h-coracao',()=>gira(12,k=>{const g=group(0,0,0,co());g.scale.setScalar(.9);g.rotation.y=Math.sin(k*Math.PI*2)*.6;return g;})],
- ['h-pessoa',()=>gira(12,k=>{const h=cabeca({skin:'#e8b991',hair:'#4b3020',style:'short'});h.scale.setScalar(2.1);h.position.y=.02;const g=group(0,-.1,0,h);g.rotation.y=Math.PI+Math.sin(k*Math.PI*2)*.5;return g;})],
+ ['h-pessoa',()=>gira(12,k=>{const h=cabeca({skin:'#e8b991',hair:'#4b3020',style:'short'});h.scale.setScalar(2.5);h.position.y=.02;const g=group(0,-.1,0,h);g.rotation.y=Math.PI+Math.sin(k*Math.PI*2)*.5;return g;})],
  ['h-cel',()=>{const g=group(0,0,0,cb(-.5,-.9,-.1,1,1.8,.2,'#3a4668'),cb(-.4,-.66,.1,.8,1.36,.03,'#8fd6f5'),box(-.1,-.84,.1,.2,.1,.03,'#fff5df',{ao:0}));g.rotation.set(-.1,-.35,-.12);return snap(g,128,128,cam3(24,0,.5,5.4,1,0));}],
  ['h-tabua',()=>snap(group(0,.1,0,tb(-5.3,-.35,-1.2,10.6,.42,2,'wood',{k:.8}),tb(-4.4,-.95,-1.1,.4,.62,1.5,'dark'),tb(4,-.95,-1.1,.4,.62,1.5,'dark')),500,92,cam3(24,0,1.1,4.9,250/46,0))],
  ['h-aviao',()=>{const f=(p,c)=>{const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(p.flat(),3));g.computeVertexNormals();return new T.Mesh(g,new T.MeshLambertMaterial({color:c,side:T.DoubleSide,flatShading:true}));},n=[0,0,-1.3],g=group(0,0,0,f([n,[-1,.18,.9],[-.12,.05,.9]],'#fff5df'),f([n,[.12,.05,.9],[1,.18,.9]],'#fffdf5'),f([n,[-.12,.05,.9],[0,-.42,.9]],'#d6c69c'),f([n,[0,-.42,.9],[.12,.05,.9]],'#c9b88c'));g.rotation.set(.55,-.75,-.2);return snap(g,160,128,cam3(24,0,1.6,5.2,1.25,0));}],

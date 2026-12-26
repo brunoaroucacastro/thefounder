@@ -1,5 +1,6 @@
 // Pessoas, escritório e sala da Atlas em low poly, no mesmo material do quarto.
 import {T,mat,mesh,box,cyl,ball,group,tex,headphones,rng,MD} from './cena.js';
+import {cabeca,boneco} from './gente.js';export {cabeca,boneco};
 import {tb,paintT,woodT,TX,tm,mt,basic,blob,pl,tom,A,SALAS,glowT,hemiSol} from './quarto.js';
 
 // parede e objeto pintados com um ruído neutro; a cor vem dos vértices
@@ -10,28 +11,7 @@ export const bl=(x,y,z,r,c,s,o={})=>{const m=mesh(new T.SphereGeometry(r,o.a||7,
 export const GIRO={up:0,down:Math.PI,left:Math.PI/2,right:-Math.PI/2};
 
 /* ---------- pessoas ---------- */
-export function cabeca(k){const h=new T.Group(),st=k.style||'short',M=mt('liso'),lt=tom(k.hair,1.3);
- h.add(bl(0,0,0,.31,k.skin));
- const capa=(c,y=.03,z=.035,r=.36,x=.3)=>mesh(new T.SphereGeometry(r,7,5,0,6.2832,0,1.85),c,0,y,z,{mat:capaM,ao:.3,r:[x,0,0]});
- if(st==='bald')h.add(mesh(new T.SphereGeometry(.335,7,3,0,6.2832,1.1,.75),k.hair,0,0,.05,{mat:capaM,ao:.2,r:[.45,0,0]}));
- else h.add(capa(k.hair));
- if(st==='short')for(let i=0;i<5;i++)h.add(mesh(new T.ConeGeometry(.12,.24,3),lt,[-.2,.18,0,-.1,.12][i],[.3,.3,.36,.12,.16][i],[-.05,0,.12,.33,.32][i],{r:[[.2,.3,.3,1.9,2][i],0,[.4,-.4,0,.1,-.1][i]],ao:0}));
- if(st==='bun')h.add(bl(0,.36,.2,.15,lt));
- if(st==='curly')for(const[x,y,z]of[[-.24,.22,0],[.24,.22,0],[0,.36,.02],[-.28,.02,.14],[.28,.02,.14],[0,.16,.32],[-.12,.32,-.14],[.14,.32,-.12]])h.add(mesh(new T.IcosahedronGeometry(.15,0),k.hair,x,y,z,{mat:M,ao:.3}));
- if(st==='long'){h.add(tb(-.32,-.42,.08,.64,.5,.26,'liso',{c:k.hair,b:-.08}));for(const s of[-1,1])h.add(box(s*.29-.05,-.3,-.12,.1,.42,.22,k.hair));}
- if(st==='cap'){h.add(mesh(new T.SphereGeometry(.39,7,4,0,6.2832,0,1.35),k.cap||'#e36c3e',0,.07,.02,{mat:capaM,ao:.2}),cb(-.2,.13,-.62,.4,.05,.34,tom(k.cap||'#e36c3e',.75)));}
- for(const x of[-1,1])h.add(box(x*.11-.03,-.02,-.32,.06,.09,.04,'#2d2333',{ao:0}));h.add(box(-.05,-.14,-.315,.1,.025,.03,'#a05a48',{ao:0}));
- if(k.oculos)h.add(box(-.2,-.04,-.35,.16,.13,.03,'#3f4c3a',{ao:0}),box(.04,-.04,-.35,.16,.13,.03,'#3f4c3a',{ao:0}),box(-.17,-.01,-.36,.1,.07,.03,'#d5e6ee',{ao:0}),box(.07,-.01,-.36,.1,.07,.03,'#d5e6ee',{ao:0}));
- if(k.fone){const hp=headphones('#252d49','#f4ab2d');hp.scale.setScalar(.6);h.add(hp);}return h;}
-const capaM=tm(TX.liso,{side:T.DoubleSide});
-// boneco inteiro; pose(p) recebe {dir,move,t,modo:'anda'|'senta'|'digita',lift}
-export function boneco(k,sombra=true){const g=new T.Group(),b=new T.Group(),sd=tom(k.shirt,.88),jeans=k.pants||'#46516f';if(sombra)g.add(blob(0,0,1.1,1,.02));
- b.add(cb(-.27,.56,-.2,.54,.76,.4,k.shirt,{b:.1}),cl(0,1.31,0,.09,.1,.14,5,k.skin));const h=cabeca(k);h.position.y=1.72;b.add(h);
- if(k.apron)b.add(cb(-.2,.5,-.235,.4,.62,.05,k.apron));if(k.trim)b.add(cb(-.035,.58,-.225,.07,.7,.05,k.trim));if(k.hood)b.add(cb(-.24,1.22,.02,.48,.18,.24,sd));if(k.gravata)b.add(cb(-.045,.8,-.235,.09,.44,.05,k.gravata));
- const arms=[-1,1].map(x=>{const a=group(x*.32,1.22,0,cb(-.085,-.38,-.09,.17,.42,.18,sd),cb(-.055,-.64,-.06,.11,.28,.12,k.skin));b.add(a);return a;}),legs=[-1,1].map(x=>{const l=group(x*.13,.68,0,cb(-.09,-.62,-.1,.18,.62,.2,jeans),cb(-.09,-.7,-.18,.18,.1,.3,k.shoes||'#252d49'));g.add(l);return l;});g.add(b);
- return {g,pose(p){const t=p.t||0,sen=p.modo==='senta'||p.modo==='digita',f=p.move?Math.sin(t*11)*.55:0;g.rotation.y=GIRO[p.dir]||0;b.position.y=(sen?-.12:.03)+(p.move?Math.abs(Math.sin(t*11))*.05:Math.sin(t*2)*.008)+(p.lift||0);
-  legs.forEach((l,i)=>{l.position.y=sen?.56:.72;l.rotation.x=sen?1.45:(i?f:-f);});arms.forEach((a,i)=>{a.rotation.x=p.modo==='digita'?1.15+Math.max(0,Math.sin(t*11+i*2.4))*.1:p.modo==='senta'?.6:p.bracos?p.bracos:p.carrega?1:(i?-f:f);a.rotation.z=p.modo==='digita'?(i?-.2:.2):0;});h.rotation.x=(p.dir==='down'?.3:0)+(p.fala?Math.sin(t*9)*.05:p.modo==='digita'?-.1:0);}};}
-const PB={};export function quem(k,n=0){const id=[k.shirt,k.hair,k.skin,k.pants,k.style,k.cap,k.apron,k.trim,k.hood,n].join();return PB[id]||(PB[id]=boneco(k));}
+const PB={};export function quem(k,n=0){const id=[k.shirt,k.hair,k.skin,k.pants,k.style,k.cap,k.apron,k.trim,k.hood,k.oculos,n].join();return PB[id]||(PB[id]=boneco(k));}
 export const cadeira=(c='#2b3145')=>{const g=group(0,0,0,blob(0,.05,1.3,1.2,.03),cb(-.32,.44,-.3,.64,.12,.6,c),cyl(0,.07,0,.05,.05,.36,4,'#505c60'),cb(-.3,.62,.24,.6,.5,.1,c));for(let i=0;i<5;i++){const a=i*1.257;g.add(mesh(new T.BoxGeometry(.36,.06,.09),'#252d49',Math.cos(a)*.18,.07,Math.sin(a)*.18,{r:[0,-a,0]}));}return g;};
 const folha=paintT(16,32,'#4f8f45',['#45803c','#62a256'],x=>{x.fillStyle='#8cc068';x.fillRect(7,0,2,32);});
 export function planta(x,z,pot='#f3e3bd',s=1,n=7){const g=group(x,0,z,blob(.05,.05,1.4,1.3),cb(-.3,0,-.28,.6,.46,.56,pot,{b:-.12}),cb(-.26,.44,-.24,.52,.03,.48,'#4b3020')),m=tm(folha);for(let i=0;i<n;i++){const a=i*6.283/n+.2,q=mesh(new T.ConeGeometry(.2,1.1,4),'#ffffff',Math.sin(a)*.25,.9,Math.cos(a)*.25,{ao:.4,mat:m});q.scale.z=.35;q.rotation.order='YXZ';q.rotation.set(Math.cos(a)*.55,0,-Math.sin(a)*.55);g.add(q);}g.scale.setScalar(s);return g;}

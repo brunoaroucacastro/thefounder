@@ -1,3 +1,10 @@
+# 2.11 · bonecos novos
+
+- Todos os personagens foram refeitos no modelo Equilibrado: quarto, escritório, estágio, cidade, vôlei, banco, conversas e fotos.
+- Todo mundo anda no passo PS1 travado. No vôlei, o pulo usa a pose do mesmo estilo.
+- Emoções discretas com símbolo em cima da cabeça. O cliente fica feliz ou bravo com a sua resposta. O gerente pensa, comemora ou lamenta. Na cidade, quem conversa com você mostra coração ou estrela.
+- O fundador fica feliz quando vende, cansado à noite, pensativo quando planeja ou fica sem estoque e com medo quando o caixa está negativo.
+
 # 2.10 · painel menor, prateleira de produtos e pedidos em conversa
 
 - Caixa registradora, calendário e despertador menores.
