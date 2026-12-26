@@ -4060,6 +4060,11 @@ body.ot-on #cr-back,body.ot-on #cr-quit,body.ot-on #cr-return{display:none!impor
 #ot-arrow.lado{transform:rotate(90deg);animation-name:otBounceLado}
 @keyframes otBounceLado{to{translate:6px 0}}
 #ot-arrow[hidden]{display:none}
+:is(#town,#hud2) canvas.ph-av{width:48px;height:48px;image-rendering:pixelated;background:var(--p-creme-2)}:is(#town,#hud2) .ph-row{grid-template-columns:48px 1fr auto}
+:is(#town,#hud2) .ph-tabs button{padding:8px 2px;font-size:11px;white-space:nowrap}
+:is(#town,#hud2) .ph-shop{padding:22px 10px}:is(#town,#hud2) .ph-shop>b{font-size:34px;margin:6px 0}:is(#town,#hud2) .ph-est{border-top:2px solid var(--p-creme-2);padding-top:14px;margin-top:16px!important}:is(#town,#hud2) .ph-est b{display:inline;font-size:16px;color:var(--p-noite-3)}
+canvas.ph-zi{image-rendering:pixelated;padding:0}
+#hud2 #tw-phone-ui{justify-items:stretch!important}#hud2 #tw-phone-ui .ph{width:100%!important;max-width:none!important;justify-self:stretch!important;box-sizing:border-box}
 /* 2.50 · gosto de cada um */
 .tm-gosto{display:block;font-size:13px;font-weight:400;opacity:.75;margin-top:2px}
 /* 2.49 · dardos */

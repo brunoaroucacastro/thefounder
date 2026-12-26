@@ -1,3 +1,8 @@
+# 2.51 · rostos no celular
+
+- Os contatos do celular e as conversas do Zap mostram o rosto de cada pessoa, inclusive dos donos das concorrentes.
+- A aba Loja da cidade ficou mais simples: vendas do fim de semana e estoque.
+
 # 2.50 · a equipe de folga
 
 - No fim de semana, quem trabalha com você aparece na cidade: no sebo, na areia, no píer, com o Caramelo ou no samba.

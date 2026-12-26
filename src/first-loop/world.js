@@ -554,6 +554,6 @@ function decorHit(x,y){if(L3){const em=(a,b)=>{const p=P(...a),q=P(...b);return 
  let EST=null;
  function setEstagio(o){EST=o||null;}
  function boss(c,t,talk){if(globalThis.LowPoly){globalThis.LowPoly.chefe(c,t,talk);return;}const [k,g]=mk(20,30);g.imageSmoothingEnabled=false;const lift=talk&&Math.floor(t*5)%2?1:0;O(g,10,28,7,2,'rgba(32,22,44,.3)');g.drawImage(charSprite(ES_K.boss,'left',0,false),1,3-lift);F(g,8,15-lift,1,5,'#9F3C20');F(g,8,15-lift,2,1,'#9F3C20');F(g,6,9-lift,3,1,'#3F4C3A');F(g,6,10-lift,1,1,'#3F4C3A');const W=c.canvas.width,H=c.canvas.height;c.imageSmoothingEnabled=false;c.clearRect(0,0,W,H);const sc=Math.floor(Math.min(W/20,H/30));c.drawImage(k,Math.round((W-20*sc)/2),H-30*sc,20*sc,30*sc);}
- return {width,height,render,actors,headphones:gadget,project:P,hit,spots:SPOTS,estagio,estagioHit,estagioHead,setEstagio,boss,fichaEq,jogo:()=>{JOGO=performance.now()/1000+14;FALA.prox=0;},room:ROOM,usaEm,lowPoly:()=>L3&&!SALA3};
+ return {width,height,render,actors,headphones:gadget,project:P,hit,spots:SPOTS,estagio,estagioHit,estagioHead,setEstagio,boss,fichaEq,rostos:VIZ,jogo:()=>{JOGO=performance.now()/1000+14;FALA.prox=0;},room:ROOM,usaEm,lowPoly:()=>L3&&!SALA3};
 })();
 if(typeof module!=='undefined')module.exports=PilotWorld;
