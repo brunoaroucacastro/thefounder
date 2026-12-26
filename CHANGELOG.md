@@ -1,3 +1,11 @@
+# 2.13 · Prédios Copacabana
+
+- Os 14 prédios, a igreja e o shopping agora são no estilo Copacabana dos anos 60: varandas em onda, quebra-sol, cobogó, marquise de concreto e painel de azulejo.
+- Paredes, telhados e pisos ganharam textura em pixel: pastilha, granilite, tábua do concreto, veio da madeira, reboco com trinca e escorrido de chuva.
+- As janelas têm cortina, veneziana ou alguém morando, e parte delas acende à noite.
+- Portas, placas e caminhos continuam nos mesmos lugares.
+- Saíram do jogo os prédios antigos em 3D, os desenhos deles em pixel 2D e o quarto de amostra que não era mais usado.
+
 # 2.12 · andar no quarto e no escritório
 
 - Setas ou WASD andam no quarto e no escritório. ESPAÇO usa o objeto que estiver perto: cofrinho, caixas, mesas, cama. Subir na cadeira senta de volta, e depois de 20 segundos parado o personagem volta sozinho para a mesa.
