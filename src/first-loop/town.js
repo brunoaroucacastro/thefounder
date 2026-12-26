@@ -720,7 +720,9 @@ const Town=(()=>{
   S.lamps.push({x:11.5,y:3.5,z:1.8,r:70,col:'rgba(255,140,190,.45)',indoor:true});
   // banco central com vasos
   S.box(5,5,2,1,.38,'#C9ACDD',{top:'#C9ACDD'});for(const x of [4,7])S.put(x,5,1,1,()=>{B(x+.25,5.25,0,.5,.5,.45,'#F3E3BD');const sx=(x+.5)*TT,sy=5.75*TT-.45*ZH;for(const [dx,dy,c2] of [[-4,-4,'#6D8814'],[4,-5,'#88A51B'],[0,-9,'#97B12B']]){F(sx+dx-2,sy+dy-4,4,7,c2);F(sx+dx-1,sy+dy-5,2,1,lit(c2,.2));}});
-  S.npcs.push(npc('lia',2.5,2.2),npc('ze',8,.55),npc('marina',9.5,6.5,{wander:true}));
+  S.npcs.push(npc('lia',2.5,2.2),npc('ze',8,.55),npc('marina',7.5,7.5,{wander:true}));
+  S.solid(9,6,2,1);S.solid(1,7,2,1);[[9.95,5.95],[4.5,7.4],[8.3,3.6],[3.6,4.1]].forEach(([x,y],i)=>{const id='gal'+i;PEOPLE[id]={name:'',rua:true,k:i?{shirt:_rou[(i*3+R.week)%10],hair:_cab[(i*5+1)%6],skin:_peles[(i*2+R.week)%6],pants:_cal[i%4],style:_pen[(i*3+R.week)%8],cap:'#F4AB2D',seed:160+i}:{shirt:'#FFF5DF',apron:'#7A3F96',hair:'#4B3020',skin:'#DFA77E',style:'bun',seed:160},at:()=>true};const n=npc(id,x,y,{wander:!!i});if(!i)n.fixo='Com banana ou granola?';S.npcs.push(n);});
+  S.hot({id:'acai',x:9,y:6,w:2,d:1,h:1.2,label:'Açaí · R$ 14',stand:[10,7],use:()=>{if(spend(14)){advance(15);diary('🥣','Tomou um açaí na galeria.');say('','Caprichado na granola. Você só parou quando a colher bateu no fundo.',null,{name:'Açaí da Galeria',col:'#8A6AA5'});}}});
   S.hot({id:'claw',x:11,y:3,w:1,d:1,h:2,label:'Garrinha · R$ 5',stand:[10,3],use:clawStart});
   S.hot({id:'home',x:0,y:2,w:1,d:3,h:1.3,label:'Casa & Cia',stand:[1,3],use:homeShop});
   S.hot({id:'exit',x:0,y:6.6,w:.2,d:1.1,h:1.95,label:'Sair para a rua',stand:[0,7],use:()=>go('street',{x:66,y:23})});

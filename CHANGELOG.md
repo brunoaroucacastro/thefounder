@@ -1,3 +1,9 @@
+# 2.27 · galeria cheia
+
+- As vitrines da Lia e do Zé agora têm coisas dentro, com letreiro em cima.
+- Piso com medalhão no centro, quiosque de açaí (R$ 14, com atendente), golfinho de moeda balançando e gente passeando.
+- No bar, a luminária da sinuca não tapa mais o balcão.
+
 # 2.26 · objetos para o escritório
 
 - A **Casa & Cia**, na galeria, passa a vender objetos para o escritório: globo, violão, vitrola, aquário e fliperama. São duas novidades por semana.
