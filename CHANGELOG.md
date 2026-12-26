@@ -1,3 +1,9 @@
+# 2.19 · praia cheia
+
+- **Banhistas** nas cadeiras e toalhas, crianças com castelo de areia, menino soltando pipa, gente nadando e um veleiro passando.
+- **Jair do Mate** anda a praia inteira vendendo. Uma vez por semana ele conta em que um concorrente é forte.
+- Quem está na praia comenta coisas de praia, sem repetir a mesma fala em seguida.
+
 # 2.18 · Nexus e avaliações viram jogo
 
 - **Assunto da semana:** toda semana o bairro comenta uma coisa. No perfil do Nexus você escolhe o que a empresa posta. Acertou o tom, o post estoura: mais seguidores e conversão +5% por uma semana. Errou, pega mal.
