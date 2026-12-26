@@ -1,3 +1,8 @@
+# 2.35 · quarto que responde
+
+- Clique nas coisas do quarto: a TV troca entre quatro canais, as luzinhas mudam de ritmo, a planta balança e o pufe afunda.
+- Os retratos dos clientes combinam mais com o nome da pessoa.
+
 # 2.34 · o cliente da nota baixa
 
 - No fim de semana, quem deu nota baixa pode estar na praça, com uma exclamação em cima. A pessoa repete a avaliação dela e você decide como resolver.
