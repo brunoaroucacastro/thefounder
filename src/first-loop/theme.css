@@ -5601,3 +5601,7 @@ body:is(:has(#moment:not([hidden])),:has(#tut-pop)) #notice{visibility:hidden!im
 #of-fala .tw-say.so .tw-opts{position:absolute!important;right:20px;bottom:12px}
 #of-fala .tw-say.so .tw-opts button{width:22px!important;height:14px;padding:0!important;font-size:0!important}
 #of-fala .tw-say.so .tw-opts button::before{left:3px!important;top:0!important;margin:0!important;border:8px solid transparent!important;border-top:11px solid #ffd866!important;border-bottom:0!important}
+/* ===== 2.54 · desempenho: o que está escondido atrás da cidade não é pintado; o que gira no painel tem camada própria ===== */
+body.town-open :is(#world,#left-rail,#status-bar,#phone){visibility:hidden!important}
+.h2-3d{will-change:transform;contain:strict}
+#bubble.speech.nexus-note{will-change:translate}

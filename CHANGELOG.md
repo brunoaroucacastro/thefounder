@@ -1,3 +1,9 @@
+# 2.54 · mais leve, menos aviso
+
+- Desempenho: a interface só é redesenhada quando muda (antes era refeita a cada quadro), cada pessoa virou uma peça só, a sombra da cidade usa bem menos desenho e o que fica atrás da cidade não é mais pintado. A cidade e o quarto passaram de 30 para até 60 quadros por segundo.
+- O cartão de meta saiu do painel. As metas continuam no troféu da estante.
+- A caixinha de narração do canto acabou. Só o aviãozinho aparece, quando cliente, banco, RH, imobiliária ou fornecedor tem algo a dizer.
+
 # 2.53 · patinete elétrico
 
 - Dez patinetes de aluguel ficam pela cidade. Chegou perto, ESPAÇO sobe (R$ 5) e você anda quase duas vezes mais rápido.

@@ -1335,7 +1335,7 @@ const Town=(()=>{
   real.setTransform(1,0,0,1,0,0);real.imageSmoothingEnabled=false;real.drawImage(LOW[0],0,0,lw*A,lh*A);
   const prev=c;c=real;for(const l of R.labels){const X=(l.x-cx)*A,Y=(l.y-cy)*A;c.setTransform(dpr,0,0,dpr,X,Y);if(l.emoji)emoji(0,0,l.emoji,l.size,l.a);else label(0,0,l.text,l.o||{});}c.setTransform(1,0,0,1,0,0);c=prev;
   if(LSc){const b=LightingSystem.badge();if(b){real.setTransform(dpr,0,0,dpr,0,0);real.font='700 13px '+FONT;const bw=real.measureText(b).width+20;real.fillStyle='rgba(21,27,48,.85)';real.fillRect(12,12,bw,26);real.fillStyle='#FFF5DF';real.textBaseline='middle';real.textAlign='left';real.fillText(b,22,25);real.setTransform(1,0,0,1,0,0);}}}
- function frame(now){if(!R)return;const dt=last?Math.min(.05,(now-last)/1000):0;last=now;R.t+=dt;if(!R.mini){update(dt);R.dt=dt;draw();}raf=requestAnimationFrame(frame);}
+ function frame(now){if(!R)return;if(now-last<11){raf=requestAnimationFrame(frame);return;}const dt=last?Math.min(.05,(now-last)/1000):0;last=now;R.t+=dt;if(!R.mini){update(dt);R.dt=dt;draw();}raf=requestAnimationFrame(frame);}
 
  /* ---------- abrir e fechar ---------- */
  function open(a){api=a;ensureDom();const g=api.get(),L=g.life||{},o=L.outing,week=(g.weekly?.reports?.length)||0;
