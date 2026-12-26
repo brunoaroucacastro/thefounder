@@ -1,3 +1,7 @@
+# 2.39 · ondas
+
+- As ondas sobem na areia, deixam espuma e voltam, seguindo a curva da praia. Perto da água você ouve o mar.
+
 # 2.38 · pesca no píer
 
 - Na ponta do píer dá para pescar, sem abrir tela nenhuma. A boia afunda e você tem um instante para puxar no ESPAÇO.
