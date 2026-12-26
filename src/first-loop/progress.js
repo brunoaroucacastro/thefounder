@@ -288,6 +288,7 @@ const Progress=(()=>{
   if(what.startsWith('post:')){postar(s,+what.slice(5),publish);return;}
   if(what.startsWith('virar:')){const[,id,a]=what.split(':');virar(s,id,a);return;}
   if(what.startsWith('zap:')){zapResp(s,+what.slice(4));return;}
+  if(what==='vitrine2'){addFx(s,{id:'vitrine2',kind:'buff',icon:'🪟',name:'Vitrine do Zé e da Lia',eff:'Conversão +4% em toda a empresa',src:'O manequim Gerente usa o seu produto',mult:1.04,weeks:4,scope:'all'});return;}
   if(what==='cumpre'){cumpre(s);return;}
   if(what==='pebolim'){pebolim(s);return;}
   if(what==='apostar'){apostar(s);return;}

@@ -1,3 +1,9 @@
+# 2.23 · histórias entre os vizinhos
+
+- **Téo e Duda:** ele gosta dela e só sabe falar de pneu. Um capítulo por fim de semana, e os seus conselhos decidem o final. Se der certo, o Téo passa a jogar vôlei com ela na praia.
+- **Zé e Lia:** a briga das placas na vila. Se você ajudar os dois a se entenderem, o seu produto entra na vitrine deles e vende um pouco mais por quatro semanas.
+- Quem tem um capítulo para contar aparece com "!" em cima da cabeça.
+
 # 2.22 · o gato passeia e a equipe dá dicas
 
 - **O gato** troca de lugar no quarto: desce da cama, atravessa a sala e dorme no tapete ou no sol da janela. O carinho funciona onde ele estiver.
