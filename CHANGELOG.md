@@ -1,3 +1,11 @@
+# 2.17 · escritório vivo
+
+- **Canto de descanso:** pebolim, cafeteira soltando fumaça, sofá e mesinha ocupam a metade vazia da sala.
+- **A equipe levanta da cadeira:** busca café, senta no sofá, olha a janela e comenta o que acontece na empresa.
+- **Assunto da semana:** alguém fica com um sinal amarelo na cabeça e fala com você. São 13 assuntos com três respostas, e a resposta mexe na motivação.
+- **Relação entre colegas:** os dois podem virar uma dupla, e se animam toda semana, ou criar um clima pesado, e desanimam até se acertarem.
+- **Pebolim:** clique na mesa uma vez por semana para jogar com todo mundo. A equipe volta mais animada e mais próxima.
+
 # 2.16 · os concorrentes estão na rua
 
 - **O dono do concorrente** passa o fim de semana na cidade, com cara, nome e jeito próprio. Dá para conversar, e respeito vira amizade.

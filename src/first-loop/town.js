@@ -1659,6 +1659,6 @@ const Town=(()=>{
  document.addEventListener('keydown',e=>{if(!R||R.mini||e.repeat||e.code!=='KeyL'||!window.LightingSystem||R.scene?.id!=='street'||/INPUT|TEXTAREA/.test(document.activeElement?.tagName||''))return;LightingSystem.cycle();});
  const debug={state:()=>R,step:(sec=1)=>{for(let i=0;i<sec*20&&R;i++){R.t+=.05;if(!R.mini)update(.05);}if(R)draw();},click:(cx,cy)=>{if(T3()){const r=cv.getBoundingClientRect(),p=LowPoly.cidadeTela(cx/TT,cy/TT,0);onClick({clientX:r.left+p[0]*r.width,clientY:r.top+p[1]*r.height});return;}const k=R.view,r=cv.getBoundingClientRect();onClick({clientX:r.left+(cx+k.ox)*k.s,clientY:r.top+(cy+k.oy)*k.s});},P,
   poolLevel:k=>{if(k)poolLevel=k;return poolLevel;},poolLevels:()=>POOL_LEVELS,mini:(kind,opp)=>{if(M)miniClose();({pool,volley,claw})[kind](opp||'Téo');},closeMini:()=>miniClose(),M:()=>M,go,bedroomDoor,phone:callMom,openPhone,invite,petCat,waterPlant,setMin:m=>{R.min=m;R.light=light(m);}};
- return {open,close,look,isOpen:()=>!!R,debug};
+ return {open,close,look,portrait,isOpen:()=>!!R,debug};
 })();
 if(typeof module!=='undefined')module.exports=Town;

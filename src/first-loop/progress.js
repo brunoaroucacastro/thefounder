@@ -131,7 +131,7 @@ const Progress=(()=>{
   if(cats.length&&hash(k+'post')<.55){const cat=pick(cats,k+'cat'),r=pick(RIVALS[cat],k+'r'),p=G.products.find(x=>x.id===cat);R.k[r.id].focus=true;
    const lines=[r.name+' anuncia mais um '+p.name.toLowerCase()+' com aposta em '+AXIS[r.focus].toLowerCase()+'.',r.name+' diz que vendeu bem no mês e promete novidades em '+p.name.toLowerCase()+'.','Comparativo: o '+p.name.toLowerCase()+' da '+r.name+' segue forte em '+AXIS[r.focus].toLowerCase()+'.'];
    publish(s,{id:k+':rival',origin:'media',mediaType:'rival',authorId:'rival-'+r.id,author:r.name,handle:r.id,verified:true,context:'Concorrente · '+p.name,headline:pick(lines,k+'l'),product:r.name+' '+p.name,image:{kind:cat,color:r.color},text:'O foco agora é '+AXIS[r.focus].toLowerCase()+'. Quem compete em '+p.name.toLowerCase()+' sente a pressão.',reactions:20+Math.floor(hash(k+'lk')*180),comments:[]});}
- fimAposta(s,publish,k);market(s,publish,k,w);novoPedido(s,k,w);
+ fimAposta(s,publish,k);market(s,publish,k,w);novoPedido(s,k,w);semanaEscritorio(s,k,w);
   // pedidos dos fãs: com uma base de posts positivos, alguém pede uma categoria ou uma nova versão
   if(P.fans.pos>=5&&hash(k+'ask')<.35&&!P.fans.asks.some(a=>!a.done&&w-a.week<=6)){const locked=G.products.filter(p=>!P.cats.includes(p.id)),cat=locked.length&&hash(k+'kind')<.5?pick(locked,k+'ac').id:null,who=pick(['Lu Ferraz','Caio M.','Dani Rocha','Bruna T.','Jorge Lima','Paty S.'],k+'who');
    const ask=cat?{id:k+':ask',kind:'cat',cat,week:w,done:false}:s.productId?{id:k+':ask',kind:'version',lineage:s.lineage||s.id,gen:s.generation||1,name:s.name,week:w,done:false}:null;const acat=cat||s.productId,ar=stage2(s)&&RIVALS[acat]?pick(RIVALS[acat],k+'askr'):null;if(ask&&ar){ask.axis=ar.weak;ask.rivalName=ar.name;}
@@ -175,6 +175,31 @@ const Progress=(()=>{
   else b[line]={...b[line],wrong:[...(b[line].wrong||[]),axis]};return ok;}
  function bookStats(s){const P=s.prog;let done=0,total=0;for(const p of G.products){const n=G.personas({productId:p.id,universal:true,personaSet:s.personaSet}).length*4;total+=n;}for(const b of Object.values(P?.book||{}))done+=b.filter(x=>x.ok).length;return{done,total};}
  // ---------- cidade: Seu Zé vende peças, Kaique grava vídeos ----------
+ // 2.17 · vida no escritório: uma vez por semana alguém da equipe puxa um assunto. {a} fala, {b} é o colega.
+ const PAPOS=[
+  ['Chefe, meu irmão vai casar na sexta. Posso sair às três?',[['Vai cedo e aproveita.',2,'Valeu mesmo! Trago bolo na segunda.'],['Pode, mas adianta a semana.',1,'Combinado. Já comecei.'],['Sexta é complicado.',0,'Tá. Eu dou um jeito.']]],
+  ['Errei uma conta ontem. Já consertei, mas preferi te contar.',[['Obrigado por contar.',2,'Ufa. Dormi mal por causa disso.'],['Acontece. Como a gente evita a próxima?',2,'Fiz uma lista de conferência. Te mostro.'],['Isso não pode acontecer.',0,'Eu sei. Desculpa.']]],
+  ['Tive uma ideia no banho. Pode ser ruim.',[['Manda. Ruim também serve.',2,'Anotei no espelho com o dedo. Vou passar a limpo!'],['Escreve e me mostra depois.',1,'Beleza. Vou escrever antes de esquecer.'],['Agora não.',0,'Tá... depois eu esqueço mesmo.']]],
+  ['Recebi uma proposta de outra empresa. Não respondi ainda.',[['O que faria você ficar?',2,'Sinceramente? Você ter perguntado já ajudou.'],['Quero você aqui.',2,'Era isso que eu queria ouvir.'],['Você que sabe.',0,'É. Eu que sei.']]],
+  ['O ar-condicionado tá pingando na minha mesa.',[['Troca de lugar comigo hoje.',2,'Sério? Sua cadeira é bem melhor.'],['Vou chamar o técnico.',1,'Obrigado. Meu teclado agradece.'],['Põe um balde.',0,'Já tem um balde. Encheu.']]],
+  ['Meu cachorro não tem com quem ficar amanhã.',[['Traz ele!',2,'Ele vai amar o tapete. Desculpa pelo tapete.'],['Trabalha de casa amanhã.',1,'Perfeito. Obrigado!'],['Aqui não dá.',0,'Tá, vou ver com a vizinha.']]],
+  ['Fiz um curso no fim de semana por conta própria.',[['Conta o que você aprendeu.',2,'Senta que é bom! Tenho três coisas pra testar.'],['Boa. Continua assim.',1,'Vou continuar.'],['Legal. E a entrega de hoje?',0,'Tá quase. Já volto pra ela.']]],
+  ['Posso te falar uma coisa? A cafeteira nova é ruim.',[['Concordo. Hoje eu pago o café da rua.',2,'Aí sim! O da esquina é ótimo.'],['Eu até gosto.',1,'Respeito. Discordo, mas respeito.'],['Café é café.',0,'Você acabou de me magoar.']]]];
+ const DUPLAS=[
+  ['{b} come meu iogurte da geladeira. Tem meu nome na tampa.',[['Vou propor uma prateleira pra cada um.',2,'Justo. {b} topou e ainda repôs o iogurte.'],['Resolvam entre vocês.',0,'Tá. Vou comprar um cadeado.'],['Compro iogurte pra todo mundo.',2,'Assim acaba a briga e começa o lanche.']]],
+  ['Eu e {b} discordamos de tudo hoje. Quem decide?',[['Cada um defende o lado do outro por dois minutos.',2,'Que ideia boba. Funcionou.'],['Faz do seu jeito.',0,'Ganhei. Mas {b} nem olhou na minha cara.'],['Testem os dois jeitos.',1,'Boa. Amanhã a gente compara.']]],
+  ['{b} me ajudou até tarde ontem. Queria agradecer.',[['Fala isso na frente de todo mundo.',2,'Falei. {b} ficou sem graça, mas gostou.'],['Paga o almoço, eu dou a tarde.',2,'Fechado! Já escolhemos o lugar.'],['Manda um e-mail.',0,'Um e-mail. Tá bom.']]],
+  ['{b} canta o dia inteiro. O dia inteiro.',[['Dá um fone nosso pra cada um.',2,'Agora a gente canta junto. Piorou, mas é divertido.'],['Pede com jeitinho.',1,'Pedi. {b} agora só assobia.'],['Manda parar.',0,'Parou. Ficou um silêncio esquisito.']]],
+  ['Apostei com {b} quem arruma a mesa mais rápido. Quer ser juiz?',[['Valendo! Já!',2,'Empate técnico. A mesa de vocês dois tá linda.'],['Só se eu puder competir.',2,'Você perdeu, chefe. De lavada.'],['Tem trabalho, gente.',0,'Tá bom, tá bom.']]]];
+ const eqp=s=>s.team?.staff||[];
+ function dupla(s){const st=eqp(s);if(st.length<2||!s.prog)return null;const O=s.prog.office??={},k=[st[0].id,st[1].id].sort().join('|');if(O.dupla?.k!==k)O.dupla={k,v:35+Math.floor(hash(k+s.id)*30),nivel:0};return O.dupla;}
+ function novoPapo(s,k,w){const O=s.prog.office??={},st=eqp(s);O.papo=null;if(!s.office||!st.length)return;const duo=st.length>1&&hash(k+'duo')<.55,L=duo?DUPLAS:PAPOS,ch=duo?'nd':'np';let i=Math.floor(hash(s.id+ch)*L.length)+(O[ch]=(O[ch]||0)+1);const a=st[Math.floor(hash(k+'quem')*st.length)],b=duo?st.find(x=>x!==a):null;O.papo={a:a.id,b:b?.id||null,duo,i:i%L.length};}
+ function papoDe(s){const q=s.prog?.office?.papo;if(!q||!s.office)return null;const st=eqp(s),a=st.find(x=>x.id===q.a),b=q.b?st.find(x=>x.id===q.b):null;if(!a||(q.duo&&!b))return null;const L=(q.duo?DUPLAS:PAPOS)[q.i],f=x=>x.replaceAll('{b}',b?.name.split(' ')[0]||'');return{a,b,texto:f(L[0]),opts:L[1].map(o=>[f(o[0]),o[1],f(o[2])])};}
+ const animo=(p,d)=>{p.motivation=Math.max(0,Math.min(100,Math.round((p.motivation||0)+d)));};
+ function liga(s,d){const D=dupla(s);if(!D)return;D.v=Math.max(0,Math.min(100,D.v+d));const n=D.v>=75?1:D.v<=25?-1:0,st=eqp(s);if(n!==D.nivel){D.nivel=n;if(n)news(s,{kind:'fx',icon:n>0?'🤝':'⚡',title:n>0?st[0].name+' e '+st[1].name+' viraram uma dupla':'Clima pesado entre '+st[0].name+' e '+st[1].name,text:n>0?'Os dois se animam toda semana, só de trabalhar juntos.':'Os dois perdem motivação toda semana, até se acertarem.'});}}
+ function papo(s,i){const q=papoDe(s);if(!q)throw Error('Esse assunto já passou.');const o=q.opts[i];if(!o)throw Error('Escolha uma resposta.');const d=[-4,3,8][o[1]];animo(q.a,d);if(q.b){animo(q.b,Math.round(d/2));liga(s,[-12,4,14][o[1]]);}s.prog.office.papo=null;}
+ function pebolim(s){const O=s.prog.office??={},st=eqp(s);if(!s.office||!st.length)throw Error('Falta gente para jogar.');if(O.jogo===week(s))throw Error('O pebolim desta semana já foi. Deixa a mesa esfriar.');O.jogo=week(s);for(const p of st)animo(p,4);liga(s,6);}
+ function semanaEscritorio(s,k,w){const D=dupla(s);if(D?.nivel)for(const p of eqp(s))animo(p,D.nivel*3);novoPapo(s,k,w);}
  // 2.16 · quem é o dono de cada concorrente. Um deles passa o fim de semana na cidade.
  const DONO={sommax:'Dante',zuvi:'Íris',fonix:'Gil',klik:'Bia',kora:'Nilo',clicao:'Tuca',teclab:'Vera',tipo:'Caio',teklado:'Beto',boombox:'Max',nuvem:'Luna',zumbox:'Zeca'};
  const catViva=s=>s.productId&&RIVALS[s.productId]?s.productId:null;
@@ -205,6 +230,8 @@ const Progress=(()=>{
   if(T.favores%3===0)grantPiece(s,'Presente de '+N+'. O bairro gosta de você.',s.id+':fav:'+T.favores);}
  function townAct(s,what,publish=()=>{}){const P=ensure(s),wk=week(s);
   if(what==='mostrar'){mostrar(s,publish);return;}
+  if(what.startsWith('papo:')){papo(s,+what.slice(5));return;}
+  if(what==='pebolim'){pebolim(s);return;}
   if(what==='apostar'){apostar(s);return;}
   if(what==='tregua'){tregua(s);return;}
   if(what.startsWith('fila:')){fila(s,what.slice(5));return;}
@@ -299,6 +326,6 @@ const Progress=(()=>{
   const t=reveal(s,'Fofoca do Seu Zé');return t?'Conserto muita coisa aqui, sabe? '+t:'Dos concorrentes, já te contei tudo o que eu sei.';}
  function deduceRival(s,rid,axis){const slot=deduceSlot(s);if(!slot.ok)throw Error(slot.why);const r=allRivals().find(x=>x.id===rid),K=ensure(s).rivals.k[rid];if(!r)throw Error('Concorrente indisponível.');if(!AXIS[axis])throw Error('Escolha um atributo.');if(K.weak)throw Error('Já sabemos o ponto fraco.');if(K.wrong.includes(axis))throw Error('Esse atributo já foi descartado.');s.prog.tried[slot.window.id]=true;const ok=r.weak===axis;if(ok){K.weak=true;K.focus=true;}else K.wrong.push(axis);return ok;}
  function tagCandidates(s,list){if(!stage2(s)||!list?.length)return;const cats=(s.unlocked||[]).filter(c=>RIVALS[c]);if(!cats.length||hash(s.id+':cand:'+(s.team?.seq||0))>=.3)return;const cat=pick(cats,s.id+':cc:'+(s.team?.seq||0)),r=pick(RIVALS[cat],s.id+':cr:'+(s.team?.seq||0));list[0].ex={id:r.id,name:r.name};}
- return{hash,pick,RIVAL_AT,boardStage,boardScene,startLevel,devCostNew,nextGoal,ALL_PIECES,STARTER_PIECES,ALL_CARDS,STARTER_CARDS,CARD_NAMES,RIVALS,ACH,replyOptions,RESEARCH_COST,CREDIT_AT,LINE_KIND,LINE_SYM,AXIS,ensure,research,finishLab,onLaunch,onWeek,addFx,effects,factor,fit,achieve,checkAch,reply,countPost,consumerComments,boardBonus,useBoard,ranking,truth,deduceSlot,deduce,bookStats,townAct,onHire,allRivals,rivalPrices,avgRivalPrice,nearestRival,priceComp,matIndex,matPrice,onBuy,onDay,onReview,onBoard,boardPress,deduceRival,tagCandidates,catSold,stage2,nextSecret,lockedPieces,lockedCards,lockedCats,week,pedido,vitrine,rivalNaCidade,campanhaNaRua,metaAposta,opcoesFila,DONO};
+ return{hash,pick,RIVAL_AT,boardStage,boardScene,startLevel,devCostNew,nextGoal,ALL_PIECES,STARTER_PIECES,ALL_CARDS,STARTER_CARDS,CARD_NAMES,RIVALS,ACH,replyOptions,RESEARCH_COST,CREDIT_AT,LINE_KIND,LINE_SYM,AXIS,ensure,research,finishLab,onLaunch,onWeek,addFx,effects,factor,fit,achieve,checkAch,reply,countPost,consumerComments,boardBonus,useBoard,ranking,truth,deduceSlot,deduce,bookStats,townAct,onHire,allRivals,rivalPrices,avgRivalPrice,nearestRival,priceComp,matIndex,matPrice,onBuy,onDay,onReview,onBoard,boardPress,deduceRival,tagCandidates,catSold,stage2,nextSecret,lockedPieces,lockedCards,lockedCats,week,pedido,vitrine,rivalNaCidade,campanhaNaRua,metaAposta,opcoesFila,DONO,papoDe,dupla};
 })();
 if(typeof module!=='undefined')module.exports=Progress;
