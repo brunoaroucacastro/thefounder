@@ -2,7 +2,7 @@
 
 Janela creme com moldura, fora do mundo do jogo. Fotos: `dist/mapa-telas-antigas.png`.
 
-1. Livro e pesquisa: Clientes, Concorrentes, Pesquisa, Peças, Cartas, Conquistas (`knowledgeBook`)
+1. ✓ (2.63, estante) Livro e pesquisa: Clientes, Concorrentes, Pesquisa, Peças, Cartas, Conquistas (`knowledgeBook`)
 2. Finanças (`financeHtml`)
 3. Equipe (`teamHtml`)
 4. Estoque do escritório (`drawOverview`; no quarto já abre o celular)
