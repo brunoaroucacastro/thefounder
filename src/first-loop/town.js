@@ -265,8 +265,13 @@ const Town=(()=>{
   ['Vi seu {p}. Desmontei um inteiro na bancada.',[['E o que achou?',2,'Bem pensado. Não espalha que eu falei isso.'],['Montou de volta?',2,'Sobrou um parafuso. Não conta pra ninguém.'],['Isso é espionagem.',0,'É pesquisa. Você devia fazer também.']]],
   ['Perdi uma pessoa boa do meu time essa semana.',[['Que chato. Era de muito tempo?',2,'Quatro anos. Obrigado por perguntar.'],['Aqui tem vaga, viu?',1,'Você é terrível. Mas foi rápido.'],['Menos concorrência pra mim.',0,'Um dia vai ser com você.']]],
   ['Se a gente parasse de brigar por preço, os dois ganhavam mais.',[['Concordo. Dá pra competir em outra coisa.',2,'Finalmente alguém com juízo nessa cidade.'],['Você para primeiro.',1,'Sabia que você ia falar isso.'],['Vou baixar mais ainda.',0,'Então depois não reclama.']]]];
+ // 2.29 · de dia o dono está na praça; às 18h ele vai para o bar e chama você para a sinuca
+ function fichaDono(r){const id='dono_'+r.id;PEOPLE[id]={name:r.dono+' · '+r.name,k:{seed:50,...(DONOK[r.id]||{})},col:r.color,at:m=>R.scene?.id==='bar'?m>=18*60&&m<23*60:m<18*60,dono:r};if(r.cat==='headphones')PEOPLE[id].k.fone=r.color;return id;}
+ function donoNoBar(S){const r=api.get().prog&&Progress.rivalNaCidade?.(api.get());if(r)S.npcs.push({...npc(fichaDono(r),6.6,4.3,{face:-1}),dono:true});}
+ function sinucaDono(r){R.duelo=r.dono;pool(r.dono);}
+ function fimSinuca(win){const g=api.get(),r=Progress.rivalNaCidade(g);if(!r||g.prog.town.sinuca===Progress.semana(g))return;try{api.act({type:'life',prog:'sinuca:'+(win?1:0),patch:{}});}catch(e){return;}const id='dono_'+r.id,x=api.get().prog.town.sinucaDica;diary('🎱',win?'Ganhou de '+r.dono+' na sinuca.':'Perdeu na sinuca para '+r.dono+'.');R.falaDono=[id,win?(x?'Tá, você ganhou. Combinado é combinado: '+x:'Tá, você ganhou. Já te contei tudo que eu podia.'):'Vou postar isso, viu? Com foto da mesa.',win];}
  function donoNaRua(S){const g=api.get(),r=typeof Progress!=='undefined'&&Progress.rivalNaCidade?.(g);S.mundo={camp:null,eu:null};if(!g.prog)return;const cp=Progress.campanhaNaRua(g);if(cp)S.mundo.camp={nome:cp.name,cor:cp.color,cat:cp.cat};const rk=g.productId&&Progress.RIVALS[g.productId]?Progress.ranking(g):[];if(rk[0]?.you||g.prog.town?.cartazWeek===R.week)S.mundo.eu={nome:g.company||g.name,cor:'#f4ab2d',cat:g.productId};
-  if(r){const id='dono_'+r.id;PEOPLE[id]={name:r.dono+' · '+r.name,k:{seed:50,...(DONOK[r.id]||{})},col:r.color,at:m=>m<22*60,dono:r};if(r.cat==='headphones')PEOPLE[id].k.fone=r.color;S.npcs.push({...npc(id,cp?28.5:34.5,cp?17.8:18.5,{wander:!cp}),dono:true});}
+  if(r){const id=fichaDono(r);S.npcs.push({...npc(id,cp?28.5:34.5,cp?17.8:18.5,{wander:!cp}),dono:true});}
   if(cp){S.solid(29,16,2,1);PEOPLE.promo={name:'',rua:true,k:{shirt:cp.color,hair:'#4B3020',skin:'#DFA77E',style:'cap',cap:cp.color,seed:60},at:m=>m<20*60};S.npcs.push({...npc('promo',29.5,17.2),rua:true,parado:true,fixo:'Leva um folheto da '+cp.name+'!'});
    for(let i=0;i<3;i++){PEOPLE['fila'+i]={name:'',rua:true,k:{shirt:_rou[(i*3+R.week)%10],hair:_cab[(i+R.week)%6],skin:_peles[(i*2+1)%6],pants:_cal[i],style:_pen[(i*3+R.week)%8],cap:'#3983A3',seed:61+i},at:m=>m<20*60};S.npcs.push({...npc('fila'+i,30.6+i*.8,17.4+(i%2)*.15),rua:true,parado:true,fixo:['Tão dando desconto aqui, ó.','Só vim pelo brinde.','Esse é bom? Você conhece?'][i]});}
    S.hot({id:'estande',x:29,y:16,w:2,d:1,h:1.6,label:'Estande da '+cp.name,stand:[30,17],use:()=>estande(cp)});}}
@@ -279,6 +284,7 @@ const Town=(()=>{
  function useDono(n){const r=PEOPLE[n.id].dono,g=api.get(),A=g.prog.rivals.aposta,U=g.prog.town?.aposta,k=friend(n.id),o=[],visto=life().flags?.apostaVista;
   if(U&&U.id===r.id&&visto!==U.v+'-'+U.n){save({flags:{apostaVista:U.v+'-'+U.n}});if(U.ok){emote(n,'☁');say(n.id,'Tá bom, tá bom. '+U.v+' unidades. Eu postei, não postei? Agora para de rir.',null,{mood:'triste'});}else{emote(n,'♥');say(n.id,'Olha quem apareceu! '+U.v+' de '+U.n+', né? Foi quase. Quer tentar de novo?',null,{mood:'happy'});}return;}
   o.push({t:'💬 Conversar',fn:()=>conversaDono(n)});
+  if(R.scene.id==='bar'){const ja=g.prog.town?.sinuca===Progress.semana(g);if(ja)o.push({t:'🎱 Jogar outra, sem valer nada',fn:()=>pool(r.dono)});else o.push({t:'🎱 Sinuca valendo um segredo',fn:()=>sinucaDono(r)});}
   if(!A&&(g.stock||0)>0)o.push({t:'🤝 Apostar com '+r.dono,fn:()=>{const q=Progress.metaAposta(g);dialog(n.id,'Duvido você vender <b>'+q+' unidades</b> até sexta. Se vender, eu admito no Nexus. Se não vender, quem posta sou eu.',[{t:'Fechado',fn:()=>{try{api.act({type:'life',prog:'apostar',patch:{}});}catch(e){toast(e.message);return;}Amb.coin();emote(n,'♪');diary('🤝','Apostou com '+r.dono+' que vende '+q+' até sexta.');say(n.id,'Fechado. Todo mundo aqui na praça ouviu, hein?',null,{mood:'happy'});}},{t:'Melhor não'}]);}});
   if(k>=4&&!((g.prog.rivals.tregua||-9)>R.week))o.push({t:'🕊 Propor uma trégua no preço',fn:()=>{try{api.act({type:'life',prog:'tregua',patch:{}});}catch(e){toast(e.message);return;}diary('🕊','Combinou uma trégua com a '+r.name+'.');emote(n,'♥');say(n.id,'Um mês sem guerra de preço. Mas em todo o resto eu continuo querendo ganhar de você.',null,{mood:'happy'});}});
   o.push({t:'Tchau'});menu(n.id,o,A&&A.id===r.id?'E aí? '+A.n+' até sexta. Tá suando já?':r.camp?'Gostou do meu estande? Ficou bonito, né?':k>=4?'Fala, meu concorrente preferido.':'Ah, você é da '+esc(g.company||'outra empresa')+'.');}
@@ -690,7 +696,7 @@ const Town=(()=>{
   // mesinhas com cadeiras
   for(const [x,y] of [[8,4],[8,7],[1,6]])S.put(x,y,1,1,()=>{F((x+.45)*TT,(y+.5)*TT-9,2,9,'#505C60');O((x+.5)*TT,(y+.5)*TT-10,7,3,'#9A704C');O((x+.5)*TT,(y+.5)*TT-11,6,2,'#B58A61');F((x+.5)*TT-1,(y+.5)*TT-15,3,4,'#FFD477');});
   S.lamps.push({x:8.5,y:4.5,z:1.6,r:80,col:'rgba(255,200,130,.45)',indoor:true},{x:2,y:2.6,z:1.8,r:90,col:'rgba(255,200,130,.4)',indoor:true});
-  S.npcs.push(npc('ro',3.5,1.3),npc('teo',8.5,5.7,{face:-1}),npc('freq1',7.5,7.5,{face:1}),npc('freq2',9.3,4.5,{face:-1}),npc('duda',2.2,4.2,{plan:true}));
+  S.npcs.push(npc('ro',3.5,1.3),npc('teo',8.5,5.7,{face:-1}),npc('freq1',7.5,7.5,{face:1}),npc('freq2',9.3,4.5,{face:-1}),npc('duda',2.2,4.2,{plan:true}));donoNoBar(S);
   S.hot({id:'exit',x:0,y:6.6,w:.2,d:1.1,h:1.95,label:'Sair para a rua',stand:[0,7],use:()=>go('street',{x:42,y:20})});
   return S;}
 
@@ -1262,9 +1268,9 @@ const Town=(()=>{
  function miniPos(e){const mc=document.getElementById('tw-mini-cv'),r=mc.getBoundingClientRect();return [(e.clientX-r.left)/r.width*760,(e.clientY-r.top)/r.height*420];}
  function miniEnd(text,buttons){document.getElementById('tw-mini-help').textContent=text;document.getElementById('tw-mini-actions').innerHTML=buttons.map((b,i)=>'<button data-i="'+i+'">'+esc(b.t)+'</button>').join('');
   document.querySelectorAll('#tw-mini-actions button').forEach(btn=>btn.onclick=()=>{btn.blur();buttons[+btn.dataset.i].fn();});}
- function miniClose(){if(M){cancelAnimationFrame(M.raf);const mc=document.getElementById('tw-mini-cv');mc.onpointerdown=mc.onpointerup=mc.onpointermove=null;window.onkeydown=null;window.onkeyup=null;}M=null;document.getElementById('tw-mini').hidden=true;R.mini=false;hud();}
+ function miniClose(){if(R.falaDono)setTimeout(()=>{const f=R?.falaDono;if(!f||R.mini)return;R.falaDono=null;const n=R.scene.npcs.find(q=>q.id===f[0]);if(n)emote(n,f[2]?'☁':'♥');say(f[0],esc(f[1]),null,{mood:f[2]?'triste':'happy'});},120);if(M){cancelAnimationFrame(M.raf);const mc=document.getElementById('tw-mini-cv');mc.onpointerdown=mc.onpointerup=mc.onpointermove=null;window.onkeydown=null;window.onkeyup=null;}M=null;document.getElementById('tw-mini').hidden=true;R.mini=false;hud();}
  function score(t){document.getElementById('tw-mini-score').textContent=t;}
- function results(game,opp,win){const who=opp==='Duda'?'duda':opp==='Téo'?'teo':null;diary(game==='pool'?'🎱':'🏐',(win?'Ganhou ':'Perdeu ')+(game==='pool'?'na sinuca':'no vôlei')+' contra '+opp+'.');if(who&&win)save({friends:{[who]:friend(who)+1}});else save();}
+ function results(game,opp,win){if(R.duelo===opp){R.duelo=null;fimSinuca(win);if(R.falaDono)return;}const who=opp==='Duda'?'duda':opp==='Téo'?'teo':null;diary(game==='pool'?'🎱':'🏐',(win?'Ganhou ':'Perdeu ')+(game==='pool'?'na sinuca':'no vôlei')+' contra '+opp+'.');if(who&&win)save({friends:{[who]:friend(who)+1}});else save();}
 
  /* ---------- sinuca mata-mata ----------
     Mesa em pé com 4 bolas azuis em cima e 4 vermelhas embaixo, encostadas nas tabelas, e a branca no centro.

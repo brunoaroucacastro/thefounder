@@ -1,3 +1,8 @@
+# 2.29 · sinuca com o concorrente
+
+- De dia, o dono da empresa concorrente fica na praça. A partir das 18h ele vai para o bar.
+- **Sinuca valendo um segredo:** uma vez por semana. Ganhou, ele conta o ponto fraco ou o foco da empresa dele. Perdeu, ele posta no Nexus.
+
 # 2.28 · jantar em casa
 
 - **Chamar alguém para jantar:** depois das 17h, use a mesa de jantar da sua casa. A pessoa senta com você e dá uma pista do que quer comer. Acertou o prato, a amizade cresce mais. Cada um tem uma história para contar.
