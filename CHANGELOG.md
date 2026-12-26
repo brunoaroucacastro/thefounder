@@ -1,3 +1,8 @@
+# 2.25 · aniversário no escritório e proposta de concorrente
+
+- **Aniversário:** quem trabalha com você faz aniversário. Se você pagar o bolo (R$ 60), o escritório ganha balões, bandeirinhas e vela acesa naquela semana, e todo mundo se anima.
+- **Proposta de concorrente:** quando outra empresa chama alguém do time, a pessoa vem contar. Você pode subir o salário em 10%, perguntar o que está ruim ou desejar boa sorte. O aumento segura na hora, mas pesa toda semana.
+
 # 2.24 · pelada na quadra e samba no coreto
 
 - **Pelada:** durante o dia tem jogo na quadra da escola, com passe, defesa e placar. Fale com alguém do time para receber a bola e chutar.
