@@ -5605,3 +5605,22 @@ body:is(:has(#moment:not([hidden])),:has(#tut-pop)) #notice{visibility:hidden!im
 body.town-open :is(#world,#left-rail,#status-bar,#phone){visibility:hidden!important}
 .h2-3d{will-change:transform;contain:strict}
 #bubble.speech.nexus-note{will-change:translate}
+
+/* ===== 2.57 · notícia: o celular treme no canto, vem para o meio e mostra a manchete ===== */
+#jornal{position:fixed;inset:0;z-index:8600;display:grid;place-items:center;background:#151b30b8;animation:jnFundo .35s steps(6) .6s backwards}
+@keyframes jnFundo{from{background:#151b3000}}
+.jn-cel{width:min(376px,92vw);height:min(680px,calc(100vh - 32px));animation:jnTreme .6s steps(12),jnVem .35s steps(8) .6s backwards}
+@keyframes jnTreme{0%{transform:translate(var(--jx),calc(var(--jy) + var(--j0))) scale(var(--js))}30%,100%{transform:translate(var(--jx),var(--jy)) scale(var(--js))}45%,80%{transform:translate(calc(var(--jx) - 8px),var(--jy)) scale(var(--js)) rotate(-4deg)}62%{transform:translate(calc(var(--jx) + 8px),var(--jy)) scale(var(--js)) rotate(4deg)}}
+@keyframes jnVem{from{transform:translate(var(--jx),var(--jy)) scale(var(--js))}}
+body:has(#jornal) #phone{opacity:0!important}
+#jornal.sai{background:#151b3000;transition:background .25s steps(5)}#jornal.sai .jn-cel{transform:translate(var(--jx),calc(var(--jy) + var(--j0))) scale(var(--js));transition:transform .28s steps(7);animation:none}
+.jn{flex:1;min-height:0;display:flex;flex-direction:column;background:var(--p-creme-1);color:var(--p-noite-3);font:400 19px/1.25 var(--q-font);text-align:left}
+.jn header{flex:none;height:46px;display:flex;align-items:center;justify-content:space-between;padding:0 14px;background:#913735;color:var(--p-creme-1)}.jn header b{font:400 17px/1 Oficina,monospace}
+.jn-mn{width:18px;height:14px;background:linear-gradient(currentColor 0 0) 0 0/100% 3px no-repeat,linear-gradient(currentColor 0 0) 0 50%/100% 3px no-repeat,linear-gradient(currentColor 0 0) 0 100%/100% 3px no-repeat}
+.jn-lp{position:relative;width:18px;height:18px}.jn-lp::before{content:'';position:absolute;left:0;top:0;width:12px;height:12px;box-sizing:border-box;border:3px solid currentColor}.jn-lp::after{content:'';position:absolute;right:0;bottom:0;width:7px;height:7px;background:currentColor;clip-path:polygon(0 0,45% 0,100% 55%,100% 100%,55% 100%,0 45%)}
+.jn nav{flex:none;display:flex;gap:18px;padding:0 14px;border-bottom:2px solid var(--p-creme-3);font-size:16px;color:var(--p-madeira-2,#7e5536)}.jn nav span{padding:8px 0 6px}.jn nav .on{color:#913735;box-shadow:inset 0 -4px #913735}
+.jn-pg{flex:1;min-height:0;overflow:hidden;padding:14px 14px 0}.jn h2{margin:0;font:400 21px/1.35 Oficina,monospace;color:var(--p-noite-3);letter-spacing:0;text-transform:none;overflow-wrap:break-word}.jn h2.lg{font-size:17px}.jn-pg small{display:block;margin:8px 0 10px;font-size:15px;color:var(--p-madeira-2,#7e5536)}
+.jn-pg img{display:block;width:calc(100% + 28px);margin:0 -14px;aspect-ratio:16/10;object-fit:cover;image-rendering:pixelated}.jn-pg p{margin:12px 0 0;font-size:19px;line-height:1.25;color:var(--p-noite-3)}
+.jn footer{flex:none;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px 16px}.jn footer div{display:grid;gap:4px}.jn footer div b{font:400 22px/1 Oficina,monospace}.jn footer div span{font-size:15px;line-height:1}.jn .ruim b{color:#b3352f}.jn .bom b{color:#267347}
+.jn-ok{all:unset;box-sizing:border-box;flex:none;padding:14px 18px;font:400 12px/1 Oficina,monospace;background:var(--p-sol-2);color:var(--p-noite-3);box-shadow:0 4px 0 #c87516;cursor:var(--c-dedo,pointer)}.jn-ok:hover{background:var(--p-sol-1)}.jn-ok:active{translate:0 3px;box-shadow:0 1px 0 #c87516}
+@media (max-height:640px){.jn-pg img{aspect-ratio:2/1}}

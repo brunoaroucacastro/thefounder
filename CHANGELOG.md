@@ -1,3 +1,10 @@
+# 2.57 · notícias no celular
+
+- Acontecimentos grandes chegam como manchete: o celular treme, vem para o meio da tela e abre o site O Bairro, com foto feita em 3D.
+- As manchetes só começam na quinta semana, no máximo uma por semana. Greve e falta de chips também só acontecem a partir daí.
+- As outras novidades (peça, carta, ponto de pesquisa, equipe) passam no aviãozinho. A caixa azul saiu.
+- O jogo abre direto, sem perguntar se você quer o tutorial.
+
 # 2.56 · cadeira, cama e caminhada
 
 - A cadeira do quarto sumia depois de abrir o mural. Agora ela volta.
