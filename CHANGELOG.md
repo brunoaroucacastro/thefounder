@@ -1,3 +1,10 @@
+# 2.68 · Finanças e semana no mesmo app
+
+- O app Finanças tem duas abas, em 2D. Caixa mostra o cartão da empresa, o saldo e o extrato. Semana mostra as vendas de cada dia em caixas empilhadas.
+- As setas passam de semana em semana, e a semana em andamento também aparece.
+- Na sexta, o celular abre sozinho no fechamento. A escolha do fim de semana fica ali mesmo.
+- O botão do banco leva para a mesa do gerente e, na volta, abre o app de novo.
+
 # 2.67 · caderno e pastas no menu
 
 - Novo jogo virou o caderno de projetos aberto, com o fone desenhado a lápis. Carregar virou as pastas em pé no organizador.
