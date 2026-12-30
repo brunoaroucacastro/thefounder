@@ -1,3 +1,10 @@
+# 2.67 · caderno e pastas no menu
+
+- Novo jogo virou o caderno de projetos aberto, com o fone desenhado a lápis. Carregar virou as pastas em pé no organizador.
+- A folha de Novo jogo é uma página do mesmo caderno.
+- Na mesa com a caixa do pai não tem mais teclado nem mouse.
+- A foto dos créditos saiu de trás da luminária.
+
 # 2.66 · menu inicial e jogo salvo
 
 - O jogo abre na mesa do quarto, com a mesma luz e os mesmos objetos. A planta é Novo jogo, o caderno é Carregar, o celular é Opções e o porta-retrato é Créditos.
