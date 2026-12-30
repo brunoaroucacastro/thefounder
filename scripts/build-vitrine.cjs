@@ -50,7 +50,7 @@ p.addEventListener('click',e=>{const t=e.target.dataset&&e.target.dataset.t;if(!
 fs.mkdirSync('dist/vitrine/audio',{recursive:true});for(const a of fs.readdirSync('dist/audio'))fs.copyFileSync('dist/audio/'+a,'dist/vitrine/audio/'+a);
 const out='dist/vitrine';fs.mkdirSync(out,{recursive:true});
 for(const sc of scenes){const KEY='the-founder-vitrine-'+sc.file;
- let html=game.replace("KEY='the-founder-contract-v1'","KEY='"+KEY+"'").replace('START_FRESH=true','START_FRESH=false');
+ let html=game.replace("KEY='the-founder-contract-v1'","KEY='"+KEY+"'").replace('<script>','<script>window.__SALVAR_EM='+JSON.stringify(KEY)+';</script><script>');
  html=html.replace('<script>','<script>try{if(!localStorage.getItem('+JSON.stringify(KEY)+')||location.hash==="#reset"){localStorage.setItem('+JSON.stringify(KEY)+','+JSON.stringify(JSON.stringify(sc.state))+');history.replaceState(null,"",location.pathname);}}catch(e){}</script><script>');
  html=html.replace('</body>',panel(KEY)+'</body>');
  const auto=sc.auto?`<script>addEventListener('load',()=>{const want=${JSON.stringify(sc.auto)};let tries=0;const t=setInterval(()=>{tries++;const b=document.querySelector('#weekly-modal [data-action=weekPick][data-choice=town]');

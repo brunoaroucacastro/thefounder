@@ -1,3 +1,13 @@
+# 2.66 · menu inicial e jogo salvo
+
+- O jogo abre na mesa do quarto, com a mesma luz e os mesmos objetos. A planta é Novo jogo, o caderno é Carregar, o celular é Opções e o porta-retrato é Créditos.
+- Depois do fim da história, a caixa de sapato do pai entra no lugar do monitor, com o que ele guardou naquela partida. Dá para clicar nela e ler a carta.
+- O jogo agora salva sozinho, em três espaços. Um arquivo que não abre continua guardado.
+- Novo jogo com os três espaços cheios pede para escolher qual sai e confirma antes de apagar.
+- Opções ajusta música, efeitos e tela cheia. Créditos traz a música, os efeitos, as letras e o three.js.
+- No celular, "Nova empresa" virou "Menu inicial".
+- Os cenários de teste não mexem nos jogos salvos.
+
 # 2.65 · dá para jogar no celular
 
 - Em tela de toque pequena, o jogo inteiro encolhe para caber com o aparelho deitado. Em pé, aparece o aviso para virar o celular.

@@ -49,7 +49,7 @@ const state=JSON.stringify(s);
 let html=fs.readFileSync('dist/The-Founder-Primeira-Aposta-'+version+'.html','utf8');
 const KEY='the-founder-cenario-nv8';
 if(!html.includes("KEY='the-founder-contract-v1'"))throw Error('chave do save não encontrada');
-html=html.replace("KEY='the-founder-contract-v1'","KEY='"+KEY+"'").replace('START_FRESH=true','START_FRESH=false');
+html=html.replace("KEY='the-founder-contract-v1'","KEY='"+KEY+"'").replace('<script>','<script>window.__SALVAR_EM='+JSON.stringify(KEY)+';</script><script>');
 html=html.replace('<script>','<script>try{if(!localStorage.getItem('+JSON.stringify(KEY)+')||location.hash==="#reset")localStorage.setItem('+JSON.stringify(KEY)+','+JSON.stringify(state)+');}catch(e){}</script><script>');
 const out='dist/The-Founder-Cenario-NV8-Escritorio-'+version+'.html';fs.writeFileSync(out,html);
 console.log('PASS:',out,'· vendas',s.sold,'· nota',avg.toFixed(2),'· seguidores',s.market.growth.audience,'· caixa',s.cash,'· estoque',s.stock,'· preço',s.price,'· avaliações',s.reviews.length,'· nível',s.level,'· semana',s.weekly.reports.length+1);

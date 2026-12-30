@@ -7,3 +7,4 @@ import './banco.js';
 import './noticias.js';
 import './fabrica.js';
 import './estante.js';
+import './menu.js';

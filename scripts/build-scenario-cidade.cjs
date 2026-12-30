@@ -6,5 +6,5 @@ const state=JSON.stringify(fs.readFileSync('scripts/cenarios/cidade.json','utf8'
 const jogo=fs.readFileSync('dist/The-Founder-Primeira-Aposta-'+version+'.html','utf8');
 const alvo='function dispatch0(action){';if(jogo.split(alvo).length!==2)throw Error('ponto de entrada não encontrado');
 for(const [nome,antes,depois] of [['Cidade','','']]){
- const html=jogo.replace(alvo,()=>antes+'addEventListener("load",()=>setTimeout(()=>{g=C.load('+state+');signature="";render();openTown();Town.debug.go("street");'+depois+'},300));'+alvo);
+ const html=jogo.replace('<script>',()=>'<script>window.__SEM_SALVAR=1;</script><script>').replace(alvo,()=>antes+'addEventListener("load",()=>setTimeout(()=>{g=C.load('+state+');signature="";render();openTown();Town.debug.go("street");'+depois+'},300));'+alvo);
  const out='dist/The-Founder-Cenario-'+nome+'-'+version+'.html';fs.writeFileSync(out,html);console.log('PASS:',out);}
