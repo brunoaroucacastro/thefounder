@@ -157,3 +157,7 @@ Rua da cidade: `LightingSystem` em lighting.js (1.78, protótipo em aprovação)
 6. Parece um objeto do mundo do jogo, e não um app real colado?
 7. O personagem continua natural na cena?
 8. A luz respeita a arte: sem círculo visível, halo, bloom ou blur, com oclusão coerente e emissivos acesos?
+
+## Aplicativos de celular e PC (regra do Bruno, 29/12/2026)
+
+Tudo que aparece dentro da tela do celular ou do computador é em 2D, pixel art chapado. O 3D low poly fica só no mundo: quarto, cidade, mesa, objetos.
