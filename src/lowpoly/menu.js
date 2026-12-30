@@ -33,7 +33,7 @@ function caixa(z){const f=z.f||{},l=z.lemb||[],c='#b9743f',c2='#c98650',W=4.7,D=
  P.forEach(([o,rz],i)=>g.add(em(o,-.7+i*(2.55/Math.max(1,P.length-1)),.98+(i%2)*.1,-.45+(i%3)*.28,0,-.2,rz)));
  // crachá de estagiário, pendurado na beirada
  g.add(em(folha(.62,.8,(g,w,h)=>{g.fillStyle='#fffaf0';g.fillRect(0,0,w,h);g.fillStyle='#dd5d2d';g.fillRect(0,0,w,20);F(g,'ATLAS',w/2,11,9,'#fff');g.fillStyle='#f0c9a4';g.fillRect(w/2-14,28,28,28);g.fillStyle='#4b3020';g.fillRect(w/2-16,24,32,10);g.fillStyle='#a79d88';g.fillRect(12,62,w-24,4);},{pe:1,q}),1.45,.3,D/2+.05,0,0,-.05),em(cb(-.03,0,0,.06,.36,.04,'#dd5d2d'),1.3,.6,D/2+.02,0,0,-.22),em(cb(-.03,0,0,.06,.36,.04,'#dd5d2d'),1.6,.6,D/2+.02,0,0,.22));
- g.scale.setScalar(.3);return em(g,4.8,Y,.5);}
+ g.scale.setScalar(.255);return em(g,4.92,Y,.46);}
 /* ---------- contorno, câmera e clique ---------- */
 const hull=mat({basic:true,vc:false,color:'#ffd866',side:T.BackSide}),hp=mat({basic:true,vc:false,color:'#ffd866',side:T.DoubleSide});
 function contorno(o,e){let plano=false;const L=[];o.traverse(m=>{if(m.isMesh)L.push(m);});for(const m of L){const g=m.geometry;if(g.type==='PlaneGeometry'){if(o.children[0]!==m.parent)continue;const p=g.parameters,q=new T.Mesh(new T.PlaneGeometry(p.width+e,p.height+e),hp);q.position.z=-.002;q.userData.hl=1;q.visible=false;m.add(q);continue;}g.computeBoundingBox();const b=g.boundingBox,s=b.getSize(new T.Vector3()),c=b.getCenter(new T.Vector3()),h=new T.Mesh(g,hull),f=['x','y','z'].map(k=>1+e/s[k]);h.scale.set(...f);h.position.set(c.x*(1-f[0]),c.y*(1-f[1]),c.z*(1-f[2]));h.userData.hl=1;h.visible=false;m.add(h);}o.userData.y=o.position.y;}
